@@ -27,7 +27,7 @@ public:
     UnkVec3& fn_8001B6D0();
     UnkVec3& fn_8001B6DC();
 
-    UnkMatrix& fn_800288DC() { return m4->m50; }
+    UnkMatrix& fn_800288DC();
     virtual int vfC(unsigned long id) {
         if (id == 0x20b) {
             return 1;

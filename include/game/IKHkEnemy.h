@@ -1,18 +1,20 @@
 #ifndef GAME_IKHKENEMY_H
 #define GAME_IKHKENEMY_H
 
+#include "game/IKHook.h"
+
+// After IKHook.h: the order of the classes gives the order of the vtables.
+#include "game/CKEnemyAnimControlParams.h"
 #include "game/CKEnemySectorCpnt.h"
 #include "game/CKHkSquadCpnt.h"
 #include "game/CKPathFindingCpnt.h"
 #include "game/CKSrvAvoidance.h"
-#include "game/IKHook.h"
 #include "game/UnkAvoider.h"
 #include "game/UnkContact.h"
 #include "game/UnkServices.h"
 #include "game/UnkShadowState.h"
 
 class CKDynamicBoundingSphere;
-class CKEnemyAnimControlParams;
 class CKGrpSquad;
 class CKShadowCpnt;
 class CParticlesNodeFx;
