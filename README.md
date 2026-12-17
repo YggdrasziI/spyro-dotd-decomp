@@ -30,20 +30,23 @@ Progress
 | Spyro: Dawn of the Dragon (Scandinavia) | `RO8X7D` | not supported yet |
 | Spyro: Dawn of the Dragon (USA) | `RO8E7D` | not supported yet |
 
-[![Progress card](progress/RO8P7D/card.svg)](notes/PROGRESS.md)
+[![Progress map](progress/RO8P7D/map.svg)](notes/PROGRESS.md)
 
 - **Fuzzy**: objdiff fuzzy match score over all code.
 - **Perfect**: code that matches byte for byte.
 - **Linked**: code linked into the matching `main.dol`.
 
-The card counts every function of the DOL, split or not: each region total is the
-code between the region bounds of `notes/SPLITS.md`, written in `decomp.toml`
-(approximate for game / engine and SDK / RenderWare). The badges and the card are drawn
-from the objdiff report by `tools/common/progress_badges.py` (submodule
+On the map, each block is sized by its bytes of code in `main.dol`, split or not: the
+game, its engine, and the libraries (Wii SDK, runtime and MSL, RenderWare, HBM, Bink) as
+one block. The bounds come from `notes/SPLITS.md`; those between game and engine and
+between SDK and RenderWare are approximate. The card in
+[`notes/PROGRESS.md`](notes/PROGRESS.md) gives the same counts as bars, library by
+library, with data and functions. Both are drawn from the objdiff report by
+`tools/common/progress_badges.py` (submodule
 [decomp-tools](https://github.com/YggdrasziI/decomp-tools)), one folder per version.
-After a build, `python tools/common/progress_badges.py --version <ID> --record`
-redraws `progress/<ID>/` and adds the current commit to `progress/<ID>/history.csv`;
-commit the `progress/` folder with it.
+After a build, `python tools/common/progress_badges.py --version <ID> --record` redraws
+`progress/<ID>/` and adds the current commit to `progress/<ID>/history.csv`; commit the
+`progress/` folder with it.
 
 Dependencies
 ============

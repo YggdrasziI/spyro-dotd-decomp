@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-label="Decompilation progress of RO8P7D">
+<svg xmlns="http://www.w3.org/2000/svg" width="788" height="388" viewBox="0 0 788 388" role="img" aria-label="Decompilation progress of RO8P7D">
 <title>Decompilation progress of RO8P7D</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px}
@@ -6,69 +6,82 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 .bg{fill:#ffffff;stroke:#d0d7de}.t{fill:#1f2328}.m{fill:#656d76}.track{fill:#eaeef2}.fuzzy{fill:#a28c64}.perfect{fill:#3584e4}.linked{fill:#26a269}
 @media (prefers-color-scheme: dark){.bg{fill:#0d1117;stroke:#30363d}.t{fill:#e6edf3}.m{fill:#8d96a0}.track{fill:#21262d}.fuzzy{fill:#a28c64}.perfect{fill:#3584e4}.linked{fill:#2ec27e}}
 </style>
-<rect class="bg" x="0.5" y="0.5" width="759" height="349" rx="6"/>
+<rect class="bg" x="0.5" y="0.5" width="787" height="387" rx="6"/>
 <text class="t b" x="16" y="34">Spyro: Dawn of the Dragon (RO8P7D)</text>
-<text class="m" x="744" y="34" text-anchor="end">commit dd8dfdf</text>
+<text class="m" x="772" y="34" text-anchor="end">commit 62b4277</text>
 <text class="t" x="16" y="60">Code</text>
-<rect class="track" x="186" y="49" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="49" width="12.2" height="12" rx="2"/>
-<rect class="perfect" x="186" y="49" width="12.1" height="12" rx="2"/>
-<rect class="linked" x="186" y="49" width="11.8" height="12" rx="2"/>
-<text class="t" x="674" y="60" text-anchor="end">198,072 / 4,898,488 bytes</text>
-<text class="m" x="744" y="60" text-anchor="end">4.04 %</text>
+<rect class="track" x="214" y="49" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="49" width="12.2" height="12" rx="2"/>
+<rect class="perfect" x="214" y="49" width="12.1" height="12" rx="2"/>
+<rect class="linked" x="214" y="49" width="11.8" height="12" rx="2"/>
+<text class="t" x="702" y="60" text-anchor="end">198,072 / 4,898,488 bytes</text>
+<text class="m" x="772" y="60" text-anchor="end">4.04 %</text>
 <text class="t" x="16" y="86">Data</text>
-<rect class="track" x="186" y="75" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="75" width="24.9" height="12" rx="2"/>
-<rect class="perfect" x="186" y="75" width="24.9" height="12" rx="2"/>
-<rect class="linked" x="186" y="75" width="24.7" height="12" rx="2"/>
-<text class="t" x="674" y="86" text-anchor="end">98,264 / 1,186,144 bytes</text>
-<text class="m" x="744" y="86" text-anchor="end">8.28 %</text>
+<rect class="track" x="214" y="75" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="75" width="24.9" height="12" rx="2"/>
+<rect class="perfect" x="214" y="75" width="24.9" height="12" rx="2"/>
+<rect class="linked" x="214" y="75" width="24.7" height="12" rx="2"/>
+<text class="t" x="702" y="86" text-anchor="end">98,264 / 1,186,144 bytes</text>
+<text class="m" x="772" y="86" text-anchor="end">8.28 %</text>
 <text class="t" x="16" y="112">Functions</text>
-<rect class="track" x="186" y="101" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="101" width="6.4" height="12" rx="2"/>
-<rect class="perfect" x="186" y="101" width="6.4" height="12" rx="2"/>
-<rect class="linked" x="186" y="101" width="6.2" height="12" rx="2"/>
-<text class="t" x="674" y="112" text-anchor="end">760 / 35,557</text>
-<text class="m" x="744" y="112" text-anchor="end">2.14 %</text>
-<text class="t b" x="16" y="146">Code by region</text>
-<text class="t" x="16" y="172">Game</text>
-<rect class="track" x="186" y="161" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="161" width="1.0" height="12" rx="2"/>
-<rect class="perfect" x="186" y="161" width="1.0" height="12" rx="2"/>
-<rect class="linked" x="186" y="161" width="1.0" height="12" rx="2"/>
-<text class="t" x="674" y="172" text-anchor="end">4,904 / 3,053,272 bytes</text>
-<text class="m" x="744" y="172" text-anchor="end">0.16 %</text>
-<text class="t" x="16" y="198">Engine (CK*)</text>
-<rect class="track" x="186" y="187" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="187" width="1.0" height="12" rx="2"/>
-<rect class="perfect" x="186" y="187" width="1.0" height="12" rx="2"/>
-<rect class="linked" x="186" y="187" width="1.0" height="12" rx="2"/>
-<text class="t" x="674" y="198" text-anchor="end">424 / 394,152 bytes</text>
-<text class="m" x="744" y="198" text-anchor="end">0.11 %</text>
-<text class="t" x="16" y="224">Wii SDK, Runtime, MSL</text>
-<rect class="track" x="186" y="213" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="213" width="94.9" height="12" rx="2"/>
-<rect class="perfect" x="186" y="213" width="94.3" height="12" rx="2"/>
-<rect class="linked" x="186" y="213" width="91.4" height="12" rx="2"/>
-<text class="t" x="674" y="224" text-anchor="end">192,744 / 613,364 bytes</text>
-<text class="m" x="744" y="224" text-anchor="end">31.42 %</text>
-<text class="t" x="16" y="250">RenderWare</text>
-<rect class="track" x="186" y="239" width="300" height="12" rx="3"/>
-<text class="t" x="674" y="250" text-anchor="end">0 / 631,692 bytes</text>
-<text class="m" x="744" y="250" text-anchor="end">0.00 %</text>
-<text class="t" x="16" y="276">HBM, nw4hbm</text>
-<rect class="track" x="186" y="265" width="300" height="12" rx="3"/>
-<text class="t" x="674" y="276" text-anchor="end">0 / 129,140 bytes</text>
-<text class="m" x="744" y="276" text-anchor="end">0.00 %</text>
-<text class="t" x="16" y="302">Bink</text>
-<rect class="track" x="186" y="291" width="300" height="12" rx="3"/>
-<text class="t" x="674" y="302" text-anchor="end">0 / 76,868 bytes</text>
-<text class="m" x="744" y="302" text-anchor="end">0.00 %</text>
-<rect class="linked" x="16" y="322" width="12" height="12" rx="2"/>
-<text class="m" x="34" y="332">linked from source</text>
-<rect class="perfect" x="166" y="322" width="12" height="12" rx="2"/>
-<text class="m" x="184" y="332">perfect match</text>
-<rect class="fuzzy" x="284" y="322" width="12" height="12" rx="2"/>
-<text class="m" x="302" y="332">fuzzy match</text>
-<text class="m" x="744" y="332" text-anchor="end">counts: perfect / total; region bounds are approximate</text>
+<rect class="track" x="214" y="101" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="101" width="6.4" height="12" rx="2"/>
+<rect class="perfect" x="214" y="101" width="6.4" height="12" rx="2"/>
+<rect class="linked" x="214" y="101" width="6.2" height="12" rx="2"/>
+<text class="t" x="702" y="112" text-anchor="end">760 / 35,557</text>
+<text class="m" x="772" y="112" text-anchor="end">2.14 %</text>
+<text class="t b" x="16" y="154">Code by region</text>
+<rect class="track" x="214" y="143" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="143" width="12.2" height="12" rx="2"/>
+<rect class="perfect" x="214" y="143" width="12.1" height="12" rx="2"/>
+<rect class="linked" x="214" y="143" width="11.8" height="12" rx="2"/>
+<text class="t b" x="702" y="154" text-anchor="end">198,072 / 4,898,488 bytes</text>
+<text class="m b" x="772" y="154" text-anchor="end">4.04 %</text>
+<text class="t" x="30" y="184">Game</text>
+<rect class="track" x="214" y="173" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="173" width="1.0" height="12" rx="2"/>
+<rect class="perfect" x="214" y="173" width="1.0" height="12" rx="2"/>
+<rect class="linked" x="214" y="173" width="1.0" height="12" rx="2"/>
+<text class="t" x="702" y="184" text-anchor="end">4,904 / 3,053,272 bytes</text>
+<text class="m" x="772" y="184" text-anchor="end">0.16 %</text>
+<text class="t" x="30" y="210">Engine</text>
+<rect class="track" x="214" y="199" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="199" width="1.0" height="12" rx="2"/>
+<rect class="perfect" x="214" y="199" width="1.0" height="12" rx="2"/>
+<rect class="linked" x="214" y="199" width="1.0" height="12" rx="2"/>
+<text class="t" x="702" y="210" text-anchor="end">424 / 394,152 bytes</text>
+<text class="m" x="772" y="210" text-anchor="end">0.11 %</text>
+<text class="t" x="30" y="236">Libraries</text>
+<rect class="track" x="214" y="225" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="225" width="40.1" height="12" rx="2"/>
+<rect class="perfect" x="214" y="225" width="39.8" height="12" rx="2"/>
+<rect class="linked" x="214" y="225" width="38.7" height="12" rx="2"/>
+<text class="t" x="702" y="236" text-anchor="end">192,744 / 1,451,064 bytes</text>
+<text class="m" x="772" y="236" text-anchor="end">13.28 %</text>
+<text class="t" x="44" y="262">Wii SDK, Runtime, MSL</text>
+<rect class="track" x="214" y="251" width="300" height="12" rx="3"/>
+<rect class="fuzzy" x="214" y="251" width="94.9" height="12" rx="2"/>
+<rect class="perfect" x="214" y="251" width="94.3" height="12" rx="2"/>
+<rect class="linked" x="214" y="251" width="91.4" height="12" rx="2"/>
+<text class="t" x="702" y="262" text-anchor="end">192,744 / 613,364 bytes</text>
+<text class="m" x="772" y="262" text-anchor="end">31.42 %</text>
+<text class="t" x="44" y="288">RenderWare</text>
+<rect class="track" x="214" y="277" width="300" height="12" rx="3"/>
+<text class="t" x="702" y="288" text-anchor="end">0 / 631,692 bytes</text>
+<text class="m" x="772" y="288" text-anchor="end">0.00 %</text>
+<text class="t" x="44" y="314">HBM, nw4hbm</text>
+<rect class="track" x="214" y="303" width="300" height="12" rx="3"/>
+<text class="t" x="702" y="314" text-anchor="end">0 / 129,140 bytes</text>
+<text class="m" x="772" y="314" text-anchor="end">0.00 %</text>
+<text class="t" x="44" y="340">Bink</text>
+<rect class="track" x="214" y="329" width="300" height="12" rx="3"/>
+<text class="t" x="702" y="340" text-anchor="end">0 / 76,868 bytes</text>
+<text class="m" x="772" y="340" text-anchor="end">0.00 %</text>
+<rect class="linked" x="16" y="360" width="12" height="12" rx="2"/>
+<text class="m" x="34" y="370">linked from source</text>
+<rect class="perfect" x="166" y="360" width="12" height="12" rx="2"/>
+<text class="m" x="184" y="370">perfect match</text>
+<rect class="fuzzy" x="284" y="360" width="12" height="12" rx="2"/>
+<text class="m" x="302" y="370">fuzzy match</text>
+<text class="m" x="772" y="370" text-anchor="end">counts: perfect / total; region bounds are approximate</text>
 </svg>

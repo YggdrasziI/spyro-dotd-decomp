@@ -41,11 +41,22 @@ RO8P7D = [0x8000C4E0, 0x80355F60]
 
 # Code regions of the progress card, from the region map of notes/SPLITS.md. The
 # game / engine and SDK / RenderWare bounds are approximate until those units are
-# split. Each region is a list of [start, end) ranges.
+# split; "Engine" is the CK* classes. Each region is a list of [start, end) ranges.
 [regions.RO8P7D]
 "Game" = [[0x8000C4E0, 0x802F5BB8]]
-"Engine (CK*)" = [[0x802F5BB8, 0x80355F60]]
+"Engine" = [[0x802F5BB8, 0x80355F60]]
 "Wii SDK, Runtime, MSL" = [[0x80004000, 0x800064E0], [0x80355F60, 0x803EAF84], [0x804A4B84, 0x804A5278]]
 "RenderWare" = [[0x803EAF84, 0x80485310]]
 "HBM, nw4hbm" = [[0x80485310, 0x804A4B84]]
 "Bink" = [[0x804A5278, 0x804B7EC0]]
+
+# Progress card and map (tools/common/progress_badges.py): one module (main.dol),
+# shown by region. The libraries are one group on the card and one tile on the map.
+[progress]
+section_totals = true
+map = true
+map_label = "main.dol"
+
+[[progress.region_groups]]
+label = "Libraries"
+regions = ["Wii SDK, Runtime, MSL", "RenderWare", "HBM, nw4hbm", "Bink"]

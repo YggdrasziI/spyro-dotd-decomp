@@ -1,5 +1,11 @@
 # Progress log
 
+`main.dol` of `RO8P7D`, from the objdiff report. The badges, the card and the map in
+`progress/RO8P7D/` are drawn by `python tools/common/progress_badges.py --version RO8P7D
+--record`, which also appends the `HEAD` commit to `progress/RO8P7D/history.csv`.
+
+[![Progress card](../progress/RO8P7D/card.svg)](../progress/RO8P7D/card.svg)
+
 | Date | Commit | Matched code | Matched functions | Units (split / total) | Milestone |
 |---|---|---|---|---|---|
 | 2026-10-24 | db65293 | 0 / 4898488 bytes (0 %) | 0 / 35557 | 0 / — | Step 1 done: dtk-template set up for RO8P7D, private repository and build image, CI checking `main.dol` |
