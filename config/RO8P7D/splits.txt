@@ -205,6 +205,16 @@ game/unit_800294DC.cpp:
 	.sbss       start:0x805CC7E0 end:0x805CC7F0
 	.sdata2     start:0x805CEDD8 end:0x805CEDF0
 
+game/unit_8002AA08.cpp:
+	.text       start:0x8002AA08 end:0x8002B148
+	.ctors      start:0x804B7F00 end:0x804B7F04
+	.rodata     start:0x804B8C60 end:0x804B8C88
+	.data       start:0x804CA078 end:0x804CA110
+	.bss        start:0x80518420 end:0x80518430
+	.sdata      start:0x805CA310 end:0x805CA318
+	.sbss       start:0x805CC7F0 end:0x805CC800
+	.sdata2     start:0x805CEDF0 end:0x805CEDF8
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800
