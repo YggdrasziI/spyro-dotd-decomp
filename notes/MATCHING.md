@@ -54,6 +54,14 @@ hypothesis here until a function of this game matches with it.
   expression of one statement may put them in another order: split it when the DOL's order
   differs. `x / 2.0f` gives `fmuls f1, f1, f0` with 0.5 where `0.5f * x` and `x * 0.5f`
   give `fmuls f1, f0, f1` (`fn_8001DFEC`).
+- The result of a function stored twice (`a = b = f()`) goes through `frsp` with the first
+  store after the next instructions; `a = f(); b = a;` keeps both stores together
+  (`vf174` of `unit_8002B148`).
+- `fmuls` with its operands swapped: put one factor in a local variable (`time * length`
+  against `length * (x / 32767.0f)`, `vf1D8`). `x / 4.0f` gives `x * const`, the reverse of
+  `x * 0.25f` (`vf150`).
+- A `lfs f1` of a constant before a call, for nothing: the function has a `float` parameter
+  that it does not use (`IKHkEnemy::fn_8002621C`).
 
 ## Inlining and emission order
 
@@ -155,6 +163,17 @@ hypothesis here until a function of this game matches with it.
 - One inline function of a block out of place, whatever its position in the class: it is in the
   `.inl` of the header, or belongs to the derived class (`CSGLeaf::fn_800288DC`,
   `CTrailNodeFx::fn_80028D7C`, `CParticlesNodeFx::fn_8002888C`, `unit_80024524`).
+- The functions of one header in an order that no expression gives: they are in several
+  headers. `a()->f()` puts `f` before `a`; two statements go to the end of what `a` needs
+  before `f`. `CAnimationBlenderUpdater` / `UnkAnimState` / `CBlenderUpdater` /
+  `UnkAnimBlender` (`unit_8002B148`).
+- A function that a template needs comes after the headers used by the code that needed the
+  template; a base class that is not a template brings it back to the first use
+  (`UnkStateMachineBase`, `unit_8002B148`).
+- The destructor of a small class after its setters: defined in an `.inl`
+  (`UnkFloatFollower`); after the constructor: in the class (`UnkVec3Follower`).
+- The call of a virtual function through a pointer to a template class emits the body of this
+  function, not those of the others (`TVectorAnimationMark<unsigned int, false>::vf24`).
 
 ## Data layout
 
@@ -214,6 +233,19 @@ hypothesis here until a function of this game matches with it.
 - `x < y ? 0 : x - y` on sign-extended values: only `if (x < y) { return 0; } return x - y;`
   gives `subfc`/`srwi`/`srwi`/`subfe`/`andc`. The test `x > y` gives `and`, `x >= y` in a
   `?:` gives `xoris` (`fn_80014F28`, `unit_80013250`).
+- `x == 5 || x == 6` on a byte gives `addi -5` and `cmplwi 1`; `case 5: case 6:` gives two
+  signed comparisons.
+- A jump table where most entries are the end of the `switch`: the cases that only `break` are
+  needed for the compiler to make a table, but not all of them, the holes go to the end as
+  well. With every value listed the compiler drops the table (`vf174`, `vf178` of
+  `unit_8002B148`).
+- Two branches in a row to the end of the function after the tests of a `switch`: one more
+  `case` with only `break` (the phase 2 of the states of CKHkS08Enemy).
+- `case 1: case 2:` before or after `case 0:` follows the order in the source.
+- `if (a() == b())` calls `b` first when it is the simpler one: a local variable for either
+  adds `clrlwi` or changes the registers (`vf154` of `unit_8002B148`).
+- `addi r3, r3, 2` after `cntlzw`, without `clrlwi`: `if (x == 0) { return 1; } return 2;`, not
+  a variable.
 
 ## Bit fields and hardware registers
 
