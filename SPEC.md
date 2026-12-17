@@ -107,7 +107,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`,
-  `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CSBaseNode.h`,
+  `CKGrpPoolSquad.h`, `CKGrpS08WeaponPool.h`, `CKGrpS08PoolEnemy.h`, `CSBaseNode.h`,
   `CSPriorityBaseNode.h`. One header per block of inline functions in the DOL
   (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.

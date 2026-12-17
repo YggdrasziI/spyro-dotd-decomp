@@ -93,6 +93,14 @@ game/unit_80019794.cpp:
 	.sbss       start:0x805CC768 end:0x805CC778
 	.sdata2     start:0x805CED30 end:0x805CED38
 
+game/unit_80019E10.cpp:
+	.text       start:0x80019E10 end:0x8001A18C
+	.ctors      start:0x804B7ED8 end:0x804B7EDC
+	.rodata     start:0x804B8A98 end:0x804B8AC0
+	.data       start:0x804C9290 end:0x804C93C8
+	.sdata      start:0x805CA298 end:0x805CA2A0
+	.sbss       start:0x805CC778 end:0x805CC780
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800
