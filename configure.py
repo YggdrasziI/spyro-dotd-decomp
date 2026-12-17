@@ -366,6 +366,7 @@ config.libs = [
             Object(Matching, "game/unit_8001A18C.cpp"),
             Object(Matching, "game/unit_8001BB34.cpp"),
             Object(Matching, "game/unit_8001C0E0.cpp"),
+            Object(Matching, "game/unit_8001C3A4.cpp"),
             Object(Matching, "game/unit_8032E43C.cpp", extra_cflags=["-opt nopeephole"]),
         ],
     },
