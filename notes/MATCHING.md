@@ -35,6 +35,15 @@ hypothesis here until a function of this game matches with it.
 - A constructor or destructor defined in the class body and one the compiler generates
   do not land at the same place: try both (`CKChoreography`, `IKBaseClass`: written in
   the class).
+- An object can be left with inline functions only, when the linker strips its own
+  functions. Signs: no `__sinit`, no data, callers only in later units, blocks that start
+  with constructors. Functions that use them in the order of the blocks bring them back
+  (`unit_8000D808`).
+- Copy constructors and `operator=` in a block of their own, away from the constructor:
+  an `.inl` file included at the end of the header (`UnkVec3.inl`, `UnkVector.inl`,
+  `UnkStream.inl`).
+- A base destructor emitted after the derived one, both last: the derived one in the
+  class body, the base one in an `.inl` (`CKHkSquadCpnt`, `unit_8000DB80`).
 - The first unit of the link order keeps the shared copies: only there does the order of
   a header's functions show completely. Check a shared header against that unit.
 - `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL

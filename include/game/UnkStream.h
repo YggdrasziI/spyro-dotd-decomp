@@ -28,6 +28,9 @@ public:
     virtual void vf10();
     virtual void vf14();
     virtual int vf18(void* data, int size);
+    virtual void vf1C();
+    virtual void vf20();
+    virtual int vf24(void* data, int size); // writes
 
     int fn_8000CEDC(float* data, int count) {
         int read = vf18(data, count * 4);
@@ -56,8 +59,14 @@ public:
         return vf18(data, 4);
     }
 
+    int fn_8000DCD8(UnkVec3* data, int count);
+    int fn_8000DCE4(float* data, int count);
+    int fn_8000DD78(unsigned long* data, int count);
+
     char m4[0xC];
     UnkStreamRef* m10;
 };
+
+#include "game/UnkStream.inl"
 
 #endif

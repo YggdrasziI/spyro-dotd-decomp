@@ -96,7 +96,9 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `CKChoreography.h`, `CKChoreoKey.h`; names unproven: `UnkMemory.h` (allocation),
   `UnkStream.h` (reading), `UnkEndian.h` (byte swaps), `UnkArray.h` and `UnkArrayBase.h`
   (growing array), `UnkClassRegistry.h` (class registration), `UnkFlags.h`,
-  `UnkTimes.h`, `UnkVec3.h`. One header per block of inline functions in the DOL
+  `UnkTimes.h`, `UnkVec3.h`, `UnkFlags32.h`, `UnkPlacementNew.h`, `UnkVector.h` (array
+  that constructs its elements), `UnkNode.h`, `Unk8000D808.h`;
+  `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h` (names from RTTI). One header per block of inline functions in the DOL
   (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.
 
