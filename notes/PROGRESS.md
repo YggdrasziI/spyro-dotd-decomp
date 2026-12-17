@@ -17,3 +17,4 @@
 | 2026-12-17 | eb3cf90 | 211680 / 4898488 bytes (4.32 %) | 981 / 35558 | 127 / 2823 | CKGrpSquad (first part) and its base classes up to IKUpdatable, 190 functions: the game code is matched from its start to 0x80010D30 |
 | 2026-12-17 | 92a85e5 | 219284 / 4898488 bytes (4.48 %) | 1048 / 35558 | 128 / 2824 | CKGrpSquad (second part): its virtual functions and the inline functions of its headers, 67 functions: the game code is matched from its start to 0x80012AE4 |
 | 2026-12-17 | 15d2a9b | 230684 / 4898488 bytes (4.71 %) | 1153 / 35558 | 130 / 2826 | CKGrpSquad done (third and fourth parts), 105 functions: the game code is matched from its start to 0x8001576C |
+| 2026-12-17 | 10d5237 | 236640 / 4898488 bytes (4.83 %) | 1251 / 35558 | 132 / 2828 | IKGrpEnemy and the inline functions before it, 98 functions: the game code is matched from its start to 0x80016EB0 |
