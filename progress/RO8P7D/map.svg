@@ -9,19 +9,19 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="424" rx="6"/>
 <text class="t b h" x="12" y="26">Spyro: Dawn of the Dragon (RO8P7D)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 62b4277</text>
+<text class="m" x="988" y="26" text-anchor="end">commit b3dac34</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="17.9" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="17.8" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="17.3" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">4.04 %</tspan> (198,072 / 4,898,488 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="18.1" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="18.0" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="17.4" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">4.08 %</tspan> (199,908 / 4,898,488 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="36.5" height="14" rx="2"/>
 <rect class="perfect" x="150" y="74" width="36.5" height="14" rx="2"/>
 <rect class="linked" x="150" y="74" width="36.3" height="14" rx="2"/>
-<text class="t" x="988" y="86" text-anchor="end"><tspan class="b">8.28 %</tspan> (98,264 / 1,186,144 bytes)</text>
+<text class="t" x="988" y="86" text-anchor="end"><tspan class="b">8.29 %</tspan> (98,360 / 1,186,144 bytes)</text>
 <rect class="linked" x="12" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="30" y="112">linked from source</text>
 <rect class="perfect" x="162" y="102" width="12" height="12" rx="2"/>
@@ -31,10 +31,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="112">not matched</text>
 <text class="m" x="988" y="112" text-anchor="end">one cell = 2,048 bytes; percentages and counts: perfect / total</text>
-<text class="t b" x="14.0" y="144">main.dol: 4.04 % (198,072 / 4,898,488 bytes)</text>
-<g><title>Game: 4,904 / 3,053,272 bytes perfect (0.16 %), fuzzy 0.16 %, linked 0.16 %</title>
-<rect class="linked" x="13.0" y="153.0" width="20.2" height="10.3"/>
-<rect class="todo" x="33.2" y="153.0" width="586.1" height="10.3"/>
+<text class="t b" x="14.0" y="144">main.dol: 4.08 % (199,908 / 4,898,488 bytes)</text>
+<g><title>Game: 6,740 / 3,053,272 bytes perfect (0.22 %), fuzzy 0.22 %, linked 0.22 %</title>
+<rect class="linked" x="13.0" y="153.0" width="30.3" height="10.3"/>
+<rect class="todo" x="43.3" y="153.0" width="576.0" height="10.3"/>
 <rect class="todo" x="13.0" y="163.3" width="606.3" height="10.3"/>
 <rect class="todo" x="13.0" y="173.6" width="606.3" height="10.3"/>
 <rect class="todo" x="13.0" y="184.0" width="606.3" height="10.3"/>

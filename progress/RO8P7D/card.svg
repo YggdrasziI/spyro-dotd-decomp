@@ -8,42 +8,42 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="787" height="387" rx="6"/>
 <text class="t b" x="16" y="34">Spyro: Dawn of the Dragon (RO8P7D)</text>
-<text class="m" x="772" y="34" text-anchor="end">commit 62b4277</text>
+<text class="m" x="772" y="34" text-anchor="end">commit b3dac34</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="214" y="49" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="49" width="12.2" height="12" rx="2"/>
-<rect class="perfect" x="214" y="49" width="12.1" height="12" rx="2"/>
-<rect class="linked" x="214" y="49" width="11.8" height="12" rx="2"/>
-<text class="t" x="702" y="60" text-anchor="end">198,072 / 4,898,488 bytes</text>
-<text class="m" x="772" y="60" text-anchor="end">4.04 %</text>
+<rect class="fuzzy" x="214" y="49" width="12.3" height="12" rx="2"/>
+<rect class="perfect" x="214" y="49" width="12.2" height="12" rx="2"/>
+<rect class="linked" x="214" y="49" width="11.9" height="12" rx="2"/>
+<text class="t" x="702" y="60" text-anchor="end">199,908 / 4,898,488 bytes</text>
+<text class="m" x="772" y="60" text-anchor="end">4.08 %</text>
 <text class="t" x="16" y="86">Data</text>
 <rect class="track" x="214" y="75" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="75" width="24.9" height="12" rx="2"/>
 <rect class="perfect" x="214" y="75" width="24.9" height="12" rx="2"/>
-<rect class="linked" x="214" y="75" width="24.7" height="12" rx="2"/>
-<text class="t" x="702" y="86" text-anchor="end">98,264 / 1,186,144 bytes</text>
-<text class="m" x="772" y="86" text-anchor="end">8.28 %</text>
+<rect class="linked" x="214" y="75" width="24.8" height="12" rx="2"/>
+<text class="t" x="702" y="86" text-anchor="end">98,360 / 1,186,144 bytes</text>
+<text class="m" x="772" y="86" text-anchor="end">8.29 %</text>
 <text class="t" x="16" y="112">Functions</text>
 <rect class="track" x="214" y="101" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="101" width="6.4" height="12" rx="2"/>
-<rect class="perfect" x="214" y="101" width="6.4" height="12" rx="2"/>
-<rect class="linked" x="214" y="101" width="6.2" height="12" rx="2"/>
-<text class="t" x="702" y="112" text-anchor="end">760 / 35,557</text>
-<text class="m" x="772" y="112" text-anchor="end">2.14 %</text>
+<rect class="fuzzy" x="214" y="101" width="6.7" height="12" rx="2"/>
+<rect class="perfect" x="214" y="101" width="6.7" height="12" rx="2"/>
+<rect class="linked" x="214" y="101" width="6.5" height="12" rx="2"/>
+<text class="t" x="702" y="112" text-anchor="end">791 / 35,557</text>
+<text class="m" x="772" y="112" text-anchor="end">2.22 %</text>
 <text class="t b" x="16" y="154">Code by region</text>
 <rect class="track" x="214" y="143" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="143" width="12.2" height="12" rx="2"/>
-<rect class="perfect" x="214" y="143" width="12.1" height="12" rx="2"/>
-<rect class="linked" x="214" y="143" width="11.8" height="12" rx="2"/>
-<text class="t b" x="702" y="154" text-anchor="end">198,072 / 4,898,488 bytes</text>
-<text class="m b" x="772" y="154" text-anchor="end">4.04 %</text>
+<rect class="fuzzy" x="214" y="143" width="12.3" height="12" rx="2"/>
+<rect class="perfect" x="214" y="143" width="12.2" height="12" rx="2"/>
+<rect class="linked" x="214" y="143" width="11.9" height="12" rx="2"/>
+<text class="t b" x="702" y="154" text-anchor="end">199,908 / 4,898,488 bytes</text>
+<text class="m b" x="772" y="154" text-anchor="end">4.08 %</text>
 <text class="t" x="30" y="184">Game</text>
 <rect class="track" x="214" y="173" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="173" width="1.0" height="12" rx="2"/>
 <rect class="perfect" x="214" y="173" width="1.0" height="12" rx="2"/>
 <rect class="linked" x="214" y="173" width="1.0" height="12" rx="2"/>
-<text class="t" x="702" y="184" text-anchor="end">4,904 / 3,053,272 bytes</text>
-<text class="m" x="772" y="184" text-anchor="end">0.16 %</text>
+<text class="t" x="702" y="184" text-anchor="end">6,740 / 3,053,272 bytes</text>
+<text class="m" x="772" y="184" text-anchor="end">0.22 %</text>
 <text class="t" x="30" y="210">Engine</text>
 <rect class="track" x="214" y="199" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="199" width="1.0" height="12" rx="2"/>

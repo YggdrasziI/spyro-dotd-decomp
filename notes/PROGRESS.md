@@ -13,3 +13,4 @@
 | 2026-10-24 | cbb2824 | 70756 / 4898488 bytes (1.44 %) | 178 / 35557 | 68 / 2766 | MSL_C done except the float wrappers at 0x8038F680 (set aside): 60 units Matching, from mlab, mscharged and tp sources |
 | 2026-10-24 | 76a5796 | 134756 / 4898488 bytes (2.75 %) | 466 / 35557 | 102 / 2795 | RVL_SDK `os/` done except `OSNet.c` (NonMatching): 33 units Matching from mlab, with the `revolution/` headers; Runtime units split (`New.cpp`, `MWRTTI.cpp`, `Gecko_ExceptionPPC.cpp` NonMatching) |
 | 2026-12-17 | dd8dfdf | 198072 / 4898488 bytes (4.04 %) | 760 / 35557 | 124 / 2822 | First game units at the start of `.text` (CKChoreography, CKChoreoKey, Matching) and the flags of the inline functions; also counts the RVL_SDK units split since the last row. Units column: linked / total |
+| 2026-12-17 | b3dac34 | 199908 / 4898488 bytes (4.08 %) | 791 / 35557 | 126 / 2824 | CKHkS08SquadCpnt and the inline functions before it: the game code is matched from its start to 0x8000DF34 |
