@@ -110,7 +110,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`,
-  `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,
+  `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`, `CKGrpS08ShieldPool.h`,
   `CKS08EnemyElement.h`, `CKS08EnemyElementPool.h`, `CKDamage.h`, `CKS08Damage.h`, `CKS08ElementDamage.h`,
   `IKFxData.h`, `IKFx.h`, `IKNodeFx.h`, `CSBaseNode.h`,
   `CSPriorityBaseNode.h`. One header per block of inline functions in the DOL

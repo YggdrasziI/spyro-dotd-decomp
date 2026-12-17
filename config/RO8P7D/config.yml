@@ -22,3 +22,4 @@ block_relocations:
 # symbol of the unit in FORCEACTIVE keeps it (the initializer itself is local).
 force_active:
 - vf14__18CKGrpS08WeaponPoolFv
+- vf14__18CKGrpS08ShieldPoolFv
