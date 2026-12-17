@@ -18,8 +18,8 @@ public:
     virtual void vf14();
     virtual int vf18();
     virtual int vf1C();
-    virtual int vf28();
-    virtual int vf2C();
+    virtual int vf28(int mode);
+    virtual int vf2C(int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual void vf54() = 0;
     virtual void vf58() = 0;
@@ -30,7 +30,7 @@ public:
     virtual void vf6C() = 0;
 
     int m4;
-    unsigned char m8;
+    bool m8;
     bool m9;
 };
 

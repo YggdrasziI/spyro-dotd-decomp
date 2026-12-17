@@ -279,9 +279,16 @@ cflags_rvl_sdk = [
     "-ipa file",
 ]
 
+# -sym on (debug information), -ipa file and -inline off give the original's order of the
+# inline functions: after the static initializer, one .text section per header
+# (notes/COMPILER.md, "Headers")
 cflags_game = [
-    *cflags_base,
+    *(flag for flag in cflags_base if flag not in ("-inline auto", "-str reuse")),
+    "-inline off",
+    "-str reuse,readonly",
     "-RTTI on",
+    "-ipa file",
+    "-sym on",
 ]
 
 # REL flags
@@ -342,6 +349,8 @@ config.libs = [
         "cflags": cflags_game,
         "progress_category": "game",
         "objects": [
+            Object(Matching, "game/unit_8000C4E0.cpp"),
+            Object(Matching, "game/unit_8000D024.cpp"),
             Object(Matching, "game/unit_8032E43C.cpp", extra_cflags=["-opt nopeephole"]),
         ],
     },

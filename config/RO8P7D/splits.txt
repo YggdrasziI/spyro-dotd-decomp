@@ -13,6 +13,23 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:8
 
+game/unit_8000C4E0.cpp:
+	.text       start:0x8000C4E0 end:0x8000D024
+	.ctors      start:0x804B7EC4 end:0x804B7EC8
+	.rodata     start:0x804B8900 end:0x804B8940
+	.data       start:0x804C8240 end:0x804C8340
+	.sdata      start:0x805CA1C0 end:0x805CA1D8
+	.sbss       start:0x805CC740 end:0x805CC748
+	.sdata2     start:0x805CECE0 end:0x805CECE8
+
+game/unit_8000D024.cpp:
+	.text       start:0x8000D024 end:0x8000D808
+	.ctors      start:0x804B7EC8 end:0x804B7ECC
+	.rodata     start:0x804B8940 end:0x804B8958
+	.data       start:0x804C8340 end:0x804C83A8
+	.sdata      start:0x805CA1D8 end:0x805CA1E0
+	.sbss       start:0x805CC748 end:0x805CC750
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800

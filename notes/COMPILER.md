@@ -122,6 +122,35 @@ links (`main.dol: OK`) with GC/3.0a5.2, `cflags_game` (`cflags_base` + `-RTTI on
 | GC/3.0a5.2 | 100 % | none |
 | Wii/0x4201_127, 1.0, 1.3, 1.7 | 98.96 % | `vf30__8IKAnchorFP9UnkStreami` |
 
+## Headers: `-inline off -ipa file -sym on` (2026-12-17)
+
+In the DOL, the inline functions of a game unit come after its `__sinit`, in one block
+per header, in the order the headers are first used. mwcceppc does this when debug
+information is on: with `-sym on`, functions that come from different source files go to
+separate `.text` sections. So the DOL still shows which inline functions shared a
+header, and a unit does not end at its `__sinit`.
+
+Order of the functions emitted by `unit_8000C4E0` (CKChoreography, 64 functions) and
+`unit_8000D024` (CKChoreoKey, 29 functions, without the copies the first unit already
+has), compared with the DOL:
+
+| Flags (GC/3.0a5.2) | `unit_8000C4E0` | `unit_8000D024` |
+|---|---|---|
+| `-inline off -ipa file -sym on` | same order | same order |
+| without `-sym on`, or `-sym dwarf-2` | differs from the 2nd function | differs from the 2nd function |
+| without `-ipa file` | differs from the 14th function | differs from the 13th function |
+| `-inline auto` | 39 functions emitted | 17 functions emitted |
+
+GC/3.0a3, GC/3.0a5, Wii/1.0 and Wii/1.7 give the same order as GC/3.0a5.2: this test says
+nothing about the version.
+
+`-str reuse,readonly`: the DOL keeps the RTTI names and the class-name literals of both
+units in `.rodata`; with `-str reuse` the compiler puts them in `.data`. The literal
+`"K_Err: K_ERROR"` of an inline function stays in `.data` with both, as in the DOL.
+
+These flags are now `cflags_game`. `unit_8032E43C` (IKAnchor) gives the same code with and
+without them, so it neither confirms nor contradicts them.
+
 ## Candidates
 
 | Part | Candidates | Status |
@@ -131,4 +160,4 @@ links (`main.dol: OK`) with GC/3.0a5.2, `cflags_game` (`cflags_base` + `-RTTI on
 | MSL_C | GC/3.0a5.2, and GC/3.0a5 for `e_asin.c`, `e_pow.c`, `e_rem_pio2.c`, `k_tan.c`, `s_atan.c`, `e_exp.c`; `-fp_contract off` | units linked (same split of compilers as mlab); with 3.0a5.2 those five reach only 94.6–98.7 % (`e_exp.c` 99.3 %), and with `-fp_contract on` most fdlibm units fall to 62–99 % |
 | MetroTRK | — | not tested |
 | RVL_SDK | GC/3.0a5.2, `-ipa file`, `-fp_contract off` (mlab's `cflags_rvl_sdk`) | **proven** for 33 `os/` units, `base/`, `db/`, `exi/` (linked); `OSFatal.c` (`Halt`) needs `-fp_contract off`; per-unit flags as in mlab: `OSExec.c` `-opt nolifetimes,noloop`, `EXIBios.c` `-schedule off` (67.9 % without it) |
-| Game code | GC/3.0a5.2; `-opt nopeephole` near 0x8032E43C, peephole on near 0x8000CB40 | **proven** for `unit_8032E43C` (linked, see below) |
+| Game code | GC/3.0a5.2, `-inline off -ipa file -sym on -str reuse,readonly`; `-opt nopeephole` near 0x8032E43C, peephole on near 0x8000CB40 | **proven** for `unit_8000C4E0`, `unit_8000D024` (flags) and `unit_8032E43C` (version); all linked |

@@ -55,7 +55,8 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   GC 2.7 and GC 2.6 do not, see `notes/COMPILER.md`). `configure.py` uses
   `GC/3.0a5.2` with `mw_comment_version: 15`, a working choice inside that family.
 - Game-code compiler: **GC/3.0a5.2**, proven by `unit_8032E43C` (only version at
-  100 %), flags `cflags_game` (`cflags_base` + `-RTTI on`); `-opt nopeephole` per unit
+  100 %), flags `cflags_game` (`cflags_base` with `-inline off`, `-str reuse,readonly`,
+  `-RTTI on`, `-ipa file`, `-sym on`); `-opt nopeephole` per unit
   where needed (peephole on near 0x8000CB40, see `notes/COMPILER.md`).
 - Wii SDK: RVL_SDK libraries built August 2007 to January 2008, tag `0x4199_60831`
   (version strings in `main.dol`, e.g. OS at file offset 0x4EE1E8). Commercial SDK
@@ -91,7 +92,12 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   on the same library.
 - Code, comments, notes and commit messages are in English.
 - Shared game headers go in `include/game/` (listed here as they are added):
-  `IKSerializable.h` (IKBaseClass, IKSerializable), `IKAnchor.h`.
+  `IKBaseClass.h`, `IKSerializable.h` (with `IKSerializable.inl`), `IKAnchor.h`,
+  `CKChoreography.h`, `CKChoreoKey.h`; names unproven: `UnkMemory.h` (allocation),
+  `UnkStream.h` (reading), `UnkEndian.h` (byte swaps), `UnkArray.h` and `UnkArrayBase.h`
+  (growing array), `UnkClassRegistry.h` (class registration), `UnkFlags.h`,
+  `UnkTimes.h`, `UnkVec3.h`. One header per block of inline functions in the DOL
+  (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.
 
 ## Repository layout

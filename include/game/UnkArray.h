@@ -1,0 +1,73 @@
+#ifndef GAME_UNKARRAY_H
+#define GAME_UNKARRAY_H
+
+#include "game/UnkArrayBase.h"
+#include "game/UnkMemory.h"
+
+// Growing array; the capacity is a multiple of N. Methods are named after the address
+// of their first copy in the DOL, whatever its element type.
+template <typename T, int N>
+class UnkArray : public UnkArrayBase {
+public:
+    UnkArray() {
+        mData = 0;
+        mSize = 0;
+        mCapacity = N;
+    }
+    ~UnkArray() {
+        if (mData != 0) {
+            fn_801F4008(mData);
+        }
+        mData = 0;
+        mSize = 0;
+    }
+    // Frees the array
+    void fn_8000D530() {
+        if (mData != 0) {
+            fn_801F4008(mData);
+            mData = 0;
+        }
+        mData = 0;
+        mSize = 0;
+    }
+    // Allocates n elements
+    void fn_8000CD68(unsigned long n) {
+        if (n == 0) {
+            mCapacity = 1;
+            mData = (T*)fn_801F3FFC(mCapacity * sizeof(T));
+        } else {
+            mCapacity = n;
+            mData = (T*)fn_801F3FFC(n * sizeof(T));
+        }
+    }
+    // Sets the size
+    void fn_8000CDC0(unsigned long n) {
+        if (n > mCapacity) {
+            fn_8000CE0C((n / N + 1) * N);
+        }
+        mSize = n;
+    }
+    // Reallocates to a capacity of n
+    void fn_8000CE0C(unsigned long n) {
+        if (n == 0) {
+            n = N;
+        }
+        mData = (T*)fn_801F40AC(mData, n * sizeof(T));
+        mCapacity = n;
+    }
+    // Allocates the default capacity
+    void fn_8000CE60() {
+        mCapacity = N;
+        mData = (T*)fn_801F3FFC(N * sizeof(T));
+    }
+    // Element i
+    T& fn_8000CE9C(unsigned long i) { return mData[i]; }
+    // Size
+    unsigned long fn_8000CEAC() { return mSize; }
+
+    T* mData;
+    unsigned long mCapacity;
+    unsigned long mSize;
+};
+
+#endif

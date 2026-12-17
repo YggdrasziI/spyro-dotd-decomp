@@ -27,6 +27,18 @@ hypothesis here until a function of this game matches with it.
 - Virtual functions that the DOL has only in another unit (probably inline in the
   original header): declare them out of line so this unit does not emit copies
   (`vfC`, `vf5C` of IKAnchor).
+- Inline functions are never inlined in game code (`-inline off`) and follow the
+  `__sinit`, one block per source file in order of first use (`-sym on`, see
+  `notes/COMPILER.md`, "Headers"). A function in the wrong place therefore means a wrong
+  header: move its definition to another file. `IKSerializable`'s constructor sits apart
+  from its class, so it is in `IKSerializable.inl` (`unit_8000C4E0`).
+- A constructor or destructor defined in the class body and one the compiler generates
+  do not land at the same place: try both (`CKChoreography`, `IKBaseClass`: written in
+  the class).
+- The first unit of the link order keeps the shared copies: only there does the order of
+  a header's functions show completely. Check a shared header against that unit.
+- `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL
+  does (`main.dol: OK` with the unit `Matching`).
 
 ## Data layout
 
@@ -86,3 +98,10 @@ hypothesis here until a function of this game matches with it.
 ## Bit fields and hardware registers
 
 ## Unsolved patterns
+
+- `IKSerializable::vfC` (0x8000CCA0) is the last of its header's block in the DOL; the
+  compiler puts it after `vf34`. Declaration orders, constructor and destructor
+  placements, call forms and inlining options do not move it. Another class of the unit
+  that derives from `IKSerializable` without its own `vfC`, used anywhere in the unit,
+  gives the DOL's order. `unit_8000C4E0` uses a stand-in for it (`UnkStripped`), which the
+  linker strips; the original class, if there was one, is unknown.

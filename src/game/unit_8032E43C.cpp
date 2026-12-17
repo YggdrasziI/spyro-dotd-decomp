@@ -17,9 +17,6 @@ public:
     float y;
 };
 
-extern "C" void fn_8000CF50(UnkStream* stream, void* data);
-extern "C" void fn_80012684(UnkStream* stream, void* data, int size);
-
 static UnkFloat2 lbl_805CDF60(-1.0f, -1.0f);
 
 IKAnchor::IKAnchor() {}
@@ -28,13 +25,13 @@ IKAnchor::~IKAnchor() {}
 
 void IKAnchor::vf14() { IKSerializable::vf14(); }
 
-int IKAnchor::vf28() {
-    IKSerializable::vf28();
+int IKAnchor::vf28(int mode) {
+    IKSerializable::vf28(mode);
     return 1;
 }
 
-int IKAnchor::vf2C() {
-    IKSerializable::vf2C();
+int IKAnchor::vf2C(int mode) {
+    IKSerializable::vf2C(mode);
     return 1;
 }
 
@@ -42,8 +39,8 @@ int IKAnchor::vf30(UnkStream* stream, int mode) {
     IKSerializable::vf30(stream, mode);
     switch (mode) {
     case 0:
-        fn_8000CF50(stream, &m4);
-        fn_80012684(stream, &m8, 1);
+        stream->fn_8000CF50(&m4);
+        stream->fn_80012684(&m8, 1);
         break;
     }
     return 1;

@@ -16,7 +16,7 @@ objdiff_cli = "build/tools/objdiff-cli"
 # without the include paths and defines. The libraries use other flag sets.
 [compiler]
 path = "build/compilers/GC/3.0a5.2/mwcceppc.exe"
-flags = "-nodefaults -proc gekko -align powerpc -enum int -fp hardware -Cpp_exceptions off -O4,p -inline auto -pragma \"cats off\" -pragma \"warn_notinlined off\" -maxerrors 1 -nosyspath -RTTI off -fp_contract on -str reuse -multibyte -RTTI on"
+flags = "-nodefaults -proc gekko -align powerpc -enum int -fp hardware -Cpp_exceptions off -O4,p -pragma \"cats off\" -pragma \"warn_notinlined off\" -maxerrors 1 -nosyspath -RTTI off -fp_contract on -multibyte -inline off -str reuse,readonly -RTTI on -ipa file -sym on"
 
 # tools/common/report_diff.py: units dtk makes from the code no source file
 # claims yet
