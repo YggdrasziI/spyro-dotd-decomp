@@ -70,6 +70,13 @@ hypothesis here until a function of this game matches with it.
 - `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL
   does (`main.dol: OK` with the unit `Matching`).
 
+- Copies of a small structure with fields of several sizes: the assignment `a = b` calls the
+  implicit operator (a function, field by field), while `T a = b;` and a constructor's
+  initializer list copy words in place. A call in one place and words in another for the same
+  type tell which form each used (`UnkSquadSpawn`, 0x800150F0 and 0x800155B8).
+- An inline virtual function is also emitted by a unit that only calls it through the vtable:
+  `vfDC` and `vfD8` of `IKHkEnemy`, `vf168` of `IKGrpEnemy` (`unit_80013250`).
+
 ## Data layout
 
 - A dtk-inferred object size can include the alignment padding after the object;
@@ -124,6 +131,10 @@ hypothesis here until a function of this game matches with it.
 
 - `beq` over an unconditional `b` to the common return (`vf30__8IKAnchor`): a
   `switch` with a single `case 0` under `-opt nopeephole`; `if (!x)` gives `bne`.
+
+- `x < y ? 0 : x - y` on sign-extended values: only `if (x < y) { return 0; } return x - y;`
+  gives `subfc`/`srwi`/`srwi`/`subfe`/`andc`. The test `x > y` gives `and`, `x >= y` in a
+  `?:` gives `xoris` (`fn_80014F28`, `unit_80013250`).
 
 ## Bit fields and hardware registers
 

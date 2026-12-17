@@ -2,16 +2,16 @@
 #define GAME_UNKGAME_H
 
 class UnkHeroes;
-class UnkLevel;
+class IKGrpEnemy;
 
 // Object at 0x8C of the globals; its real class is unknown.
 class UnkGame {
 public:
-    UnkLevel* fn_80010534() { return m4; }
+    IKGrpEnemy* fn_80010534() { return m4; }
     UnkHeroes* fn_8001053C() { return m8; }
 
     int m0;
-    UnkLevel* m4;
+    IKGrpEnemy* m4;
     UnkHeroes* m8;
 };
 

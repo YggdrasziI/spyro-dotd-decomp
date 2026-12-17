@@ -60,6 +60,10 @@ game/unit_80012AE4.cpp:
 	.data       start:0x804C8948 end:0x804C89E0
 	.sdata2     start:0x805CED08 end:0x805CED10
 
+game/unit_80013250.cpp:
+	.text       start:0x80013250 end:0x8001576C
+	.sdata2     start:0x805CED10 end:0x805CED20
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800

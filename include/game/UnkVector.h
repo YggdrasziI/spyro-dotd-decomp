@@ -4,6 +4,7 @@
 #include "game/UnkArrayBase.h"
 #include "game/UnkConstruct.h"
 #include "game/UnkMemory.h"
+#include "stdlib.h"
 
 // Growing array that constructs and destroys its elements, unlike UnkArray. Methods are
 // named after the address of their first copy in the DOL.
@@ -54,6 +55,17 @@ public:
     void fn_80012044(unsigned long n) {
         mCapacity = n;
         mData = (T*)fn_801F3FFC(n * sizeof(T));
+    }
+    // Sorts the elements
+    void fn_80015394(int (*compare)(const void*, const void*)) {
+        qsort(mData, mSize, sizeof(T), compare);
+    }
+    // Destroys the elements
+    void fn_800153BC() {
+        for (unsigned long i = 0; i < mSize; i++) {
+            mData[i].~T();
+        }
+        mSize = 0;
     }
     // Sets the size; the new elements are constructed, the removed ones destroyed
     void fn_8001207C(unsigned long n) {

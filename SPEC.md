@@ -99,12 +99,13 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkTimes.h`, `UnkVec3.h`, `UnkFlags32.h`, `UnkPlacementNew.h`, `UnkVector.h` (array
   that constructs its elements) and `UnkConstruct.h`, `UnkSet.h` (fixed array),
   `UnkList.h`, `UnkPool.h`, `UnkPoolList.h`, `UnkRef.h`, `UnkEvent.h`, `UnkMatrix.h`,
-  `UnkNode.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`, `UnkLevel.h`,
+  `UnkNode.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`,
   `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`, `UnkGroupData.h`,
   `UnkGroupRoot.h`, `UnkSquadState.h`, `UnkLifeManager.h`, `UnkMessage.h`, `UnkQuery.h`,
   `UnkGetter.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
-  `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `CSBaseNode.h`,
+  `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
+  `CKGrpPoolSquad.h`, `CSBaseNode.h`,
   `CSPriorityBaseNode.h`. One header per block of inline functions in the DOL
   (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.

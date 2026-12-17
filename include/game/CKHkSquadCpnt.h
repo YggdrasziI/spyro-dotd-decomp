@@ -17,6 +17,9 @@ public:
     bool m2A;
     UnkFlags32 m2C;
 
+    void fn_8001542C(unsigned char kind) { m28 = kind; }
+    UnkVec3& fn_80015434() { return m0; }
+    UnkVec3& fn_80015438() { return mC; }
     int fn_80010550() { return m24; }
     unsigned char fn_80010558() { return m28; }
     bool fn_80010560() { return m2A; }

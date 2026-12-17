@@ -2,10 +2,10 @@
 #define GAME_CKGRPSQUAD_H
 
 #include "game/IKGroup.h"
+#include "game/IKGrpEnemy.h"
 #include "game/IKHkEnemy.h"
 #include "game/UnkArray.h"
 #include "game/UnkEvent.h"
-#include "game/UnkLevel.h"
 #include "game/UnkPoolList.h"
 #include "game/UnkSquadState.h"
 #include "game/UnkVector.h"
@@ -13,7 +13,8 @@
 struct UnkSquadPair {
     unsigned char m0;
     unsigned char m1;
-    char m2[2];
+    unsigned char m2;
+    unsigned char m3;
 };
 
 struct UnkSquadItem {
@@ -64,7 +65,7 @@ public:
     virtual void vf74() {}
     virtual void vf7C() {}
 
-    UnkLevel* fn_8000E0A8();
+    IKGrpEnemy* fn_8000E0A8();
     UnkGroupData* fn_8000E0D0();
     void fn_8000E0D8(IKHkEnemy* enemy);
     void fn_8000E48C();
@@ -90,16 +91,34 @@ public:
     float fn_80012EA4(unsigned long point);
     int fn_80012F1C(unsigned long);
     bool fn_80012F44(unsigned long state);
+    IKHkEnemy* fn_80013250(unsigned char place);
+    void fn_8001338C(unsigned char place, IKHkEnemy* enemy);
+    IKHkEnemy* fn_80013434(unsigned char place);
+    void fn_800135A0(IKHkEnemy* enemy);
     void fn_8001369C();
     void fn_80013798();
+    void fn_8001399C();
     void fn_80013AB0(UnkTimes* times);
     void fn_80013BCC();
     void fn_80013EAC(unsigned long place);
+    void fn_80013FA8(unsigned long place);
+    void fn_80014024(unsigned long place, int count);
+    unsigned long fn_80014148(unsigned char place);
+    void fn_800141F8();
+    void fn_80014CF0(IKHkEnemy* enemy);
     void fn_80014D9C();
     bool fn_80014E3C();
     void fn_80014EAC();
     signed char fn_80014EB0(unsigned long place);
     unsigned long fn_800140AC(unsigned char place);
+    unsigned char fn_80014F28(unsigned long place);
+    UnkGroupPlace& fn_80014FA0(unsigned long place) { return fn_8000E0D0()->fn_80015090(place); }
+    CKGrpPoolSquad* fn_80014FD4(unsigned long place) {
+        return fn_8000E0D0()->fn_80015090(place).m0;
+    }
+    void fn_8001500C(unsigned long place) { fn_8000E0D0()->fn_8001E448(place, 1); }
+    bool fn_80015044() { return m58.fn_8000FBF8(m55).m1C != -1; }
+    UnkSquadState& fn_80015084() { return m58.fn_8000FBF8(m55); }
     CKChoreography* fn_80012A20() { return m58.fn_8000FBF8(m55).m34; }
     unsigned long fn_8000F57C() { return fn_8000E0D0()->m4C.fn_8000CEAC(); }
 

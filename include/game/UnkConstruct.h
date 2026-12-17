@@ -19,4 +19,10 @@ inline void fn_8000DAB0(T* element, const T& value) {
     new (element) T(value);
 }
 
+// Constructs an element from a value of another type
+template <typename T, typename U>
+inline T* fn_80015728(T* element, const U& value) {
+    return new (element) T(value);
+}
+
 #endif

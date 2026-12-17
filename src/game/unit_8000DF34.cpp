@@ -42,7 +42,7 @@ void UnkStrippedConstruct(int* element, int value) {
     fn_8000DAB0(element, value);
 }
 
-UnkLevel* CKGrpSquad::fn_8000E0A8() { return fn_80010544(-1)->fn_80010534(); }
+IKGrpEnemy* CKGrpSquad::fn_8000E0A8() { return fn_80010544(-1)->fn_80010534(); }
 
 UnkGroupData* CKGrpSquad::fn_8000E0D0() { return m1C; }
 

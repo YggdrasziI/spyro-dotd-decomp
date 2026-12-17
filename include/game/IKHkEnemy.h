@@ -4,6 +4,8 @@
 #include "game/CKHkSquadCpnt.h"
 #include "game/IKHook.h"
 
+class CKGrpSquad;
+
 // Class name from RTTI (.sdata 0x805CA2E0). Of its virtual functions, only vfF0 is known.
 class IKHkEnemy : public IKHook {
 public:
@@ -16,13 +18,33 @@ public:
     virtual void vfCC();
     virtual void vfD0();
     virtual void vfD4();
-    virtual void vfD8();
-    virtual void vfDC();
-    virtual void vfE0();
+    virtual void vfD8() {}
+    virtual int vfDC(CKGrpSquad* group) { return 1; }
+    virtual void vfE0(const UnkVec3& position, const UnkVec3& direction, int);
     virtual void vfE4();
     virtual void vfE8();
     virtual void vfEC();
     virtual CKHkSquadCpnt* vfF0();
+
+    IKHkEnemy* fn_80015114() { return mB8; }
+    void fn_80015124(unsigned long place) { m1B4 = place; }
+    void fn_8001512C(void* value) { m188 = value; }
+    void fn_80015134(CKGrpSquad* group) { m168 = group; }
+    void fn_8001513C(bool value) { mC.fn_800108D8(4, value); }
+    bool fn_80015150() { return mC.fn_800108B8(5); }
+    bool fn_8001515C() { return mC.fn_800108B8(3); }
+    bool fn_80015168() { return mC.fn_800108B8(4); }
+    void fn_80015174(bool value) { mC.fn_800108D8(5, value); }
+    CKGrpSquad* fn_80015184() { return m168; }
+
+    char m20[0xB8 - 0x20];
+    IKHkEnemy* mB8; // next enemy of the group it comes from
+    char mBC[0x168 - 0xBC];
+    CKGrpSquad* m168;
+    char m16C[0x188 - 0x16C];
+    void* m188;
+    char m18C[0x1B4 - 0x18C];
+    unsigned long m1B4;
 };
 
 #endif
