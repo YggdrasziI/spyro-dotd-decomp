@@ -17,7 +17,7 @@ public:
     virtual int vf18();
     virtual unsigned long vf1C();
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
 
     void fn_802D7314(const UnkVec3& position);

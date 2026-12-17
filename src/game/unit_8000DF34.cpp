@@ -411,7 +411,7 @@ public:
     virtual int vf18() { return 0; }
     virtual unsigned long vf1C() { return 0; }
     virtual int vf28(int mode) { return IKGroup<IKHkEnemy>::vf28(mode); }
-    virtual int vf2C(UnkStream* stream) { return IKGroup<IKHkEnemy>::vf2C(stream); }
+    virtual int vf2C(UnkStream* stream, int mode) { return IKGroup<IKHkEnemy>::vf2C(stream, mode); }
     virtual int vf30(UnkStream* stream, int mode) {
         return IKGroup<IKHkEnemy>::vf30(stream, mode);
     }

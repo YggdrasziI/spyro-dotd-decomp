@@ -31,8 +31,8 @@ int CKGrpS08PoolEnemy::vf28(int mode) {
     return 1;
 }
 
-int CKGrpS08PoolEnemy::vf2C(UnkStream* stream) {
-    CKGrpPoolSquad::vf2C(stream);
+int CKGrpS08PoolEnemy::vf2C(UnkStream* stream, int mode) {
+    CKGrpPoolSquad::vf2C(stream, mode);
     return 1;
 }
 

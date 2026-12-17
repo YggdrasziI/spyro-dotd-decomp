@@ -28,7 +28,7 @@ public:
     }
     virtual void vf14() {}
     virtual int vf28(int mode) { return 1; }
-    virtual int vf2C(UnkStream* stream) { return 1; }
+    virtual int vf2C(UnkStream* stream, int mode) { return 1; }
     virtual int vf30(UnkStream* stream, int mode) { return 1; } // reads the object
     virtual int vf34(int mode) { return 1; }
     virtual int vf38() { return 1; }

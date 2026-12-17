@@ -19,22 +19,32 @@ public:
     virtual int vf18() { return 4; }
     virtual unsigned long vf1C() { return 46; }
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual int vfBC();
     virtual int vfD0() { return 0; }
     virtual int vfF0() { return 46; }
 
-    float m2C;
-    float m30;
-    float m34;
+    float fn_8002A914() { return m30; }
+    float fn_8002A91C() { return m2C; }
+    float fn_8002A924() { return m34; }
+    float fn_8002A92C() { return m38; }
+    float fn_8002A934() { return m3C; }
+    float fn_8002A93C() { return m44; }
+    float fn_8002A944() { return m40; }
+    float fn_8002A94C() { return m48; }
+    float fn_8002A954() { return m4C; }
+
+    float m2C; // weight of a weapon
+    float m30; // gravity
+    float m34; // speeds of rotation
     float m38;
     float m3C;
-    float m40;
-    float m44;
-    float m48;
-    float m4C;
+    float m40; // smallest angle above the ground of a thrown weapon
+    float m44; // time before a weapon on the ground disappears
+    float m48; // strength given to a thrown weapon
+    float m4C; // time it lasts
     float m50;
 };
 

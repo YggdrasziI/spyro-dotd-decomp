@@ -55,13 +55,13 @@ IKHook* UnkStrippedVectors(UnkVector<UnkZoneTarget*, 1>* targets,
     return 0;
 }
 
-int CKS08FightZoneCpnt::vf2C(UnkStream* stream) {
+int CKS08FightZoneCpnt::vf2C(UnkStream* stream, int mode) {
     unsigned long targets;
     unsigned long receivers;
     unsigned long flags;
     unsigned long zones;
     unsigned long i;
-    CKFightZoneCpnt::vf2C(stream);
+    CKFightZoneCpnt::vf2C(stream, mode);
     stream->fn_8000DCE4(&m18, 1);
     stream->fn_8000DCE4(&m1C, 1);
     stream->fn_8000DD78(&m20, 1);

@@ -91,7 +91,7 @@ public:
     virtual unsigned long vf1C() { return 95; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual void vf3C();
@@ -187,6 +187,7 @@ public:
     bool fn_80020E4C() { return mC.fn_800108B8(10); }
     bool fn_80020E58() { return mC.fn_800108B8(9); }
 
+    CKHkDetectorGroup* fn_8002A90C() { return m30; }
     unsigned long fn_80028E00() { return m3C; }
     bool fn_800243C4() { return m10D; }
     unsigned long fn_800243CC() { return m40.fn_8000CEAC(); }

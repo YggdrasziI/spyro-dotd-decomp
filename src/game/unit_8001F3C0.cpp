@@ -58,8 +58,8 @@ int CKGrpFightZone::vf28(int mode) {
     return 1;
 }
 
-int CKGrpFightZone::vf2C(UnkStream* stream) {
-    IKGroup<IKHkEnemy>::vf2C(stream);
+int CKGrpFightZone::vf2C(UnkStream* stream, int mode) {
+    IKGroup<IKHkEnemy>::vf2C(stream, mode);
     return 1;
 }
 

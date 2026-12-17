@@ -32,8 +32,8 @@ int CKGrpS08WeaponPool::vf28(int mode) {
     return 1;
 }
 
-int CKGrpS08WeaponPool::vf2C(UnkStream* stream) {
-    IKGroup<IKHook>::vf2C(stream);
+int CKGrpS08WeaponPool::vf2C(UnkStream* stream, int mode) {
+    IKGroup<IKHook>::vf2C(stream, mode);
     return 1;
 }
 

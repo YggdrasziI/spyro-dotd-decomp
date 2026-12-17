@@ -36,8 +36,8 @@ int CKGrpPoolSquad::vf28(int mode) {
     return 1;
 }
 
-int CKGrpPoolSquad::vf2C(UnkStream* stream) {
-    IKGroup<IKHook>::vf2C(stream);
+int CKGrpPoolSquad::vf2C(UnkStream* stream, int mode) {
+    IKGroup<IKHook>::vf2C(stream, mode);
     return 1;
 }
 

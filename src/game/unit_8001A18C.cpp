@@ -49,8 +49,8 @@ int CKS08EnemyElement::vf28(int mode) {
     return 1;
 }
 
-int CKS08EnemyElement::vf2C(UnkStream* stream) {
-    IKSerializable::vf2C(stream);
+int CKS08EnemyElement::vf2C(UnkStream* stream, int mode) {
+    IKSerializable::vf2C(stream, mode);
     return 1;
 }
 

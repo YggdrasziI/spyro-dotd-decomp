@@ -9,6 +9,7 @@
 class CKHkDetectorGroup : public IKHook {
 public:
     virtual bool vfC4() { return m4C.fn_800108B8(0); }
+    virtual bool vfC8(const UnkVec3& position); // it holds the point
 
     char m20[0x4C - 0x20];
     UnkFlags32 m4C;

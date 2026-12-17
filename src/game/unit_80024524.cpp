@@ -151,8 +151,8 @@ int IKHkEnemy::vf28(int mode) {
     return 1;
 }
 
-int IKHkEnemy::vf2C(UnkStream* stream) {
-    IKHook::vf2C(stream);
+int IKHkEnemy::vf2C(UnkStream* stream, int mode) {
+    IKHook::vf2C(stream, mode);
     return 1;
 }
 

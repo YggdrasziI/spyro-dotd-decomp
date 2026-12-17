@@ -19,7 +19,7 @@ public:
     virtual int vf18();
     virtual unsigned long vf1C();
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual void vf54() = 0;
     virtual void vf58() = 0;

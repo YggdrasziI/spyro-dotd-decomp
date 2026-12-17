@@ -22,6 +22,11 @@ inline float fn_8002845C(float a, float b) {
 // Square
 inline float fn_8002846C(float value) { return value * value; }
 
+// Value between two others
+inline float fn_8002A95C(float smallest, float value, float largest) {
+    return value <= smallest ? smallest : value >= largest ? largest : value;
+}
+
 // Absolute value
 inline float fn_8001591C(float value) {
     *(unsigned long*)&value &= 0x7FFFFFFF;

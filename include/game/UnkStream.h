@@ -6,7 +6,7 @@
 
 class UnkStream;
 
-// Resolves the references read from a stream. Only vf28, vf2C and vf4C are known.
+// Resolves the references read from a stream. Only vf28, vf2C, vf4C and vf50 are known.
 class UnkStreamRef {
 public:
     virtual void vf8();
@@ -27,6 +27,7 @@ public:
     virtual void vf44();
     virtual void vf48();
     virtual int vf4C(UnkStream* stream, void* object); // writes
+    virtual int vf50(UnkStream* stream, void* data, int count);
 };
 
 // Stream the objects are read from (little-endian data). vf18 reads `size` bytes.
@@ -102,6 +103,13 @@ public:
             return mC->vf4C(this, object);
         }
         return vf24(&object, 4);
+    }
+    // Writes `count` references.
+    int fn_8002A88C(void* data, int count) {
+        if (mC != 0) {
+            return mC->vf50(this, data, count);
+        }
+        return vf24(data, count * 4);
     }
     int fn_8002436C(bool* data, int count) { return vf24(data, count); } // writes
 

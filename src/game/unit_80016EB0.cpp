@@ -56,13 +56,13 @@ int CKGrpS08Enemy::vf28(int mode) {
     return 1;
 }
 
-int CKGrpS08Enemy::vf2C(UnkStream* stream) {
-    IKGrpEnemy::vf2C(stream);
+int CKGrpS08Enemy::vf2C(UnkStream* stream, int mode) {
+    IKGrpEnemy::vf2C(stream, mode);
     return 1;
 }
 
 // Stand-in, not in the DOL: there an earlier function uses the elements of m180.
-void UnkStrippedObject(UnkVector<UnkEnemyObject*, 1>* vector, UnkStream* stream) {
+void UnkStrippedObject(UnkVector<CKGrpS08WeaponPool*, 1>* vector, UnkStream* stream) {
     stream->fn_8000CF50(&vector->fn_8000FBF8(0));
 }
 
@@ -362,10 +362,10 @@ void CKGrpS08Enemy::vf160(CKGrpFightZone* zone) {
 
 void CKGrpS08Enemy::vf164(CKGrpFightZone* zone) {
     IKGrpEnemy::vf164(zone);
-    UnkWeapon* weapon;
+    CKHkS08Weapon* weapon;
     unsigned long count = m190->fn_8001962C();
     for (unsigned long i = 0; count > i; i++) {
-        weapon = (UnkWeapon*)m190->fn_8001965C(i);
+        weapon = (CKHkS08Weapon*)m190->fn_8001965C(i);
         if (!weapon->fn_8001969C()) {
             weapon->vfCC();
             weapon->vfD0();

@@ -42,8 +42,8 @@ int CKHkS08Shield::vf28(int mode) {
     return 1;
 }
 
-int CKHkS08Shield::vf2C(UnkStream* stream) {
-    IKHook::vf2C(stream);
+int CKHkS08Shield::vf2C(UnkStream* stream, int mode) {
+    IKHook::vf2C(stream, mode);
     stream->fn_8000DD78(&m20, 1);
     return 1;
 }

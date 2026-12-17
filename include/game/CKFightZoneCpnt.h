@@ -23,7 +23,7 @@ public:
     virtual int vf18() { return 6; }
     virtual unsigned long vf1C() { return 55; }
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual void vf54(CKGrpSquad* group) = 0; // a group enters the zone
     virtual void vf58(CKGrpSquad* group) = 0; // a group leaves it

@@ -1,6 +1,8 @@
 #ifndef GAME_CKGRPS08ENEMY_H
 #define GAME_CKGRPS08ENEMY_H
 
+#include "game/CKGrpS08WeaponPool.h"
+#include "game/CKHkS08Weapon.h"
 #include "game/IKGrpEnemy.h"
 #include "game/UnkEnemyState.h"
 #include "game/UnkEvent.h"
@@ -8,11 +10,10 @@
 #include "game/UnkFloat2.h"
 #include "game/UnkSet.h"
 #include "game/UnkVector.h"
-#include "game/UnkWeapon.h"
+#include "game/UnkWeaponGroup.h"
 
 class CKHkS08Enemy;
 class UnkContact;
-class UnkEnemyObject;
 class CKS08FightZoneCpnt;
 
 // Tables read by the inline functions of CKGrpS08Enemy, one value or row for each of the 9
@@ -80,7 +81,7 @@ public:
     virtual unsigned long vf1C() { return 41; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual int vf44(UnkQuery* query, int mode);
@@ -164,8 +165,11 @@ public:
     int fn_8001890C(unsigned long) { return m58.fn_80010B10(); }
 
     unsigned long fn_80018914() { return m190->fn_8001962C(); }
-    UnkWeapon* fn_8001891C(unsigned long i) { return (UnkWeapon*)m190->fn_8001965C(i); }
+    CKHkS08Weapon* fn_8001891C(unsigned long i) { return (CKHkS08Weapon*)m190->fn_8001965C(i); }
     unsigned long fn_80018924() { return m154; }
+    CKGrpS08WeaponPool* fn_8002A8D4(unsigned long i) { return m180.fn_8000FBF8(i); }
+    UnkWeaponGroup* fn_8002A8FC() { return m190; }
+    unsigned long fn_8002A904() { return m194; }
     IKBaseGroup* fn_80029418(unsigned long i) { return m19C.fn_8000FBF8(i); }
     IKBaseGroup* fn_80029440() { return m1AC; }
     UnkEnemyState* fn_80024410() { return &m1BC; }
@@ -184,7 +188,7 @@ public:
     unsigned char m174;
     UnkFlags32 m178;
     void* m17C;
-    UnkVector<UnkEnemyObject*, 1> m180;
+    UnkVector<CKGrpS08WeaponPool*, 1> m180;
     int m18C;
     UnkWeaponGroup* m190;
     unsigned long m194;

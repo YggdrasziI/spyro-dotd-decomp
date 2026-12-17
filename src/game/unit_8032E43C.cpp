@@ -30,8 +30,8 @@ int IKAnchor::vf28(int mode) {
     return 1;
 }
 
-int IKAnchor::vf2C(UnkStream* stream) {
-    IKSerializable::vf2C(stream);
+int IKAnchor::vf2C(UnkStream* stream, int mode) {
+    IKSerializable::vf2C(stream, mode);
     return 1;
 }
 

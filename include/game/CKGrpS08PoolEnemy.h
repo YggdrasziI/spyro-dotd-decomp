@@ -22,7 +22,7 @@ public:
     virtual int vf18() { return 4; }
     virtual unsigned long vf1C() { return 45; }
     virtual int vf28(int mode);
-    virtual int vf2C(UnkStream* stream);
+    virtual int vf2C(UnkStream* stream, int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual int vfBC();

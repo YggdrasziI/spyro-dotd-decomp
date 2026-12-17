@@ -24,7 +24,7 @@ public:
     }
     virtual void vf14() { fn_80027DBC(); }
     virtual int vf28(int mode) { return fn_801FE084(mode); }
-    virtual int vf2C(UnkStream* stream) { return fn_801FE0E4(stream); }
+    virtual int vf2C(UnkStream* stream, int mode) { return fn_801FE0E4(stream, mode); }
     virtual int vf30(UnkStream* stream, int mode) { return fn_801FE108(stream, mode); }
     virtual void vf54() {}
     virtual void vf58() {}
@@ -39,7 +39,7 @@ public:
     virtual void vfC0(int, int);
 
     int fn_801FE084(int mode);
-    int fn_801FE0E4(UnkStream* stream);
+    int fn_801FE0E4(UnkStream* stream, int mode);
     int fn_801FE108(UnkStream* stream, int mode);
     CSGBranch* fn_8001084C() { return m1C.fn_8001086C(); }
     bool fn_80024438(); // hidden

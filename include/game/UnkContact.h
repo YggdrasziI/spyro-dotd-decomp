@@ -21,6 +21,8 @@ public:
         }
     }
 
+    UnkTouchFilter& fn_8002A700() { return m8; }
+
     float m0; // above the position
     float m4;
     UnkTouchFilter m8;
