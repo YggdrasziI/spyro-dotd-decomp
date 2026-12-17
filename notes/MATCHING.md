@@ -131,12 +131,22 @@ hypothesis here until a function of this game matches with it.
 - `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL
   does (`main.dol: OK` with the unit `Matching`).
 
+- `andc` for `(a >> n) & ~(-1 << w)`: shift into a local variable first, then mask it. In one
+  expression the compiler emits `not` and `and` (`UnkFlags32::fn_800279E0`, `unit_80024524`).
+- `cmplwi` instead of `cmpwi`, or no `clrlwi` after a call: the function called returns an
+  unsigned type, or a `bool` compared with `true` (`vf1C`, `vf108`, `unit_80024524`).
 - Copies of a small structure with fields of several sizes: the assignment `a = b` calls the
   implicit operator (a function, field by field), while `T a = b;` and a constructor's
   initializer list copy words in place. A call in one place and words in another for the same
   type tell which form each used (`UnkSquadSpawn`, 0x800150F0 and 0x800155B8).
 - An inline virtual function is also emitted by a unit that only calls it through the vtable:
   `vfDC` and `vfD8` of `IKHkEnemy`, `vf168` of `IKGrpEnemy` (`unit_80013250`).
+- Two vtables of one unit come in the reverse order of their classes in the source: the class
+  whose vtable comes first is defined last. `CKEnemyAnimControlParams.h` is included between
+  `IKHook.h` and `IKHkEnemy` (`unit_80024524`).
+- One inline function of a block out of place, whatever its position in the class: it is in the
+  `.inl` of the header, or belongs to the derived class (`CSGLeaf::fn_800288DC`,
+  `CTrailNodeFx::fn_80028D7C`, `CParticlesNodeFx::fn_8002888C`, `unit_80024524`).
 
 ## Data layout
 
