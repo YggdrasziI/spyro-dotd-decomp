@@ -50,7 +50,7 @@ public:
     virtual int vf34();
     virtual void vf3C();
     virtual int vf40(UnkCommand* command);
-    virtual int vf44();
+    virtual int vf44(UnkQuery* query, int mode);
     virtual void vf54();
     virtual void vf58();
     virtual void vf6C();
@@ -83,6 +83,13 @@ public:
     void fn_8000F1A0();
     void fn_8000F248();
     void fn_8000F2EC();
+    int fn_80012CC8(unsigned long place);
+    int fn_80012D24(unsigned long);
+    int fn_80012D94(unsigned long place);
+    float fn_80012DEC(unsigned long);
+    float fn_80012EA4(unsigned long point);
+    int fn_80012F1C(unsigned long);
+    bool fn_80012F44(unsigned long state);
     void fn_8001369C();
     void fn_80013798();
     void fn_80013AB0(UnkTimes* times);
@@ -91,6 +98,8 @@ public:
     void fn_80014D9C();
     bool fn_80014E3C();
     void fn_80014EAC();
+    signed char fn_80014EB0(unsigned long place);
+    unsigned long fn_800140AC(unsigned char place);
     CKChoreography* fn_80012A20() { return m58.fn_8000FBF8(m55).m34; }
     unsigned long fn_8000F57C() { return fn_8000E0D0()->m4C.fn_8000CEAC(); }
 

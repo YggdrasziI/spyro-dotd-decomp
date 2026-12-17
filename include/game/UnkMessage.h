@@ -21,4 +21,15 @@ inline int fn_80012A84(int a, int b) {
     return 1;
 }
 
+// Combines two results of vf44.
+inline int fn_800131D4(int a, int b) {
+    if (a == 2 || b == 2) {
+        return 2;
+    }
+    if (a == 0 || b == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 #endif

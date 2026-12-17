@@ -10,6 +10,7 @@
 #include "game/UnkStream.h"
 
 class IKSerializable;
+class UnkQuery;
 struct UnkCommand;
 
 extern "C" int fn_8020A328(IKSerializable* object);
@@ -33,7 +34,7 @@ public:
     virtual int vf38() { return 1; }
     virtual void vf3C() {}
     virtual int vf40(UnkCommand* command) { return 1; }
-    virtual int vf44() { return 1; }
+    virtual int vf44(UnkQuery* query, int mode) { return 1; }
     virtual int vf48() { return 0; }
     virtual int vf4C() { return fn_8020A980(0, "K_Err: K_ERROR"); }
     virtual int vf50() { return fn_8020A328(this); }

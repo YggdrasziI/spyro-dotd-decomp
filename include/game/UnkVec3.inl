@@ -49,3 +49,10 @@ inline float UnkVec3::fn_80010720(const UnkVec3& other) const {
 inline bool UnkVec3::operator!=(const UnkVec3& other) const {
     return x != other.x || y != other.y || z != other.z;
 }
+
+// Horizontal distance
+inline float UnkVec3::fn_8001322C(const UnkVec3& other) const {
+    float dx = x - other.x;
+    float dz = z - other.z;
+    return fn_8020A250(dx * dx + dz * dz);
+}

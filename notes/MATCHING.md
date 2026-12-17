@@ -127,6 +127,9 @@ hypothesis here until a function of this game matches with it.
 
 ## Bit fields and hardware registers
 
+- An assignment operator that ends with `mr r3, r4` returns its argument: `return other;`
+  with a const reference as return type (`UnkGetter`, 0x8001317C).
+
 ## Loops
 
 - `bge end` then an unconditional `b` to the loop's start, where a plain `for` ends with

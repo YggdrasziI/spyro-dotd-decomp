@@ -14,6 +14,7 @@ public:
     float fn_80010644(const UnkVec3& other) const;
     void fn_80010668(const UnkVec3& a, const UnkVec3& b);
     float fn_8001069C();
+    float fn_8001322C(const UnkVec3& other) const;
     float fn_80010720(const UnkVec3& other) const;
     bool operator!=(const UnkVec3& other) const;
 
