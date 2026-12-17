@@ -17,6 +17,10 @@ public:
     UnkHeroes* fn_8001053C() { return m8; }
     UnkGameStats* fn_80019620() { return m6C; }
     UnkGameStats* fn_80019628();
+    void fn_8018EE68();
+    void fn_8018EEEC(float value);
+    void fn_8018EF44(float value);
+    void fn_8018EF9C(float value);
 
     int m0;
     IKGrpEnemy* m4;

@@ -18,9 +18,13 @@ public:
         return IKLife::vfC(id);
     }
     UnkNode* fn_8001084C() { return m1C.fn_8001086C(); }
+    bool fn_80024438(); // hidden
+    void fn_8002445C(bool visible);
 
     int m18;
     UnkRef<UnkNode> m1C;
 };
+
+#include "game/IKHook.inl"
 
 #endif

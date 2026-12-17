@@ -22,7 +22,7 @@ public:
     virtual int vfC(unsigned long id);
     virtual void vf14();
     virtual int vf28(int mode);
-    virtual int vf2C(int mode);
+    virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
     virtual void vf54();
     virtual void vf58();
@@ -53,7 +53,7 @@ public:
     }
     UnkGroupRoot* fn_80010C1C();
     int fn_801FA584(int mode);
-    int fn_801FA650(int mode);
+    int fn_801FA650(UnkStream* stream);
     int fn_801FA674(UnkStream* stream, int mode);
 
     UnkList<IKBaseGroup> m18;

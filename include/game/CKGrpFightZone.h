@@ -91,7 +91,7 @@ public:
     virtual int vf1C() { return 95; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
-    virtual int vf2C(int mode);
+    virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual void vf3C();
@@ -186,6 +186,12 @@ public:
     bool fn_80020E40() { return mC.fn_800108B8(8); }
     bool fn_80020E4C() { return mC.fn_800108B8(10); }
     bool fn_80020E58() { return mC.fn_800108B8(9); }
+
+    bool fn_800243C4() { return m10D; }
+    unsigned long fn_800243CC() { return m40.fn_8000CEAC(); }
+    CKGrpSquad* fn_800243D4(unsigned long i) { return m40.fn_8000CE9C(i); }
+    int fn_800243FC() { return fn_80022810(0); }
+    void fn_80024404() { m104.fn_80271FF4(this); }
 
     CKFightZoneCpnt* m2C;
     CKHkDetectorGroup* m30; // detects the player in the fight

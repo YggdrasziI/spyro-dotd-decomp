@@ -32,7 +32,7 @@ public:
     virtual int vf18() { return 12; }
     virtual int vf1C() { return 15; }
     virtual int vf28(int mode);
-    virtual int vf2C(int mode);
+    virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
 
     void fn_8000D2D4();

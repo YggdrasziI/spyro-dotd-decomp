@@ -106,10 +106,12 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkWeapon.h`, `UnkEnemyState.h`, `UnkEnemyTarget.h`, `UnkElementMotion.h`,
   `UnkEnemyElementType.h`, `UnkSegment.h`, `UnkServices.h`, `UnkHitPart.h`,
   `UnkCollision.h`, `UnkContactObject.h`, `UnkContact.h`, `UnkFlags8.h`,
-  `UnkFxService.h`, `UnkBranch.h`;
+  `UnkFxService.h`, `UnkBranch.h`, `UnkZoneTarget.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
-  `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`,
+  `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`, `IKHkMeca.h`, `CKHkContextualMeca.h`,
+  `CKHkS08FogHorn.h`, `CKHkS08CristalReceiver.h`, `CKHkCrumblyZoneMultiState.h`,
+  `CKHkS08CrumblyZoneMultiState.h`,
   `CKFightZoneCpnt.h`, `CKS08FightZoneCpnt.h`, `CKGrpFightZone.h`,
   `CKFightZoneSectorGrpRoot.h`, `CKHkDetectorGroup.h`,
   `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,

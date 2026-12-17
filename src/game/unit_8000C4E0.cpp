@@ -34,7 +34,7 @@ int CKChoreography::vf28(int mode) {
     return 1;
 }
 
-int CKChoreography::vf2C(int mode) { return 1; }
+int CKChoreography::vf2C(UnkStream* stream) { return 1; }
 
 int CKChoreography::vf30(UnkStream* stream, int mode) {
     if (mode != 4 && mode != 5 && mode != 6 && mode != 7) {

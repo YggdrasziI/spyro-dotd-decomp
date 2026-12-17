@@ -28,6 +28,7 @@ public:
     UnkVec3& fn_8001B6DC();
 
     void fn_80015440(bool value) { m10.fn_800108D8(2, value); }
+    bool fn_80024494() { return m10.fn_800108B8(2); }
 
     int m0;
     UnkNodeData* m4;

@@ -39,7 +39,7 @@ int CKGrpSquad::vf28(int mode) {
     return 1;
 }
 
-int CKGrpSquad::vf2C(int mode) { return 1; }
+int CKGrpSquad::vf2C(UnkStream* stream) { return 1; }
 
 // Reads the group.
 int CKGrpSquad::vf30(UnkStream* stream, int mode) {

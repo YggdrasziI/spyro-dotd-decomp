@@ -56,8 +56,8 @@ int CKGrpS08Enemy::vf28(int mode) {
     return 1;
 }
 
-int CKGrpS08Enemy::vf2C(int mode) {
-    IKGrpEnemy::vf2C(mode);
+int CKGrpS08Enemy::vf2C(UnkStream* stream) {
+    IKGrpEnemy::vf2C(stream);
     return 1;
 }
 

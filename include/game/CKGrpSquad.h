@@ -55,7 +55,7 @@ public:
     virtual int vf1C() { return 24; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
-    virtual int vf2C(int mode);
+    virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual void vf3C();
@@ -126,6 +126,7 @@ public:
         return fn_8000E0D0()->fn_80015090(place).m0;
     }
     void fn_8001500C(unsigned long place) { fn_8000E0D0()->fn_8001E448(place, 1); }
+    bool fn_80024418() { return m55 == m54; } // in its first state
     bool fn_80015044() { return m58.fn_8000FBF8(m55).m1C != -1; }
     UnkSquadState& fn_80015084() { return m58.fn_8000FBF8(m55); }
     CKChoreography* fn_80012A20() { return m58.fn_8000FBF8(m55).m34; }

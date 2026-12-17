@@ -74,6 +74,13 @@ public:
         mData[mSize] = value;
         mSize++;
     }
+    // Removes element i, the last one takes its place
+    void fn_800242E0(unsigned long i) {
+        mSize--;
+        if (i != mSize) {
+            mData[i] = mData[mSize];
+        }
+    }
     // Removes a value, the last element takes its place
     bool fn_80021EA4(const T& value) {
         for (unsigned long i = 0; i < mSize; i++) {

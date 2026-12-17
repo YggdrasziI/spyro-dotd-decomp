@@ -23,7 +23,7 @@ public:
     virtual int vf18() { return 6; }
     virtual int vf1C() { return 55; }
     virtual int vf28(int mode);
-    virtual int vf2C(int mode);
+    virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
     virtual void vf54(CKGrpSquad* group) = 0; // a group enters the zone
     virtual void vf58(CKGrpSquad* group) = 0; // a group leaves it
@@ -31,14 +31,14 @@ public:
     virtual void vf60(UnkTimes* times) {}
     virtual void vf64() {}
     virtual void vf68(CKGrpFightZone* zone) { m8 = zone; }
-    virtual void vf6C() {}
+    virtual void vf6C(int count) {}
     virtual int vf70() { return 0; }
     virtual int vf74() { return 0; }
     virtual int vf78() { return 0; }
     virtual void vf7C(int) {}
     virtual void vf80(int) {}
 
-    int m4;
+    unsigned long m4; // kind of fight
     CKGrpFightZone* m8;
 };
 

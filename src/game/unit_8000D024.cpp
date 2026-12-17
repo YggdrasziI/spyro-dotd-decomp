@@ -33,7 +33,7 @@ int CKChoreoKey::vf28(int mode) {
     return 1;
 }
 
-int CKChoreoKey::vf2C(int mode) { return 1; }
+int CKChoreoKey::vf2C(UnkStream* stream) { return 1; }
 
 int CKChoreoKey::vf30(UnkStream* stream, int mode) {
     if (mode != 4 && mode != 5 && mode != 6 && mode != 7) {

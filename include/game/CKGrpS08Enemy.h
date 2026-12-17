@@ -80,7 +80,7 @@ public:
     virtual int vf1C() { return 41; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
-    virtual int vf2C(int mode);
+    virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
     virtual int vf44(UnkQuery* query, int mode);
@@ -166,6 +166,7 @@ public:
     unsigned long fn_80018914() { return m190->fn_8001962C(); }
     UnkWeapon* fn_8001891C(unsigned long i) { return (UnkWeapon*)m190->fn_8001965C(i); }
     unsigned long fn_80018924() { return m154; }
+    UnkEnemyState* fn_80024410() { return &m1BC; }
     UnkEnemyPart* fn_8001B548() { return m1EC; }
     UnkEnemyTimer* fn_8001B550() { return m264; }
     float fn_8001B558() { return m26C; }

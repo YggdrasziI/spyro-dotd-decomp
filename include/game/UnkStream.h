@@ -6,7 +6,7 @@
 
 class UnkStream;
 
-// Resolves the references read from a stream. Only vf28 is known.
+// Resolves the references read from a stream. Only vf28 and vf4C are known.
 class UnkStreamRef {
 public:
     virtual void vf8();
@@ -18,6 +18,15 @@ public:
     virtual void vf20();
     virtual void vf24();
     virtual int vf28(UnkStream* stream, void* data);
+    virtual void vf2C();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3C();
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
+    virtual int vf4C(UnkStream* stream, void* object); // writes
 };
 
 // Stream the objects are read from (little-endian data). vf18 reads `size` bytes.
@@ -80,13 +89,22 @@ public:
         }
         return vf18(data, 4);
     }
+    // Writes a reference to another object.
+    int fn_80024304(void* object) {
+        if (mC != 0) {
+            return mC->vf4C(this, object);
+        }
+        return vf24(&object, 4);
+    }
+    int fn_8002436C(bool* data, int count) { return vf24(data, count); } // writes
 
     int fn_8000DCD8(UnkVec3* data, int count);
     int fn_8000DCE4(float* data, int count);
     int fn_8000DD78(unsigned long* data, int count);
 
-    char m4[0xC];
-    UnkStreamRef* m10;
+    char m4[8];
+    UnkStreamRef* mC;  // writes the references
+    UnkStreamRef* m10; // reads them
 };
 
 #include "game/UnkStream.inl"
