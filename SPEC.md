@@ -103,7 +103,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`,
   `UnkGroupRoot.h`, `UnkSquadState.h`, `UnkLifeManager.h`, `UnkMessage.h`, `UnkQuery.h`,
   `UnkGetter.h`, `UnkMath.h`, `UnkVertices.h`, `UnkFloat2.h`,
-  `UnkWeaponGroup.h`, `UnkStateMachine.h`, `UnkEnemyState.h`, `UnkEnemyTarget.h`,
+  `UnkWeaponGroup.h`, `UnkStateMachine.h`, `UnkEnemyState.h`,
   `UnkElementMotion.h`,
   `UnkEnemyElementType.h`, `UnkSegment.h`, `UnkServices.h`, `UnkHitPart.h`,
   `UnkCollision.h`, `UnkContact.h`, `UnkFlags8.h`,
