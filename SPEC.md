@@ -112,7 +112,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkShadowState.h`, `UnkShortArray.h`, `UnkTouchFilter.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
-  `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`, `IKHkMeca.h`, `CKHkContextualMeca.h`,
+  `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`, `CKHkS08Shield.h`, `IKHkMeca.h`, `CKHkContextualMeca.h`,
   `CKHkS08FogHorn.h`, `CKHkS08CristalReceiver.h`, `CKHkCrumblyZoneMultiState.h`,
   `CKHkS08CrumblyZoneMultiState.h`,
   `CKFightZoneCpnt.h`, `CKS08FightZoneCpnt.h`, `CKGrpFightZone.h`,
@@ -126,8 +126,8 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `IKBoundingVolume.h`, `CKBoundingSphere.h`, `CKDynamicBoundingSphere.h`,
   `IKComponent.h`, `CKEnemySectorCpnt.h`, `CKPathFindingCpnt.h`, `CKPFGraphTransition.h`,
   `CKSrvPathFinding.h`, `CKSrvAvoidance.h`, `CKSrvShadow.h`, `CKSound.h`,
-  `CKSoundDictionaryID.h`, `CAnimationBlenderUpdater.h`, `CKEnemyAnimControlParams.h`. One header per block of inline
-  functions in the DOL (`notes/COMPILER.md`, "Headers"): do not merge them.
+  `CKSoundDictionaryID.h`, `CAnimationBlenderUpdater.h`, `CKEnemyAnimControlParams.h`.
+  One header per block of inline functions in the DOL (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.
 
 ## Repository layout

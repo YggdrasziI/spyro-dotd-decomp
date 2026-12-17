@@ -11,6 +11,16 @@ public:
     void fn_80010324() { m0 = 0; }
     void fn_8001037C(T* object);
     bool fn_800103C0(T* object);
+    bool fn_800293C4(T* object) const { // holds the object
+        T* current = m0;
+        while (current != 0) {
+            if (current == object) {
+                return true;
+            }
+            current = current->fn_800100F0();
+        }
+        return false;
+    }
     // Object n
     T* fn_800194A8(unsigned long n) const {
         T* object = m0;

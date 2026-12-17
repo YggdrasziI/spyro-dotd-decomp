@@ -166,6 +166,8 @@ public:
     unsigned long fn_80018914() { return m190->fn_8001962C(); }
     UnkWeapon* fn_8001891C(unsigned long i) { return (UnkWeapon*)m190->fn_8001965C(i); }
     unsigned long fn_80018924() { return m154; }
+    IKBaseGroup* fn_80029418(unsigned long i) { return m19C.fn_8000FBF8(i); }
+    IKBaseGroup* fn_80029440() { return m1AC; }
     UnkEnemyState* fn_80024410() { return &m1BC; }
     UnkEnemyPart* fn_8001B548() { return m1EC; }
     UnkEnemyTimer* fn_8001B550() { return m264; }
