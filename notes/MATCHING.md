@@ -23,6 +23,15 @@ hypothesis here until a function of this game matches with it.
   variable (`fn_8001813C`), and a call as the argument of another call instead of a local
   variable (`fn_80018278`). One counter declared before an `if` / `else if` and shared by
   their loops gives each loop its own register (`vf30` of `unit_80016EB0`).
+- Two saved registers swapped between a loop counter and a local computed just before the
+  loop: declare the counter before that local (`fn_8001B760`, 83.1 %).
+- A local object whose constructor is not called, aligned to 8 bytes and reached through an
+  address kept in a register: storage of another type with a reference on it
+  (`double storage[8]; UnkMatrix& matrix = *(UnkMatrix*)storage;`, `fn_8001AC1C`).
+- `addi r3, r1, N` and a call with three floats, no constructor before and a destructor
+  after: the callee is a constructor, even if its code looks like a setter (0x80015794).
+- `clrlwi rA, rA, 24` between the `andc` and the `or` of a one-byte field: two statements,
+  `m0 &= ~mask; m0 |= value << bit;` (`fn_8001BA44`).
 - `-opt nopeephole` (per unit) signs: vtable address built in `r0`
   (`addi r0, r4, ...`), epilogue `lwz r0` before `lwz r31`, `extsh` + `cmpwi` kept
   apart, no `mr.` (`unit_8032E43C`). Code near 0x8000CB40 has the opposite (peephole
@@ -53,6 +62,10 @@ hypothesis here until a function of this game matches with it.
 - A constructor or destructor defined in the class body and one the compiler generates
   do not land at the same place: try both (`CKChoreography`, `IKBaseClass`: written in
   the class).
+- `main.dol` differs everywhere although every unit is at 100 %: an object that nothing
+  references (a class only created through the class registry) is dropped whole by the
+  linker, `__sinit` included. Give one of its global symbols to `force_active` in
+  `config.yml` (`unit_80019E10`, `unit_8001C0E0`).
 - An object can be left with inline functions only, when the linker strips its own
   functions. Signs: no `__sinit`, no data, callers only in later units, blocks that start
   with constructors. Functions that use them in the order of the blocks bring them back
