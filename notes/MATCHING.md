@@ -37,7 +37,23 @@ hypothesis here until a function of this game matches with it.
   apart, no `mr.` (`unit_8032E43C`). Code near 0x8000CB40 has the opposite (peephole
   on).
 
+- A class given by value: the caller constructs the copy in the argument
+  (`vfE0(UnkVec3 position, UnkVec3 direction, unsigned char)`), no named local needed. The
+  type of the other parameters counts: with `unsigned char` instead of `bool`, the load of
+  the last argument comes after the load of the vtable (`unit_8001C844`).
+- `extsb. r29, r26`: the result of the last comparison is in a variable of its own, an `int`
+  that receives a `signed char` (`fn_8001CD54`); with a `signed char` the two share a
+  register.
+- A saved register off by one for a pointer used at the start of a block: declare a local
+  that comes later (`int width;`) at the start of the block and assign it at its place
+  (`fn_8001DFEC`).
+
 ## Floats
+
+- The constants of an expression enter `.sdata2` in the order of the statements, and an
+  expression of one statement may put them in another order: split it when the DOL's order
+  differs. `x / 2.0f` gives `fmuls f1, f1, f0` with 0.5 where `0.5f * x` and `x * 0.5f`
+  give `fmuls f1, f0, f1` (`fn_8001DFEC`).
 
 ## Inlining and emission order
 
@@ -75,7 +91,18 @@ hypothesis here until a function of this game matches with it.
 - The functions that construct an element of a container are free templates in their own
   header (`UnkArrayBase.h`), not static methods of the container: only then does the
   element's constructor come before the container's reallocation (0x800122AC before
-  0x800122F0, `unit_80010D30`).
+  0x800122F0, `unit_80010D30`). They share it with the base of the arrays and with the
+  placement `operator new`, see the next point.
+- A whole block in the wrong place, its functions being in the right order: the header also
+  holds something that the unit uses earlier, or later. The functions that construct elements
+  come before the flags of `unit_8001F3C0`, which are used first: they are in the header of
+  `UnkArrayBase`, whose constructor is needed sooner. Check such a move on every earlier unit;
+  a right one can make stand-in functions useless (three here).
+- A constructor the compiler generates goes in the block of the file it is reading at that
+  time: `new (p) T;` puts it after the placement `operator new` when that is in another
+  header and is needed for the first time (`UnkFightArrival`, `unit_8001F3C0`).
+- dtk merges an empty function (`blr`) with the next one when nothing calls the second
+  directly: split the symbol in `symbols.txt` (0x8000FE74, 0x8001E974).
 - A base destructor emitted after the derived one, both last: the derived one in the
   class body, the base one in an `.inl` (`CKHkSquadCpnt`, `unit_8000DB80`).
 - Template functions defined outside the class without `inline` come after every inline
