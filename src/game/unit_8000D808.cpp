@@ -6,12 +6,12 @@
 // previous unit's). Whether one or several objects gave these blocks is not known.
 // Real file name unknown.
 
-#include "game/Unk8000D808.h"
-#include "game/UnkNode.h"
+#include "game/UnkMatrix.h"
+#include "game/UnkSquadState.h"
 
 // Stand-ins, not in the DOL: they use the inline functions in the order of the DOL's
 // blocks, so that the compiler emits them. The original functions are unknown.
-void UnkStrippedElement() { Unk8000D808 element; }
+void UnkStrippedElement() { UnkSquadState element; }
 
 void UnkStrippedVector(UnkVector<void*, 1>* vector, void* value) {
     if (!vector->fn_8000D994()) {
@@ -22,7 +22,7 @@ void UnkStrippedVector(UnkVector<void*, 1>* vector, void* value) {
     }
 }
 
-void UnkStrippedNode(UnkNode* node, const UnkVec3& position) {
+void UnkStrippedNode(UnkMatrix* matrix, const UnkVec3& position) {
     UnkVec3 copy(position);
-    node->fn_8000DB34(copy);
+    matrix->fn_8000DB34(copy);
 }

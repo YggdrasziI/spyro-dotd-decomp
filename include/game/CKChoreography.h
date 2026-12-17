@@ -29,6 +29,7 @@ public:
     CKChoreoKey* fn_8000C8B0();
     void fn_8000C900(unsigned long index);
     unsigned long fn_8000CB10() { return mC.fn_8000CEAC(); }
+    unsigned char fn_80010BAC() { return m8; }
 
     float m4;         // time in the current key
     unsigned char m8; // current key

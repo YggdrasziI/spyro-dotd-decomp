@@ -1,0 +1,43 @@
+#ifndef GAME_UNKCAMERAMANAGER_H
+#define GAME_UNKCAMERAMANAGER_H
+
+#include "game/UnkFlags32.h"
+#include "game/UnkSet.h"
+#include "game/UnkVec3.h"
+
+class CKGrpSquad;
+
+// Target of the camera; m20 is its position.
+class UnkCameraTarget {
+public:
+    UnkVec3& fn_80010B94() { return m20; }
+
+    char m0[0x20];
+    UnkVec3 m20;
+};
+
+// Object at 0x70 of the globals; its real class is unknown.
+class UnkCameraManager {
+public:
+    void fn_80010918(CKGrpSquad* group, bool remove);
+    void fn_8001095C(UnkCameraTarget* target, float time, bool a, bool b);
+    bool fn_800109D8();
+    void fn_800109E4(bool value);
+    UnkVec3& fn_80010B8C() { return m598; }
+
+    char m0[0x46C];
+    UnkFlags32 m46C;
+    UnkCameraTarget* m470;
+    UnkCameraTarget* m474;
+    char m478[0x598 - 0x478];
+    UnkVec3 m598;
+    char m5A4[0x82C - 0x5A4];
+    float m82C;
+    bool m830;
+    char m831[0xE14 - 0x831];
+    UnkSet<CKGrpSquad*, 4> mE14;
+};
+
+#include "game/UnkCameraManager.inl"
+
+#endif

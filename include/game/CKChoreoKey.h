@@ -40,6 +40,12 @@ public:
     void fn_8000CFC8(unsigned long i, bool value) { m4.fn_8000CE9C(i).m1A = value; }
     bool fn_8000CFFC(unsigned long i) { return m4.fn_8000CE9C(i).m1A; }
 
+    unsigned char fn_80010594(unsigned long i) { return m4.fn_8000CE9C(i).m19; }
+    unsigned char fn_800105BC(unsigned long i) { return m4.fn_8000CE9C(i).m18; }
+    UnkVec3& fn_800105E4(unsigned long i) { return m4.fn_8000CE9C(i).m0; }
+    UnkVec3& fn_800105EC(unsigned long i) { return m4.fn_8000CE9C(i).mC; }
+    unsigned long fn_80010614() { return m14.fn_800108F8(0, 2); }
+
     UnkArray<UnkChoreoSlot, 5> m4;
     float m10; // duration, negative when the key does not end
     UnkFlags m14;

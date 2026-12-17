@@ -1,6 +1,8 @@
 #ifndef GAME_UNKCLASSREGISTRY_H
 #define GAME_UNKCLASSREGISTRY_H
 
+#include "game/UnkGlobals.h"
+
 class IKSerializable;
 
 // Only vf28 is known: called on every object after loading.
@@ -16,13 +18,6 @@ public:
     virtual void vf24();
     virtual void vf28(IKSerializable* object, int);
 };
-
-struct UnkGlobals {
-    char m0[0x50];
-    UnkObjectList* m50;
-};
-
-extern UnkGlobals* lbl_805CD4C8;
 
 inline UnkObjectList* fn_8000CED0() { return lbl_805CD4C8->m50; }
 

@@ -289,6 +289,7 @@ cflags_game = [
     "-RTTI on",
     "-ipa file",
     "-sym on",
+    "-use_lmw_stmw on",
 ]
 
 # REL flags
@@ -353,6 +354,7 @@ config.libs = [
             Object(Matching, "game/unit_8000D024.cpp"),
             Object(Matching, "game/unit_8000D808.cpp"),
             Object(Matching, "game/unit_8000DB80.cpp"),
+            Object(Matching, "game/unit_8000DF34.cpp"),
             Object(Matching, "game/unit_8032E43C.cpp", extra_cflags=["-opt nopeephole"]),
         ],
     },

@@ -10,3 +10,42 @@ inline UnkVec3& UnkVec3::operator=(const UnkVec3& other) {
     z = other.z;
     return *this;
 }
+
+// Squared horizontal distance
+inline float UnkVec3::fn_80010644(const UnkVec3& other) const {
+    float dx = x - other.x;
+    float dz = z - other.z;
+    return dx * dx + dz * dz;
+}
+
+// a - b
+inline void UnkVec3::fn_80010668(const UnkVec3& a, const UnkVec3& b) {
+    x = a.x - b.x;
+    y = a.y - b.y;
+    z = a.z - b.z;
+}
+
+// Normalizes, returns the length
+inline float UnkVec3::fn_8001069C() {
+    float length = fn_8020A250(x * x + y * y + z * z);
+    if (length != 0.0f) {
+        float inverse = 1.0f / length;
+        x *= inverse;
+        y *= inverse;
+        z *= inverse;
+        return length;
+    }
+    return 0.0f;
+}
+
+// Squared distance
+inline float UnkVec3::fn_80010720(const UnkVec3& other) const {
+    float dx = x - other.x;
+    float dy = y - other.y;
+    float dz = z - other.z;
+    return dx * dx + dy * dy + dz * dz;
+}
+
+inline bool UnkVec3::operator!=(const UnkVec3& other) const {
+    return x != other.x || y != other.y || z != other.z;
+}

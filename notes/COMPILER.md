@@ -148,6 +148,11 @@ nothing about the version.
 units in `.rodata`; with `-str reuse` the compiler puts them in `.data`. The literal
 `"K_Err: K_ERROR"` of an inline function stays in `.data` with both, as in the DOL.
 
+`-use_lmw_stmw on`: `unit_8000DF34` has both forms of register saving. Functions that save
+a float register call `_savegpr_N`; `fn_8000F248`, which saves r27-r31 only, uses `stmw`.
+Without the flag the compiler calls `_savegpr_27` there (43 instructions instead of 41);
+with it the whole unit matches. The earlier units have no such function and do not change.
+
 These flags are now `cflags_game`. `unit_8032E43C` (IKAnchor) gives the same code with and
 without them, so it neither confirms nor contradicts them.
 
@@ -160,4 +165,4 @@ without them, so it neither confirms nor contradicts them.
 | MSL_C | GC/3.0a5.2, and GC/3.0a5 for `e_asin.c`, `e_pow.c`, `e_rem_pio2.c`, `k_tan.c`, `s_atan.c`, `e_exp.c`; `-fp_contract off` | units linked (same split of compilers as mlab); with 3.0a5.2 those five reach only 94.6–98.7 % (`e_exp.c` 99.3 %), and with `-fp_contract on` most fdlibm units fall to 62–99 % |
 | MetroTRK | — | not tested |
 | RVL_SDK | GC/3.0a5.2, `-ipa file`, `-fp_contract off` (mlab's `cflags_rvl_sdk`) | **proven** for 33 `os/` units, `base/`, `db/`, `exi/` (linked); `OSFatal.c` (`Halt`) needs `-fp_contract off`; per-unit flags as in mlab: `OSExec.c` `-opt nolifetimes,noloop`, `EXIBios.c` `-schedule off` (67.9 % without it) |
-| Game code | GC/3.0a5.2, `-inline off -ipa file -sym on -str reuse,readonly`; `-opt nopeephole` near 0x8032E43C, peephole on near 0x8000CB40 | **proven** for `unit_8000C4E0`, `unit_8000D024` (flags) and `unit_8032E43C` (version); all linked |
+| Game code | GC/3.0a5.2, `-inline off -ipa file -sym on -str reuse,readonly -use_lmw_stmw on`; `-opt nopeephole` near 0x8032E43C, peephole on near 0x8000CB40 | **proven** for `unit_8000C4E0`, `unit_8000D024`, `unit_8000DF34` (flags) and `unit_8032E43C` (version); all linked |

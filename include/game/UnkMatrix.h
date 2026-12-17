@@ -1,0 +1,33 @@
+#ifndef GAME_UNKMATRIX_H
+#define GAME_UNKMATRIX_H
+
+#include "game/UnkVec3.h"
+
+// Transformation: three axes and a position, each followed by a word (the first one
+// holds flags).
+class UnkMatrix {
+public:
+    void fn_8000DB34(const UnkVec3& position) {
+        m30 = position;
+        fn_8000DB70(0x20000);
+    }
+    void fn_8000DB70(unsigned long flags) { mC &= ~flags; }
+    UnkVec3& fn_800107B8() { return m30; }
+    UnkVec3& fn_800107C0() { return m20; }
+    void fn_800107C8(const UnkMatrix& other) { *this = other; }
+
+    void fn_80260D5C(const UnkVec3& direction, const UnkVec3& up);
+    void fn_80261114(UnkVec3* out, const UnkVec3& position, int);
+    void fn_80261130(UnkVec3* out, const UnkVec3& direction, int);
+
+    UnkVec3 m0;
+    unsigned long mC;
+    UnkVec3 m10;
+    int m1C;
+    UnkVec3 m20;
+    int m2C;
+    UnkVec3 m30;
+    int m3C;
+};
+
+#endif

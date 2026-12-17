@@ -11,9 +11,20 @@ public:
     UnkVec3 m0;
     UnkVec3 mC;
     UnkVec3 m18;
-    char m24[6];
+    int m24;           // slot of the choreography key, -1 when none
+    unsigned char m28; // kind of slot
+    bool m29;
     bool m2A;
     UnkFlags32 m2C;
+
+    int fn_80010550() { return m24; }
+    unsigned char fn_80010558() { return m28; }
+    bool fn_80010560() { return m2A; }
+    void fn_80010568(int slot) { m24 = slot; }
+    void fn_80010570(const UnkVec3& position) { m0 = position; }
+    void fn_80010574(const UnkVec3& direction) { mC = direction; }
+    void fn_8001057C(unsigned long value) { m2C.fn_80010874(value, 0, 2); }
+    void fn_8001058C(bool value) { m29 = value; }
 
     virtual ~CKHkSquadCpnt();
     virtual void vfC() {}

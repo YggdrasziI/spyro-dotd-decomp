@@ -44,6 +44,18 @@ hypothesis here until a function of this game matches with it.
   `UnkStream.inl`).
 - A base destructor emitted after the derived one, both last: the derived one in the
   class body, the base one in an `.inl` (`CKHkSquadCpnt`, `unit_8000DB80`).
+- Template functions defined outside the class without `inline` come after every inline
+  function of their header, grouped by class: the class named last in the sources comes
+  first. `UnkList` (`unit_8000DF34`): destructor, add and remove of the list of hooks,
+  then the destructor of the list of groups.
+- The order of references inside one expression counts: `a()->f() <= b()->g() - 1.0f` in
+  a single condition puts `f` before `g`, while the code calls `g` first
+  (`fn_8000E8B8` of `unit_8000DF34`).
+- Inline virtual functions follow the vtables that use them, from the last entry to the
+  first. A class whose vtable is in another object does not count; a class of the unit
+  with only inline functions does, even when the linker strips it. Three stand-in classes
+  derived from `IKGroup<IKHkEnemy>`, `IKUpdatable` and `IKLife`, in this order, give the
+  DOL's order in `unit_8000DF34`.
 - The first unit of the link order keeps the shared copies: only there does the order of
   a header's functions show completely. Check a shared header against that unit.
 - `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL
@@ -105,6 +117,17 @@ hypothesis here until a function of this game matches with it.
   `switch` with a single `case 0` under `-opt nopeephole`; `if (!x)` gives `bne`.
 
 ## Bit fields and hardware registers
+
+## Temporaries and registers
+
+- The address of a 4-byte zero of `.sdata` passed to a function: a literal `0` given to a
+  `const int&` parameter. With a pointer type the temporary goes on the stack
+  (`fn_8000F248` of `unit_8000DF34`: the array holds integers, not pointers).
+- `stmw` in a function that saves no float register, `_savegpr_N` in those that do:
+  `-use_lmw_stmw on` (in `cflags_game`).
+- Only the registers of loop counters differ: declare some locals at the start of the
+  block and leave the others at their first use. A random search over these choices found
+  the one of `fn_8000E8B8` (`unit_8000DF34`) in 300 tries.
 
 ## Unsolved patterns
 

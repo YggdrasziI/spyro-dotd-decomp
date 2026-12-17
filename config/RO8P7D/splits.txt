@@ -39,6 +39,15 @@ game/unit_8000DB80.cpp:
 	.data       start:0x804C83A8 end:0x804C83D0
 	.sdata      start:0x805CA1E0 end:0x805CA1F0
 
+game/unit_8000DF34.cpp:
+	.text       start:0x8000DF34 end:0x80010D30
+	.ctors      start:0x804B7ECC end:0x804B7ED0
+	.rodata     start:0x804B8980 end:0x804B8A10
+	.data       start:0x804C83D0 end:0x804C87C8
+	.sdata      start:0x805CA1F0 end:0x805CA228
+	.sbss       start:0x805CC750 end:0x805CC758
+	.sdata2     start:0x805CECE8 end:0x805CED00
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800

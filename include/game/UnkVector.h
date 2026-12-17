@@ -23,11 +23,33 @@ public:
             fn_801F4008(mData);
         }
     }
-    bool fn_8000D994();
-    void fn_8000D9A8();
-    unsigned long fn_8000D9E4();
-    void fn_8000D9EC(const T& value);
-    void fn_8000DA5C(unsigned long n);
+    // Element i
+    T& fn_8000FBF8(unsigned long i) { return mData[i]; }
+    // Size
+    unsigned long fn_8000D9E4() { return mSize; }
+    // Has storage
+    bool fn_8000D994() { return mData != 0; }
+    // Allocates the default capacity
+    void fn_8000D9A8() {
+        mCapacity = N;
+        mData = (T*)fn_801F3FFC(N * sizeof(T));
+    }
+    // Adds an element at the end
+    void fn_8000D9EC(const T& value) {
+        if (mSize == mCapacity) {
+            fn_8000DA5C(mCapacity + N);
+        }
+        fn_8000DAB0(&mData[mSize], value);
+        mSize++;
+    }
+    // Reallocates to a capacity of n
+    void fn_8000DA5C(unsigned long n) {
+        if (n == 0) {
+            n = N;
+        }
+        mData = (T*)fn_801F40AC(mData, n * sizeof(T));
+        mCapacity = n;
+    }
     static void fn_8000DAB0(T* element, const T& value);
 
     T* mData;

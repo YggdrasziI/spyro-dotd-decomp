@@ -7,8 +7,11 @@ public:
     UnkFlags() {}
     ~UnkFlags() {}
     unsigned short* fn_8000D710() { return &m0; }
+    unsigned short fn_800108F8(int shift, int width) const; // field
 
     unsigned short m0;
 };
+
+#include "game/UnkFlags.inl"
 
 #endif
