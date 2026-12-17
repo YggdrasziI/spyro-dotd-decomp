@@ -219,6 +219,14 @@ hypothesis here until a function of this game matches with it.
 - Only the registers of loop counters differ: declare some locals at the start of the
   block and leave the others at their first use. A random search over these choices found
   the one of `fn_8000E8B8` (`unit_8000DF34`) in 300 tries.
+- Two groups of template functions of the same size (the size and element functions of two
+  vectors) in the wrong order: objdiff shows 100 %, only the link fails. The order follows
+  the first use in the file, and each group has its own order: those first used by the save
+  function can come in another order than those first used by the load function
+  (`unit_80022BD0`, with a stand-in before the save function).
+- An empty-looking test in the DOL (`if (a == 0 && b == 0)` then both ways lead to the end of
+  the function) is an early `return` in a branch of an `if`/`else`; an empty body gives
+  nothing.
 
 ## Unsolved patterns
 
