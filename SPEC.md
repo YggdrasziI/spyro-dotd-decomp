@@ -102,7 +102,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkNode.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`,
   `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`, `UnkGroupData.h`,
   `UnkGroupRoot.h`, `UnkSquadState.h`, `UnkLifeManager.h`, `UnkMessage.h`, `UnkQuery.h`,
-  `UnkGetter.h`;
+  `UnkGetter.h`, `UnkMath.h`, `UnkVertices.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpPoolSquad.h`, `CSBaseNode.h`,

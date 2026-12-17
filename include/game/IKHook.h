@@ -9,6 +9,8 @@
 // Class name from RTTI (list of IKHkEnemy, .sdata 0x805CA2E0).
 class IKHook : public IKLife, public CSBaseNode<IKHook*> {
 public:
+    enum { CLASS_ID = 2 };
+
     virtual int vfC(unsigned long id) {
         if (id == 2) {
             return 1;

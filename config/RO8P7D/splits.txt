@@ -64,6 +64,15 @@ game/unit_80013250.cpp:
 	.text       start:0x80013250 end:0x8001576C
 	.sdata2     start:0x805CED10 end:0x805CED20
 
+game/unit_8001576C.cpp:
+	.text       start:0x8001576C end:0x800159A8
+
+game/unit_800159A8.cpp:
+	.text       start:0x800159A8 end:0x80016EB0
+	.rodata     start:0x804B8A20 end:0x804B8A40
+	.data       start:0x804C89E0 end:0x804C8CD0
+	.sdata      start:0x805CA238 end:0x805CA250
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800

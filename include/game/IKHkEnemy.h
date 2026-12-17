@@ -9,6 +9,8 @@ class CKGrpSquad;
 // Class name from RTTI (.sdata 0x805CA2E0). Of its virtual functions, only vfF0 is known.
 class IKHkEnemy : public IKHook {
 public:
+    enum { CLASS_ID = 0x1402 };
+
     virtual void vfB4();
     virtual void vfB8();
     virtual void vfBC();
@@ -36,10 +38,13 @@ public:
     bool fn_80015168() { return mC.fn_800108B8(4); }
     void fn_80015174(bool value) { mC.fn_800108D8(5, value); }
     CKGrpSquad* fn_80015184() { return m168; }
+    const UnkVec3& fn_80016D9C() { return m134; }
 
     char m20[0xB8 - 0x20];
     IKHkEnemy* mB8; // next enemy of the group it comes from
-    char mBC[0x168 - 0xBC];
+    char mBC[0x134 - 0xBC];
+    UnkVec3 m134;
+    char m140[0x168 - 0x140];
     CKGrpSquad* m168;
     char m16C[0x188 - 0x16C];
     void* m188;

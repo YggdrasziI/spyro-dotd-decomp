@@ -16,6 +16,24 @@ public:
     void fn_8000DB70(unsigned long flags) { mC &= ~flags; }
     UnkVec3& fn_800107B8() { return m30; }
     UnkVec3& fn_800107C0() { return m20; }
+    void fn_8001593C(const UnkVec3& axis) {
+        m20.x = axis.x;
+        m20.y = axis.y;
+        m20.z = axis.z;
+        fn_8000DB70(0x20003);
+    }
+    void fn_80015960(const UnkVec3& axis) {
+        m0.x = axis.x;
+        m0.y = axis.y;
+        m0.z = axis.z;
+        fn_8000DB70(0x20003);
+    }
+    void fn_80015984(const UnkVec3& axis) {
+        m10.x = axis.x;
+        m10.y = axis.y;
+        m10.z = axis.z;
+        fn_8000DB70(0x20003);
+    }
     void fn_800107C8(const UnkMatrix& other) { *this = other; }
 
     void fn_80260F2C(UnkStream* stream); // reads it

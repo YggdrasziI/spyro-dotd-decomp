@@ -8,6 +8,7 @@
 extern "C" void* fn_801F3FFC(unsigned long size);
 extern "C" void fn_801F4008(void* ptr);
 extern "C" void* fn_801F40AC(void* ptr, unsigned long size);
+extern "C" void* fn_801F4068(unsigned long count, unsigned long size); // zeroed
 
 // The second argument is 1 in every call seen; its meaning is unknown.
 inline void* operator new(unsigned long size, int) { return fn_801F3FFC(size); }

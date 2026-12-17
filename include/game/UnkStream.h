@@ -57,6 +57,22 @@ public:
         fn_8000CF90((unsigned long*)data, count);
         return read;
     }
+    int fn_80016A58(unsigned char* data, int count) { return vf24(data, count); } // writes
+    int fn_80016A68(short* data, int count) { // writes
+        int written = 0;
+        while (count--) {
+            short value = *data++;
+            fn_80016B70((unsigned short*)&value);
+            written += vf24(&value, 2);
+        }
+        return written;
+    }
+    int fn_80016AFC(char* data, int count) { return vf24(data, count); } // writes
+    int fn_80016B0C(short* data, int count) {
+        int read = vf18(data, count * 2);
+        fn_8000D7E8((unsigned short*)data, count);
+        return read;
+    }
     // Reads a reference to another object.
     int fn_8000CF50(void* data) {
         if (m10 != 0) {

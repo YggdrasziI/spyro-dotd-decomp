@@ -8,6 +8,9 @@ hypothesis here until a function of this game matches with it.
 
 ## Loads, aliasing and `const`
 
+- A load from `this` placed before stores through other pointers: the method is `const`
+  (`fn_80016B7C`, 80.6 % without `const`).
+
 ## Registers and stack
 
 - `-opt nopeephole` (per unit) signs: vtable address built in `r0`
@@ -65,6 +68,10 @@ hypothesis here until a function of this game matches with it.
 - Moving a virtual function into the class body changes other units that include the
   header, even when they do not emit it: with `CKGrpSquad::vfC` inline, the stand-in class
   of `unit_8000DF34` needs a `vfC` of its own.
+- Template classes: constructor and destructor come in the order in which the compiler first
+  needs them. `IKGroup<IKHkEnemy>` has the destructor first (inline destructor of a derived
+  class, then its constructor in the `.cpp`); `IKGroup<IKHook>` has the constructor first,
+  which a class with an inline constructor before the other gives (`unit_800159A8`).
 - The first unit of the link order keeps the shared copies: only there does the order of
   a header's functions show completely. Check a shared header against that unit.
 - `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL

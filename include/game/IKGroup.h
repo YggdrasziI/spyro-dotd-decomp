@@ -5,7 +5,7 @@
 #include "game/UnkGroupRoot.h"
 
 // Class name from RTTI ("IKGroup<IKHkEnemy>", .rodata 0x804B8980). vtable 0x804C83F0. The
-// class ids (vfC, vfC0) depend on T: this is the version for IKHkEnemy.
+// id that vfC0 asks for depends on T.
 template <typename T>
 class IKGroup : public IKBaseGroup {
 public:

@@ -1,6 +1,6 @@
 template <typename T>
 inline int IKGroup<T>::vfC0(IKHook* hook) {
-    if (hook->vfC(0x1402)) {
+    if (hook->vfC(T::CLASS_ID)) {
         return vfC4(hook);
     }
     return 0;

@@ -51,6 +51,17 @@ public:
         mData = (T*)fn_801F40AC(mData, n * sizeof(T));
         mCapacity = n;
     }
+    // Frees the array
+    void fn_800167B0() {
+        if (mData != 0) {
+            for (unsigned long i = 0; i < mSize; i++) {
+                mData[i].~T();
+            }
+            fn_801F4008(mData);
+        }
+        mData = 0;
+        mSize = 0;
+    }
     // Allocates n elements
     void fn_80012044(unsigned long n) {
         mCapacity = n;

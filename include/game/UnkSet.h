@@ -5,6 +5,15 @@
 template <typename T, int N>
 class UnkSet {
 public:
+    UnkSet() { mCount = 0; }
+    ~UnkSet() { mCount = 0; }
+    // Empties the set
+    void fn_800169A8() { mCount = 0; }
+    // Adds a value without a search, returns its place
+    unsigned long fn_800169B4(const T& value) {
+        m0[mCount] = value;
+        return mCount++;
+    }
     // Adds a value, returns its place
     unsigned long fn_800109F4(const T& value) {
         unsigned long place;
@@ -41,6 +50,7 @@ public:
 
     unsigned long fn_80010B10() { return mCount; }
     T* fn_80010B18() { return m0; }
+    T& fn_80016A40(unsigned long i) { return m0[i]; }
 
     T m0[N];
     unsigned long mCount;

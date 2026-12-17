@@ -21,4 +21,6 @@ inline void fn_8000D7E8(unsigned short* data, int count) {
 
 inline void fn_8000DE0C(unsigned long* data) { *data = __lwbrx(data, 0); }
 
+inline void fn_80016B70(unsigned short* data) { *data = __lhbrx(data, 0); }
+
 #endif
