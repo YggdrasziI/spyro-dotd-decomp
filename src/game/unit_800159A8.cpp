@@ -32,7 +32,7 @@ void IKGrpEnemy::vf14() {
 
 // Stand-in, not in the DOL: it places the element functions of the arrays and the block of
 // UnkConstruct.h as in the DOL.
-void UnkStrippedElements(UnkArray<IKLife*, 1>* lives, UnkArray<UnkEnemyObject*, 1>* objects,
+void UnkStrippedElements(UnkArray<IKLife*, 1>* lives, UnkArray<UnkBranch*, 1>* objects,
                          UnkEnemyElement** element) {
     lives->fn_8000CE9C(0);
     objects->fn_8000CE9C(0);

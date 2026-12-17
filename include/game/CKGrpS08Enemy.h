@@ -11,6 +11,8 @@
 #include "game/UnkWeapon.h"
 
 class CKHkS08Enemy;
+class UnkContact;
+class UnkEnemyObject;
 class UnkGroupFight;
 
 // Tables read by the inline functions of CKGrpS08Enemy, one value or row for each of the 9
@@ -41,11 +43,15 @@ public:
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60(UnkTimes* times);
+
+    const UnkContact& fn_801C6238(const UnkVec3& position);
 };
 
 // Object at 0x264 of the group; its real class is unknown.
 class UnkEnemyTimer {
 public:
+    void fn_803362E8(UnkVec3 position, UnkVec3 direction, float time);
+    void fn_80336394();
     void fn_80336408();
 };
 
@@ -160,6 +166,10 @@ public:
     unsigned long fn_80018914() { return m190->fn_8001962C(); }
     UnkWeapon* fn_8001891C(unsigned long i) { return (UnkWeapon*)m190->fn_8001965C(i); }
     unsigned long fn_80018924() { return m154; }
+    UnkEnemyPart* fn_8001B548() { return m1EC; }
+    UnkEnemyTimer* fn_8001B550() { return m264; }
+    float fn_8001B558() { return m26C; }
+    float fn_8001B5D8() { return m268; }
 
     UnkEvent m124[5];
     float m14C;

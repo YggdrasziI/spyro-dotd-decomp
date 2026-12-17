@@ -11,7 +11,7 @@ class IKLife;
 class IKHkEnemy;
 class UnkStream;
 class UnkEnemyElement;
-class UnkEnemyObject;
+class UnkBranch;
 
 // Object of 0x28 bytes that vf16C creates; its real class is unknown.
 struct UnkEnemyRecord {
@@ -99,13 +99,15 @@ public:
     unsigned long fn_80010B9C() { return m58.fn_80010B10(); }
     IKHkEnemy** fn_80010BA4() { return m58.fn_80010B18(); }
 
+    UnkBranch* fn_8001B1BC(unsigned long i) { return m40.fn_8000CE9C(i); }
+
     bool fn_80012AD4() { return true; }
     void* fn_80012ADC() { return m30; }
 
     void* m2C;
     void* m30;
     UnkArray<IKLife*, 1> m34;
-    UnkArray<UnkEnemyObject*, 1> m40;
+    UnkArray<UnkBranch*, 1> m40;
     UnkVector<UnkEnemyElement*, 1> m4C;
     UnkSet<IKHkEnemy*, 50> m58;
 };

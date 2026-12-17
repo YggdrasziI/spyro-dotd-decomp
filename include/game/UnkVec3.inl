@@ -56,3 +56,39 @@ inline float UnkVec3::fn_8001322C(const UnkVec3& other) const {
     float dz = z - other.z;
     return fn_8020A250(dx * dx + dz * dz);
 }
+
+// a + b
+inline void UnkVec3::fn_8001B204(const UnkVec3& a, const UnkVec3& b) {
+    x = a.x + b.x;
+    y = a.y + b.y;
+    z = a.z + b.z;
+}
+
+// a + b * factor
+inline void UnkVec3::fn_8001B238(const UnkVec3& a, const UnkVec3& b, float factor) {
+    x = a.x + b.x * factor;
+    y = a.y + b.y * factor;
+    z = a.z + b.z * factor;
+}
+
+inline void UnkVec3::fn_8001B26C(const UnkVec3& other) {
+    x = other.x;
+    y = other.y;
+    z = other.z;
+}
+
+inline void UnkVec3::fn_8001B288(const UnkVec3& a, float factor) {
+    x = a.x * factor;
+    y = a.y * factor;
+    z = a.z * factor;
+}
+
+// Squared length
+inline float UnkVec3::fn_8001B2B0() const { return x * x + y * y + z * z; }
+
+// Horizontal vector at a right angle to a
+inline void UnkVec3::fn_8001B2CC(const UnkVec3& a) {
+    x = -a.z;
+    y = 0.0f;
+    z = a.x;
+}

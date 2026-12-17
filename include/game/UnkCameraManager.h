@@ -6,6 +6,7 @@
 #include "game/UnkVec3.h"
 
 class CKGrpSquad;
+class UnkEnemyTimer;
 
 // Target of the camera; m20 is its position.
 class UnkCameraTarget {
@@ -23,6 +24,8 @@ public:
     void fn_8001095C(UnkCameraTarget* target, float time, bool a, bool b);
     bool fn_800109D8();
     void fn_800109E4(bool value);
+    UnkCameraTarget* fn_8001B678() { return m474; }
+    UnkEnemyTimer* fn_8001B680() { return mE0C; }
     UnkVec3& fn_80010B8C() { return m598; }
 
     char m0[0x46C];
@@ -34,7 +37,9 @@ public:
     char m5A4[0x82C - 0x5A4];
     float m82C;
     bool m830;
-    char m831[0xE14 - 0x831];
+    char m831[0xE0C - 0x831];
+    UnkEnemyTimer* mE0C;
+    int mE10;
     UnkSet<CKGrpSquad*, 4> mE14;
 };
 

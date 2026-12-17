@@ -103,11 +103,16 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`, `UnkGroupData.h`,
   `UnkGroupRoot.h`, `UnkSquadState.h`, `UnkLifeManager.h`, `UnkMessage.h`, `UnkQuery.h`,
   `UnkGetter.h`, `UnkMath.h`, `UnkVertices.h`, `UnkFloat2.h`, `UnkGroupFight.h`,
-  `UnkWeapon.h`, `UnkEnemyState.h`, `UnkEnemyTarget.h`;
+  `UnkWeapon.h`, `UnkEnemyState.h`, `UnkEnemyTarget.h`, `UnkElementMotion.h`,
+  `UnkEnemyElementType.h`, `UnkSegment.h`, `UnkServices.h`, `UnkHitPart.h`,
+  `UnkCollision.h`, `UnkContactObject.h`, `UnkContact.h`, `UnkFlags8.h`,
+  `UnkFxService.h`, `UnkBranch.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`,
-  `CKGrpPoolSquad.h`, `CKGrpS08WeaponPool.h`, `CKGrpS08PoolEnemy.h`, `CSBaseNode.h`,
+  `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,
+  `CKS08EnemyElement.h`, `CKDamage.h`, `CKS08Damage.h`, `CKS08ElementDamage.h`,
+  `IKFxData.h`, `IKFx.h`, `IKNodeFx.h`, `CSBaseNode.h`,
   `CSPriorityBaseNode.h`. One header per block of inline functions in the DOL
   (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.

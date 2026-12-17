@@ -34,12 +34,18 @@ public:
         m10.z = axis.z;
         fn_8000DB70(0x20003);
     }
+    UnkVec3& fn_8001B6E8() { return m0; }
+    UnkVec3& fn_8001B6EC() { return m10; }
     void fn_800107C8(const UnkMatrix& other) { *this = other; }
 
     void fn_80260F2C(UnkStream* stream); // reads it
     void fn_80260D5C(const UnkVec3& direction, const UnkVec3& up);
     void fn_80261114(UnkVec3* out, const UnkVec3& position, int);
     void fn_80261130(UnkVec3* out, const UnkVec3& direction, int);
+
+    void fn_80261370(const UnkVec3& axis, float angle); // rotations, in degrees
+    void fn_802614E8(float angle);
+    void fn_802615E4(float angle);
 
     UnkVec3 m0;
     unsigned long mC;

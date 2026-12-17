@@ -23,7 +23,7 @@ public:
     float fn_8001576C(const UnkVec3& other) const {
         return x * other.x + y * other.y + z * other.z;
     }
-    void fn_80015794(float newX, float newY, float newZ) {
+    UnkVec3(float newX, float newY, float newZ) {
         x = newX;
         y = newY;
         z = newZ;
@@ -50,6 +50,12 @@ public:
     float fn_8001585C() const {
         return UNK_MAX(fn_8001591C(x), UNK_MAX(fn_8001591C(y), fn_8001591C(z)));
     }
+    void fn_8001B204(const UnkVec3& a, const UnkVec3& b);
+    void fn_8001B238(const UnkVec3& a, const UnkVec3& b, float factor);
+    void fn_8001B26C(const UnkVec3& other);
+    void fn_8001B288(const UnkVec3& a, float factor);
+    float fn_8001B2B0() const;
+    void fn_8001B2CC(const UnkVec3& a);
     float fn_80016D88() const { return x * x + z * z; }
 
     float x;

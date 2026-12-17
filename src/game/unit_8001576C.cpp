@@ -14,7 +14,7 @@
 // the compiler emits them. The original functions are unknown.
 void UnkStrippedVec3(UnkVec3* a, UnkVec3* b, UnkMatrix* matrix) {
     float dot = a->fn_8001576C(*b);
-    a->fn_80015794(dot, dot, dot);
+    *a = UnkVec3(dot, dot, dot);
     a->fn_800157A4(*a, *b);
     float length = b->fn_800157E4();
     a->fn_80015800(length);
