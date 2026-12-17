@@ -135,6 +135,14 @@ hypothesis here until a function of this game matches with it.
   expression the compiler emits `not` and `and` (`UnkFlags32::fn_800279E0`, `unit_80024524`).
 - `cmplwi` instead of `cmpwi`, or no `clrlwi` after a call: the function called returns an
   unsigned type, or a `bool` compared with `true` (`vf1C`, `vf108`, `unit_80024524`).
+- `stb` of a value, with a `clrlwi` of the same register that is compared: the test reads the
+  field back (`mAA = value; if (mAA == true)`), it does not test the parameter
+  (`CKHkS08Weapon::fn_8002A320`, `unit_800294DC`).
+- A temporary passed as an argument is in another register than a local variable used only
+  there: write the call in the argument list (`CKHkS08Shield::vfC8`, `unit_80028E64`).
+- A template member used for the first time in a function comes after the blocks of the other
+  functions called there. Before them in the DOL: something used it sooner, such as an unused
+  inline method of an earlier header (`UnkStrippedList`, `unit_80028E64`).
 - Copies of a small structure with fields of several sizes: the assignment `a = b` calls the
   implicit operator (a function, field by field), while `T a = b;` and a constructor's
   initializer list copy words in place. A call in one place and words in another for the same
