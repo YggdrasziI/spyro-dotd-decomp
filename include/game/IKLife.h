@@ -14,7 +14,7 @@ public:
     virtual int vf28(int mode);
     virtual int vf2C(int mode);
     virtual int vf30(UnkStream* stream, int mode);
-    virtual int vf34();
+    virtual int vf34(int mode);
     virtual void vf8C();
     virtual void vf90();
     virtual void vf98();

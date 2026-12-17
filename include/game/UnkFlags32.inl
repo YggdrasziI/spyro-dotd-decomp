@@ -9,7 +9,16 @@ inline bool UnkFlags32::fn_8001089C(int bit) const { return (m0 & (1 << bit)) ==
 // Bit set
 inline bool UnkFlags32::fn_800108B8(int bit) const { return (m0 & (1 << bit)) != 0; }
 
-// Sets a bit
+// Gives a value to a bit
 inline void UnkFlags32::fn_800108D8(int bit, bool value) {
     m0 = (m0 & ~(1 << bit)) | (value << bit);
 }
+
+// Clears the bits
+inline void UnkFlags32::fn_800195C0() { m0 = 0; }
+
+// Sets a bit
+inline void UnkFlags32::fn_800195CC(int bit) { m0 |= 1 << bit; }
+
+// Clears a bit
+inline void UnkFlags32::fn_800195E4(int bit) { m0 &= ~(1 << bit); }

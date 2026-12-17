@@ -11,6 +11,24 @@ public:
     void fn_80010324() { m0 = 0; }
     void fn_8001037C(T* object);
     bool fn_800103C0(T* object);
+    // Object n
+    T* fn_800194A8(unsigned long n) const {
+        T* object = m0;
+        while (n--) {
+            object = object->fn_800100F0();
+        }
+        return object;
+    }
+    // Number of objects
+    unsigned long fn_800194EC() const {
+        T* object = m0;
+        unsigned long count = 0;
+        while (object != 0) {
+            count++;
+            object = object->fn_800100F0();
+        }
+        return count;
+    }
 
     T* m0;
 };

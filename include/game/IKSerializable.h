@@ -30,7 +30,7 @@ public:
     virtual int vf28(int mode) { return 1; }
     virtual int vf2C(int mode) { return 1; }
     virtual int vf30(UnkStream* stream, int mode) { return 1; } // reads the object
-    virtual int vf34() { return 1; }
+    virtual int vf34(int mode) { return 1; }
     virtual int vf38() { return 1; }
     virtual void vf3C() {}
     virtual int vf40(UnkCommand* command) { return 1; }

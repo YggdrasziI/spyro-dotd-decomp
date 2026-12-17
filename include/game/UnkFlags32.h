@@ -11,6 +11,9 @@ public:
     bool fn_8001089C(int bit) const;
     bool fn_800108B8(int bit) const;
     void fn_800108D8(int bit, bool value);
+    void fn_800195C0();
+    void fn_800195CC(int bit);
+    void fn_800195E4(int bit);
 
     unsigned long m0;
 };

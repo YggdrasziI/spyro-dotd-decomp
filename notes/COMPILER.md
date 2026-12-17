@@ -128,7 +128,8 @@ In the DOL, the inline functions of a game unit come after its `__sinit`, in one
 per header, in the order the headers are first used. mwcceppc does this when debug
 information is on: with `-sym on`, functions that come from different source files go to
 separate `.text` sections. So the DOL still shows which inline functions shared a
-header, and a unit does not end at its `__sinit`.
+header, and a unit does not end at its `__sinit`. The `__sinit` itself can be in the block of a
+header, when that header holds the first static object (`unit_80016EB0`).
 
 Order of the functions emitted by `unit_8000C4E0` (CKChoreography, 64 functions) and
 `unit_8000D024` (CKChoreoKey, 29 functions, without the copies the first unit already

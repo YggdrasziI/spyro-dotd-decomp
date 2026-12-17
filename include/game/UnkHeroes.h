@@ -13,6 +13,7 @@ public:
 // Object at 8 of UnkGame; its real class is unknown.
 class UnkHeroes {
 public:
+    UnkHero* fn_800D539C(int player);
     UnkHero** fn_800D53A0();
     UnkHero** fn_800D53A8();
     void fn_800D5414(bool value);

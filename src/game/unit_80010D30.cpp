@@ -176,8 +176,8 @@ int CKGrpSquad::vf30(UnkStream* stream, int mode) {
     return 1;
 }
 
-int CKGrpSquad::vf34() {
-    IKGroup<IKHkEnemy>::vf34();
+int CKGrpSquad::vf34(int mode) {
+    IKGroup<IKHkEnemy>::vf34(mode);
     fn_80012678()->fn_80203CB8(this, false);
     m54 = 0;
     if (!mB4.fn_800128E8()) {

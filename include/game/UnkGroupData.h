@@ -3,10 +3,12 @@
 
 #include "game/UnkArray.h"
 #include "game/UnkEvent.h"
+#include "game/UnkGroupFight.h"
 #include "game/UnkVec3.h"
 #include "game/UnkVector.h"
 
 class CKGrpPoolSquad;
+class IKLife;
 class IKHkEnemy;
 
 // Place of a group (0x10 bytes).
@@ -32,11 +34,16 @@ public:
     bool fn_8001D934(IKHkEnemy* enemy);
     int fn_8001E448(unsigned long place, int count);
     bool fn_80020B2C();
+    void fn_80020BCC(bool value);
+    void fn_8001960C() { mF4.fn_80271FF4((IKLife*)this); }
+    UnkGroupFight* fn_80019618() { return m2C; }
 
     bool fn_80012A10() { return m10F; }
     bool fn_80012A18() { return m110; }
 
-    char m0[0x4C];
+    char m0[0x2C];
+    UnkGroupFight* m2C;
+    char m30[0x4C - 0x30];
     UnkArray<UnkGroupPlace, 1> m4C;
     char m58[8];
     unsigned long m60;
@@ -47,7 +54,9 @@ public:
     UnkVector<UnkVec3, 1> m9C;
     char mA8[0xC];
     UnkEvent mB4;
-    char mBC[0x10F - 0xBC];
+    char mBC[0xF4 - 0xBC];
+    UnkEvent mF4;
+    char mFC[0x10F - 0xFC];
     bool m10F;
     bool m110;
 };

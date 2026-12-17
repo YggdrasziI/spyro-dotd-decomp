@@ -9,10 +9,20 @@ hypothesis here until a function of this game matches with it.
 ## Loads, aliasing and `const`
 
 - A load from `this` placed before stores through other pointers: the method is `const`
-  (`fn_80016B7C`, 80.6 % without `const`).
+  (`fn_80016B7C`, 80.6 % without `const`). Same for a load from `this` placed before the
+  saves of registers at the start of a function (`fn_800194A8` of `UnkList`, 76.5 %).
+- `--mSize` inside the argument of a call lets the store move after the computation of the
+  other arguments; a separate `mSize--;` stores first (`fn_80019118`, 41.7 %).
+- A literal given to a `const float&` parameter makes one 4-byte object in `.sdata` for each
+  use, even with the same value (`vf30` of `unit_80016EB0`: 12 objects).
 
 ## Registers and stack
 
+- Saved registers swapped between a result and a parameter or an address: write the
+  condition as the returned expression (`return a < b && c < d;`) instead of a `bool`
+  variable (`fn_8001813C`), and a call as the argument of another call instead of a local
+  variable (`fn_80018278`). One counter declared before an `if` / `else if` and shared by
+  their loops gives each loop its own register (`vf30` of `unit_80016EB0`).
 - `-opt nopeephole` (per unit) signs: vtable address built in `r0`
   (`addi r0, r4, ...`), epilogue `lwz r0` before `lwz r31`, `extsh` + `cmpwi` kept
   apart, no `mr.` (`unit_8032E43C`). Code near 0x8000CB40 has the opposite (peephole
@@ -35,6 +45,11 @@ hypothesis here until a function of this game matches with it.
   `notes/COMPILER.md`, "Headers"). A function in the wrong place therefore means a wrong
   header: move its definition to another file. `IKSerializable`'s constructor sits apart
   from its class, so it is in `IKSerializable.inl` (`unit_8000C4E0`).
+- The `__sinit` goes with the functions of the file that holds the first static object it
+  builds. When this object comes from a header, the `__sinit` is in the block of that header,
+  after the inline functions of the others (`UnkFloat2.h`, `unit_80016EB0`).
+- A destructor before the `__sinit` that registers it, with the constructor after: another
+  function of the unit uses the destructor first (`UnkFloat2`, `unit_80016EB0`).
 - A constructor or destructor defined in the class body and one the compiler generates
   do not land at the same place: try both (`CKChoreography`, `IKBaseClass`: written in
   the class).

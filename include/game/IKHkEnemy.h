@@ -38,6 +38,7 @@ public:
     bool fn_80015168() { return mC.fn_800108B8(4); }
     void fn_80015174(bool value) { mC.fn_800108D8(5, value); }
     CKGrpSquad* fn_80015184() { return m168; }
+    void fn_8003F6AC();
     const UnkVec3& fn_80016D9C() { return m134; }
 
     char m20[0xB8 - 0x20];

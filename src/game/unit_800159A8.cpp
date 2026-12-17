@@ -103,8 +103,8 @@ void IKGrpEnemy::vf174(UnkStream* stream, int mode, UnkEnemyRecord* record) {
     stream->fn_8000CF40(&record->m24, 1);
 }
 
-int IKGrpEnemy::vf34() {
-    IKGroup<IKHook>::vf34();
+int IKGrpEnemy::vf34(int mode) {
+    IKGroup<IKHook>::vf34(mode);
     m58.fn_800169A8();
     return 1;
 }

@@ -48,7 +48,7 @@ public:
     virtual int vf28(int mode);
     virtual int vf2C(int mode);
     virtual int vf30(UnkStream* stream, int mode);
-    virtual int vf34();
+    virtual int vf34(int mode);
     virtual void vf3C();
     virtual int vf40(UnkCommand* command);
     virtual int vf44(UnkQuery* query, int mode);
