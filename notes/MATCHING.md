@@ -101,8 +101,7 @@ hypothesis here until a function of this game matches with it.
 - A constructor the compiler generates goes in the block of the file it is reading at that
   time: `new (p) T;` puts it after the placement `operator new` when that is in another
   header and is needed for the first time (`UnkFightArrival`, `unit_8001F3C0`).
-- dtk merges an empty function (`blr`) with the next one when nothing calls the second
-  directly: split the symbol in `symbols.txt` (0x8000FE74, 0x8001E974).
+- dtk can merge an empty function (`blr`) with the next one: split the symbol in `symbols.txt` (0x8000FE74, 0x8001E974).
 - A base destructor emitted after the derived one, both last: the derived one in the
   class body, the base one in an `.inl` (`CKHkSquadCpnt`, `unit_8000DB80`).
 - Template functions defined outside the class without `inline` come after every inline
