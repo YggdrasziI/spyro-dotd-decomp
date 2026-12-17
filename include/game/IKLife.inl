@@ -15,3 +15,5 @@ inline void IKLife::vfA4() {}
 inline void IKLife::vfA8() {}
 inline void IKLife::vfAC() {}
 inline void IKLife::vfB0() {}
+
+inline void IKLife::fn_80027DBC() { IKSerializable::vf14(); }

@@ -46,6 +46,6 @@ int IKAnchor::vf30(UnkStream* stream, int mode) {
     return 1;
 }
 
-int IKAnchor::vf1C() { return 0x184; }
+unsigned long IKAnchor::vf1C() { return 0x184; }
 
 int IKAnchor::vf18() { return 0xc; }

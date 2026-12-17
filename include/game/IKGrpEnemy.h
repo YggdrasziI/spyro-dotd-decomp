@@ -11,7 +11,7 @@ class IKLife;
 class IKHkEnemy;
 class UnkStream;
 class UnkEnemyElement;
-class UnkBranch;
+class CSGBranch;
 class CKGrpFightZone;
 
 // Object of 0x28 bytes that vf16C creates; its real class is unknown.
@@ -38,7 +38,7 @@ public:
     virtual ~IKGrpEnemy() {}
     virtual void vf14();
     virtual int vf18() { return 4; }
-    virtual int vf1C() { return 39; }
+    virtual unsigned long vf1C() { return 39; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
     virtual int vf2C(UnkStream* stream);
@@ -60,9 +60,9 @@ public:
     virtual int vfFC(unsigned char kind) = 0;
     virtual int vf100(unsigned char kind) = 0;
     virtual int vf104(unsigned char kind) = 0;
-    virtual unsigned char vf108(unsigned char kind) = 0;
+    virtual bool vf108(unsigned char kind) = 0;
     virtual unsigned char vf10C(unsigned char kind) = 0;
-    virtual int vf110() = 0;
+    virtual int vf110(unsigned char kind) = 0;
     virtual unsigned char vf114(unsigned char kind) = 0;
     virtual unsigned char vf118(unsigned char kind) = 0;
     virtual unsigned char vf11C(unsigned char kind) = 0;
@@ -100,7 +100,7 @@ public:
     unsigned long fn_80010B9C() { return m58.fn_80010B10(); }
     IKHkEnemy** fn_80010BA4() { return m58.fn_80010B18(); }
 
-    UnkBranch* fn_8001B1BC(unsigned long i) { return m40.fn_8000CE9C(i); }
+    CSGBranch* fn_8001B1BC(unsigned long i) { return m40.fn_8000CE9C(i); }
 
     void fn_80021FF0() {}
     bool fn_80012AD4() { return true; }
@@ -109,7 +109,7 @@ public:
     void* m2C;
     CKGrpFightZone* m30; // zone of the current fight
     UnkArray<IKLife*, 1> m34;
-    UnkArray<UnkBranch*, 1> m40;
+    UnkArray<CSGBranch*, 1> m40;
     UnkVector<UnkEnemyElement*, 1> m4C;
     UnkSet<IKHkEnemy*, 50> m58;
 };

@@ -11,6 +11,17 @@ extern "C" unsigned short fn_8020A24C(); // calls rand
 
 inline float fn_80015918(float value) { return fn_8038F680(value); }
 
+// Smallest value
+inline float fn_8002845C(float a, float b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+
+// Square
+inline float fn_8002846C(float value) { return value * value; }
+
 // Absolute value
 inline float fn_8001591C(float value) {
     *(unsigned long*)&value &= 0x7FFFFFFF;

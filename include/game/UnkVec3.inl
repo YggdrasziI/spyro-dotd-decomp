@@ -98,3 +98,23 @@ inline void UnkVec3::operator-=(const UnkVec3& other) {
     y -= other.y;
     z -= other.z;
 }
+
+inline bool UnkVec3::operator==(const UnkVec3& other) const {
+    return x == other.x && y == other.y && z == other.z;
+}
+
+inline void UnkVec3::operator+=(const UnkVec3& other) {
+    x += other.x;
+    y += other.y;
+    z += other.z;
+}
+
+// a - b, like fn_80010668
+inline void UnkVec3::fn_80027E7C(const UnkVec3& a, const UnkVec3& b) {
+    float newX = a.x - b.x;
+    float newY = a.y - b.y;
+    float newZ = a.z - b.z;
+    x = newX;
+    y = newY;
+    z = newZ;
+}

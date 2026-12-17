@@ -17,7 +17,7 @@ public:
     }
     virtual void vf14();
     virtual int vf18() { return 4; }
-    virtual int vf1C() { return 46; }
+    virtual unsigned long vf1C() { return 46; }
     virtual int vf28(int mode);
     virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);

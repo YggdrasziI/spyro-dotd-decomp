@@ -19,6 +19,9 @@ public:
     float fn_8001322C(const UnkVec3& other) const;
     float fn_80010720(const UnkVec3& other) const;
     bool operator!=(const UnkVec3& other) const;
+    bool operator==(const UnkVec3& other) const;
+    void operator+=(const UnkVec3& other);
+    void fn_80027E7C(const UnkVec3& a, const UnkVec3& b);
     void operator-=(const UnkVec3& other);
     // Dot product
     float fn_8001576C(const UnkVec3& other) const {

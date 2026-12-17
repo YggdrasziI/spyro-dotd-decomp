@@ -14,10 +14,6 @@ public:
 // Hook of the group at 0x190 of CKGrpS08Enemy; its real class is unknown.
 class UnkWeapon : public IKHook {
 public:
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0();
     virtual void vfC4();
     virtual void vfC8();
     virtual void vfCC();

@@ -1,6 +1,10 @@
 #ifndef GAME_UNKGLOBALS_H
 #define GAME_UNKGLOBALS_H
 
+class CKSrvAvoidance;
+class CKSrvPathFinding;
+class CKSrvShadow;
+class CSGBranch;
 class UnkCameraManager;
 class UnkCollision;
 class UnkFxService;
@@ -9,7 +13,9 @@ class UnkLifeManager;
 class UnkObjectList;
 
 struct UnkGlobals {
-    char m0[0x2C];
+    char m0[0x14];
+    CSGBranch* m14; // root of the scene
+    char m18[0x14];
     UnkLifeManager* m2C;
     char m30[0x20];
     UnkObjectList* m50;
@@ -17,9 +23,12 @@ struct UnkGlobals {
     UnkCollision* m58;
     int m5C;
     UnkFxService* m60;
-    char m64[0xC];
+    char m64[8];
+    CKSrvPathFinding* m6C;
     UnkCameraManager* m70;
-    char m74[0x18];
+    CKSrvAvoidance* m74;
+    char m78[0x10];
+    CKSrvShadow* m88;
     UnkGame* m8C;
 };
 

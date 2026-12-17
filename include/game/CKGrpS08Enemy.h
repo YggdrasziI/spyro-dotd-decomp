@@ -17,7 +17,7 @@ class CKS08FightZoneCpnt;
 
 // Tables read by the inline functions of CKGrpS08Enemy, one value or row for each of the 9
 // kinds of enemy; their meaning is unknown.
-static unsigned char lbl_8051838C[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+static bool lbl_8051838C[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 static unsigned char lbl_804C8CD0[9] = {1, 1, 1, 1, 1, 1, 1, 1, 1};
 static unsigned char lbl_804C8CDC[9] = {7, 10, 14, 13, 14, 17, 25, 17, 12};
 static unsigned char lbl_804C8CE8[9] = {2, 3, 3, 2, 3, 3, 3, 3, 2};
@@ -77,7 +77,7 @@ public:
     }
     virtual void vf14();
     virtual int vf18() { return 4; }
-    virtual int vf1C() { return 41; }
+    virtual unsigned long vf1C() { return 41; }
     virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
     virtual int vf2C(UnkStream* stream);
@@ -96,9 +96,9 @@ public:
     virtual int vfFC(unsigned char kind);
     virtual int vf100(unsigned char kind);
     virtual int vf104(unsigned char kind);
-    virtual unsigned char vf108(unsigned char kind) { return lbl_8051838C[kind]; }
+    virtual bool vf108(unsigned char kind) { return lbl_8051838C[kind]; }
     virtual unsigned char vf10C(unsigned char kind) { return lbl_804C8CD0[kind]; }
-    virtual int vf110() { return 0; }
+    virtual int vf110(unsigned char kind) { return 0; }
     virtual unsigned char vf114(unsigned char kind) { return lbl_804C8D6C[kind]; }
     virtual unsigned char vf118(unsigned char kind) { return lbl_804C8CDC[kind]; }
     virtual unsigned char vf11C(unsigned char kind) { return lbl_804C8CF4[kind]; }

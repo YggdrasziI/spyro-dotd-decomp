@@ -14,5 +14,6 @@ extern "C" void* fn_801F4068(unsigned long count, unsigned long size); // zeroed
 inline void* operator new(unsigned long size, int) { return fn_801F3FFC(size); }
 inline void operator delete(void* ptr) { fn_801F4008(ptr); }
 inline void* operator new[](unsigned long size, int) { return fn_801F3FFC(size); }
+inline void operator delete[](void* ptr) { fn_801F4008(ptr); }
 
 #endif

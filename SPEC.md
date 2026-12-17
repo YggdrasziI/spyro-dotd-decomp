@@ -99,14 +99,17 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkTimes.h`, `UnkVec3.h`, `UnkFlags32.h`, `UnkVector.h` (array that constructs its
   elements, with the functions of `UnkArrayBase.h`), `UnkSet.h` (fixed array),
   `UnkList.h`, `UnkPool.h`, `UnkPoolAllocator.h`, `UnkPoolList.h`, `UnkRef.h`,
-  `UnkEvent.h`, `UnkMatrix.h`, `UnkNode.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`,
+  `UnkEvent.h`, `UnkMatrix.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`,
   `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`,
   `UnkGroupRoot.h`, `UnkSquadState.h`, `UnkLifeManager.h`, `UnkMessage.h`, `UnkQuery.h`,
   `UnkGetter.h`, `UnkMath.h`, `UnkVertices.h`, `UnkFloat2.h`,
   `UnkWeapon.h`, `UnkEnemyState.h`, `UnkEnemyTarget.h`, `UnkElementMotion.h`,
   `UnkEnemyElementType.h`, `UnkSegment.h`, `UnkServices.h`, `UnkHitPart.h`,
-  `UnkCollision.h`, `UnkContactObject.h`, `UnkContact.h`, `UnkFlags8.h`,
-  `UnkFxService.h`, `UnkBranch.h`, `UnkZoneTarget.h`;
+  `UnkCollision.h`, `UnkContact.h`, `UnkFlags8.h`,
+  `UnkFxService.h`, `UnkZoneTarget.h`,
+  `UnkAABB.h`, `UnkAnimController.h`, `UnkAvoider.h`, `UnkFlags16.h`, `UnkFollower.h`,
+  `UnkHookZone.h`, `UnkPathFilter.h`, `UnkPathPoint.h`, `UnkPathSector.h`,
+  `UnkShadowState.h`, `UnkShortArray.h`, `UnkTouchFilter.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`, `IKHkMeca.h`, `CKHkContextualMeca.h`,
@@ -117,7 +120,13 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,
   `CKGrpS08ShieldPool.h`, `CKS08EnemyElement.h`, `CKS08EnemyElementPool.h`,
   `CKDamage.h`, `CKS08Damage.h`, `CKS08ElementDamage.h`, `IKFxData.h`, `IKFx.h`,
-  `IKNodeFx.h`, `CSBaseNode.h`, `CSPriorityBaseNode.h`. One header per block of inline
+  `IKNodeFx.h`, `CSBaseNode.h`, `CSPriorityBaseNode.h`,
+  `CSGMovable.h`, `CSGLeaf.h`, `CSGBranch.h`, `CSGHotSpot.h`, `CAnimatedNode.h`,
+  `INodeFx.h`, `CParticlesNodeFx.h`, `CTrailNodeFx.h`, `ICollisionMesh.h`, `CGround.h`,
+  `IKBoundingVolume.h`, `CKBoundingSphere.h`, `CKDynamicBoundingSphere.h`,
+  `IKComponent.h`, `CKEnemySectorCpnt.h`, `CKPathFindingCpnt.h`, `CKPFGraphTransition.h`,
+  `CKSrvPathFinding.h`, `CKSrvAvoidance.h`, `CKSrvShadow.h`, `CKSound.h`,
+  `CKSoundDictionaryID.h`, `CAnimationBlenderUpdater.h`, `CKEnemyAnimControlParams.h`. One header per block of inline
   functions in the DOL (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.
 

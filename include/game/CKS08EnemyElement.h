@@ -7,7 +7,7 @@
 class CKS08Damage;
 class IKFxData;
 class UnkEnemyElementType;
-class UnkNode;
+class CSGLeaf;
 struct UnkTimes;
 
 // Class name from RTTI (.rodata 0x804B8AC0) and from its registration (0x804B8AD4). Part
@@ -25,7 +25,7 @@ public:
     }
     virtual void vf14();
     virtual int vf18() { return 12; }
-    virtual int vf1C() { return 488; }
+    virtual unsigned long vf1C() { return 488; }
     virtual int vf28(int mode);
     virtual int vf2C(UnkStream* stream);
     virtual int vf30(UnkStream* stream, int mode);
@@ -39,7 +39,7 @@ public:
     void fn_8001AC1C(CKS08Damage* damage, const UnkVec3& position, IKFxData* fx);
     void fn_8001AEB8();
 
-    UnkNode* fn_8001B17C() { return m4C; }
+    CSGLeaf* fn_8001B17C() { return m4C; }
     void fn_8001C054(bool value) { m54 = value; }
 
     UnkVec3 m4;  // position
@@ -54,11 +54,11 @@ public:
     float m40;         // time left once it has stopped
     float m44;         // life
     bool m48;          // stopped
-    UnkNode* m4C;
+    CSGLeaf* m4C;
     IKFxData* m50; // effect of the explosion
     bool m54;
     UnkEnemyElementType* m58;
-    UnkNode* m5C;
+    CSGLeaf* m5C;
     float m60; // time left to the target of the camera
 };
 

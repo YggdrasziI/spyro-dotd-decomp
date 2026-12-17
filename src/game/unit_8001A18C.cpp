@@ -7,7 +7,7 @@
 #include "game/CKS08EnemyElement.h"
 #include "game/CKGrpS08Enemy.h"
 #include "game/CKS08ElementDamage.h"
-#include "game/UnkBranch.h"
+#include "game/CSGBranch.h"
 #include "game/UnkCamera.h"
 #include "game/UnkClassRegistry.h"
 #include "game/UnkCollision.h"
@@ -18,7 +18,7 @@
 #include "game/UnkFxService.h"
 #include "game/UnkGame.h"
 #include "game/UnkGameGlobal.h"
-#include "game/UnkNode.h"
+#include "game/CSGLeaf.h"
 #include "game/UnkServices.h"
 #include "game/UnkTimes.h"
 
@@ -66,7 +66,7 @@ int CKS08EnemyElement::vf34(int mode) {
     m54 = false;
     if (m4C != 0) {
         if (m4C->fn_8001B1B4() != 0) {
-            UnkNode* node = m4C;
+            CSGLeaf* node = m4C;
             node->fn_8001B1B4()->vf7C(node);
         }
         fn_80010544(-1)->fn_80010534()->fn_8001B1BC(0)->vf74(m4C);
@@ -86,10 +86,10 @@ void CKS08EnemyElement::fn_8001A3B0(UnkEnemyElementType* type) {
     m10 = lbl_80518EA4;
     if (m5C != 0) {
         m5C->fn_80015440(false);
-        if (m5C->fn_8001B1B4() != (UnkBranch*)m4C) {
-            UnkNode* node = m5C;
+        if (m5C->fn_8001B1B4() != (CSGBranch*)m4C) {
+            CSGLeaf* node = m5C;
             node->fn_8001B1B4()->vf7C(node);
-            ((UnkBranch*)m4C)->vf74(m5C);
+            ((CSGBranch*)m4C)->vf74(m5C);
         }
     }
 }
@@ -282,7 +282,7 @@ void CKS08EnemyElement::fn_8001AC1C(CKS08Damage* damage, const UnkVec3& position
 // Puts the element back and shows its explosion
 void CKS08EnemyElement::fn_8001AEB8() {
     if (m4C->fn_8001B1B4() != 0) {
-        UnkNode* node = m4C;
+        CSGLeaf* node = m4C;
         node->fn_8001B1B4()->vf7C(node);
     }
     fn_80010544(-1)->fn_80010534()->fn_8001B1BC(0)->vf74(m4C);
@@ -305,7 +305,7 @@ void CKS08EnemyElement::fn_8001AEB8() {
 
 void CKS08EnemyElement::vf54() {
     if (m4C->fn_8001B1B4() != 0) {
-        UnkNode* node = m4C;
+        CSGLeaf* node = m4C;
         node->fn_8001B1B4()->vf7C(node);
     }
     fn_80010544(-1)->fn_80010534()->fn_8001B1BC(0)->vf74(m4C);

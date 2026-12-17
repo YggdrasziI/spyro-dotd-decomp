@@ -409,7 +409,7 @@ class UnkStrippedGroup : public IKGroup<IKHkEnemy> {
 public:
     virtual int vfC(unsigned long id) { return 0; }
     virtual int vf18() { return 0; }
-    virtual int vf1C() { return 0; }
+    virtual unsigned long vf1C() { return 0; }
     virtual int vf28(int mode) { return IKGroup<IKHkEnemy>::vf28(mode); }
     virtual int vf2C(UnkStream* stream) { return IKGroup<IKHkEnemy>::vf2C(stream); }
     virtual int vf30(UnkStream* stream, int mode) {
@@ -430,7 +430,7 @@ void UnkStrippedNewGroup() { UnkStrippedGroup object; }
 class UnkStrippedUpdatable : public IKUpdatable {
 public:
     virtual int vf18() { return 0; }
-    virtual int vf1C() { return 0; }
+    virtual unsigned long vf1C() { return 0; }
     virtual void vf54() {}
     virtual void vf58() {}
     virtual void vf6C() {}
@@ -444,7 +444,7 @@ void UnkStrippedNewUpdatable() { UnkStrippedUpdatable object; }
 class UnkStrippedLife : public IKLife {
 public:
     virtual int vf18() { return 0; }
-    virtual int vf1C() { return 0; }
+    virtual unsigned long vf1C() { return 0; }
     virtual void vf54() {}
     virtual void vf58() {}
     virtual void vf6C() {}

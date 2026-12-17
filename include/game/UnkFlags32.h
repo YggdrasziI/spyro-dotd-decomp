@@ -14,6 +14,7 @@ public:
     void fn_800195C0();
     void fn_800195CC(int bit);
     void fn_800195E4(int bit);
+    unsigned long fn_800279E0(int shift, int width) const;
 
     unsigned long m0;
 };

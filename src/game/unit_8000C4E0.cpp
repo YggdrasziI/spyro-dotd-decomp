@@ -121,7 +121,7 @@ void CKChoreography::fn_8000C900(unsigned long index) {
 struct UnkStripped : IKSerializable {
     UnkStripped() {}
     int vf18() { return 0; }
-    int vf1C() { return 0; }
+    unsigned long vf1C() { return 0; }
 };
 
 void UnkStrippedUser() { new (1) UnkStripped; }

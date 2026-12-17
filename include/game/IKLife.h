@@ -25,6 +25,7 @@ public:
     virtual void vfAC();
     virtual void vfB0();
 
+    void fn_80027DBC();
     bool fn_80010B50();
     bool fn_8001F378();
     bool fn_8001F384();

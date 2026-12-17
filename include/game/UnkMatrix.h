@@ -38,6 +38,13 @@ public:
     UnkVec3& fn_8001B6EC() { return m10; }
     void fn_800107C8(const UnkMatrix& other) { *this = other; }
 
+    void fn_80027F30() { // identity
+        m0.x = m10.y = m20.z = 1.0f;
+        m30.x = m30.y = m30.z = m10.z = m20.x = m20.y = m0.y = m0.z = m10.x = 0.0f;
+        fn_80027F74(0x20003);
+    }
+    void fn_80027F74(unsigned long flags) { mC = flags; }
+    void fn_80261080(const UnkMatrix& other);
     void fn_80260F2C(UnkStream* stream); // reads it
     void fn_80260D5C(const UnkVec3& direction, const UnkVec3& up);
     void fn_80261114(UnkVec3* out, const UnkVec3& position, int);

@@ -12,7 +12,7 @@ public:
     virtual void vf10() {}
     virtual void vf14() {}
     virtual int vf18() = 0; // category
-    virtual int vf1C() = 0; // class id
+    virtual unsigned long vf1C() = 0; // class id
     // Receives a message; returns 0 when it was handled
     virtual int vf20(unsigned long message, void* data) { return 1; }
     virtual int vf24() { return 0; }

@@ -7,7 +7,7 @@ public:
     UnkHitPart() {}
     ~UnkHitPart() {}
 
-    int m0[3];
+    int m0;
 };
 
 #endif

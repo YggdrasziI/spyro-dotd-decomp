@@ -8,10 +8,6 @@
 // derives from IKHook. vtable 0x804D1758
 class CKHkDetectorGroup : public IKHook {
 public:
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0();
     virtual bool vfC4() { return m4C.fn_800108B8(0); }
 
     char m20[0x4C - 0x20];
