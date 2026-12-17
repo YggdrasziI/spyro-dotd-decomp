@@ -111,7 +111,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`,
   `CKFightZoneCpnt.h`, `CKS08FightZoneCpnt.h`, `CKGrpFightZone.h`,
-  `CKFightZoneSectorGrpRoot.h`,
+  `CKFightZoneSectorGrpRoot.h`, `CKHkDetectorGroup.h`,
   `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,
   `CKGrpS08ShieldPool.h`, `CKS08EnemyElement.h`, `CKS08EnemyElementPool.h`,
   `CKDamage.h`, `CKS08Damage.h`, `CKS08ElementDamage.h`, `IKFxData.h`, `IKFx.h`,
