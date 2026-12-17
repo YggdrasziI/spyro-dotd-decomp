@@ -16,3 +16,9 @@ block_relocations:
 # vi3in1.c gammaSet holds the halfwords 0x8000, 0xA000 at 0x80501FA0 (gamma table data);
 # dtk read them as a pointer into extabindex.
 - source: .data:0x80501FA0
+
+# Units that nothing references: their class is only created through the class registry, and
+# the linker would drop the whole object, static initializer included. Naming one global
+# symbol of the unit in FORCEACTIVE keeps it (the initializer itself is local).
+force_active:
+- vf14__18CKGrpS08WeaponPoolFv
