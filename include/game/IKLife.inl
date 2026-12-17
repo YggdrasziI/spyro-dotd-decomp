@@ -1,4 +1,6 @@
 inline bool IKLife::fn_80010B50() { return mC.fn_8001089C(0); }
+inline bool IKLife::fn_8001F378() { return mC.fn_8001089C(2); }
+inline bool IKLife::fn_8001F384() { return mC.fn_800108B8(1); }
 
 inline int IKLife::vfC(unsigned long id) {
     if (id == 0x2fe) {

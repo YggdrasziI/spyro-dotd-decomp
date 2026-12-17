@@ -37,14 +37,9 @@ static UnkClassEntry lbl_805CC750(4, 24, 27, fn_8000DF34, fn_8000DF68, fn_8000DF
 
 CKGrpSquad::CKGrpSquad() { m4 = 0x80000013; }
 
-// Stand-in, see the end of the file.
-void UnkStrippedConstruct(int* element, int value) {
-    fn_8000DAB0(element, value);
-}
-
 IKGrpEnemy* CKGrpSquad::fn_8000E0A8() { return fn_80010544(-1)->fn_80010534(); }
 
-UnkGroupData* CKGrpSquad::fn_8000E0D0() { return m1C; }
+CKGrpFightZone* CKGrpSquad::fn_8000E0D0() { return (CKGrpFightZone*)m1C; }
 
 // Places an enemy on the nearest free slot of the current key.
 void CKGrpSquad::fn_8000E0D8(IKHkEnemy* enemy) {
@@ -187,11 +182,6 @@ void CKGrpSquad::fn_8000E5A0(UnkTimes* times) {
             }
         }
     }
-}
-
-// Stand-in, see the end of the file.
-unsigned char UnkStrippedCount(CKGrpSquad* squad) {
-    return squad->fn_8000F57C() != 0 ? squad->mB4.fn_8000CE9C(0) : 0;
 }
 
 // Goes to a state.

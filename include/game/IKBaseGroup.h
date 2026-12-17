@@ -4,7 +4,6 @@
 #include "game/CSBaseNode.h"
 #include "game/IKHook.h"
 #include "game/IKLife.h"
-#include "game/UnkGroupData.h"
 #include "game/UnkList.h"
 
 class UnkGroupRoot;
@@ -37,8 +36,8 @@ public:
     virtual int vfBC() = 0;
     virtual int vfC0(IKHook* hook) = 0;
     virtual int vfC4(IKHook* hook);
-    virtual void vfC8();
-    virtual void vfCC();
+    virtual void vfC8(IKBaseGroup* group); // a group is added
+    virtual void vfCC(IKBaseGroup* group); // a group is removed
     virtual int vfD0() = 0;
     virtual int vfD4();
     virtual int vfD8();
@@ -58,7 +57,7 @@ public:
     int fn_801FA674(UnkStream* stream, int mode);
 
     UnkList<IKBaseGroup> m18;
-    UnkGroupData* m1C;
+    IKBaseGroup* m1C;
     int m20;
     UnkGroupRoot* m24;
 };

@@ -27,6 +27,8 @@ public:
     UnkCameraTarget* fn_8001B678() { return m474; }
     UnkEnemyTimer* fn_8001B680() { return mE0C; }
     UnkVec3& fn_80010B8C() { return m598; }
+    UnkVec3& fn_8001ED04() { return m5A4; }
+    float fn_8001ED0C() { return m5D4; }
 
     char m0[0x46C];
     UnkFlags32 m46C;
@@ -34,7 +36,10 @@ public:
     UnkCameraTarget* m474;
     char m478[0x598 - 0x478];
     UnkVec3 m598;
-    char m5A4[0x82C - 0x5A4];
+    UnkVec3 m5A4;
+    char m5B0[0x5D4 - 0x5B0];
+    float m5D4; // field of view, in degrees
+    char m5D8[0x82C - 0x5D8];
     float m82C;
     bool m830;
     char m831[0xE0C - 0x831];

@@ -26,6 +26,8 @@ public:
     virtual void vfB0();
 
     bool fn_80010B50();
+    bool fn_8001F378();
+    bool fn_8001F384();
 
     UnkFlags32 mC;
     int m10;

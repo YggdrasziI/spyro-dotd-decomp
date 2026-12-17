@@ -41,12 +41,6 @@ int CKGrpSquad::vf28(int mode) {
 
 int CKGrpSquad::vf2C(int mode) { return 1; }
 
-// Stand-in, not in the DOL: the linker stripped the original function, which is unknown. It
-// uses UnkArray before vf30, which gives the headers' blocks the order of the DOL.
-void UnkStrippedRead(UnkStream* stream, UnkArray<unsigned char, 1>* array) {
-    stream->fn_8000CF40(&array->fn_8000CE9C(0), 1);
-}
-
 // Reads the group.
 int CKGrpSquad::vf30(UnkStream* stream, int mode) {
     IKGroup<IKHkEnemy>::vf30(stream, mode);
@@ -143,7 +137,7 @@ int CKGrpSquad::vf30(UnkStream* stream, int mode) {
             m38.fn_8000CE60();
         }
         for (unsigned long i = 0; i < flags; i++) {
-            stream->fn_80012684((bool*)&m38.fn_8000CE9C(i), 1);
+            stream->fn_80012684(&m38.fn_8000CE9C(i), 1);
         }
         unsigned long pairs;
         stream->fn_8000D714(&pairs, 1);

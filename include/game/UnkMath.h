@@ -4,6 +4,9 @@
 extern "C" float fn_8038F680(float value); // calls acos
 extern "C" float fn_8038F724(float value); // calls cos
 
+extern "C" unsigned short fn_8020A24C(); // calls rand
+
+#define UNK_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define UNK_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 inline float fn_80015918(float value) { return fn_8038F680(value); }

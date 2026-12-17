@@ -30,15 +30,6 @@ void IKGrpEnemy::vf14() {
     m40.fn_8000D530();
 }
 
-// Stand-in, not in the DOL: it places the element functions of the arrays and the block of
-// UnkConstruct.h as in the DOL.
-void UnkStrippedElements(UnkArray<IKLife*, 1>* lives, UnkArray<UnkBranch*, 1>* objects,
-                         UnkEnemyElement** element) {
-    lives->fn_8000CE9C(0);
-    objects->fn_8000CE9C(0);
-    fn_800128FC(element);
-}
-
 int IKGrpEnemy::vf28(int mode) {
     IKGroup<IKHook>::vf28(mode);
     return 1;
@@ -178,7 +169,7 @@ void IKGrpEnemy::fn_80015FCC(IKHkEnemy* enemy) { m58.fn_800169B4(enemy); }
 
 void IKGrpEnemy::fn_80015FF8(IKHkEnemy* enemy) { m58.fn_80010AA8(enemy); }
 
-int IKGrpEnemy::vf154() { return 1; }
+bool IKGrpEnemy::vf154(IKHkEnemy* enemy) { return true; }
 
 int IKGrpEnemy::fn_8001602C() { return 0; }
 
@@ -203,14 +194,14 @@ bool IKGrpEnemy::fn_80016040(const UnkVec3& position, const UnkVec3& direction, 
     return false;
 }
 
-void IKGrpEnemy::vf160(void* object) {
+void IKGrpEnemy::vf160(CKGrpFightZone* zone) {
     if (m30 == 0) {
-        m30 = object;
+        m30 = zone;
     }
 }
 
-void IKGrpEnemy::vf164(void* object) {
-    if (object == m30) {
+void IKGrpEnemy::vf164(CKGrpFightZone* zone) {
+    if (zone == m30) {
         m30 = 0;
     }
 }

@@ -13,7 +13,7 @@
 class CKHkS08Enemy;
 class UnkContact;
 class UnkEnemyObject;
-class UnkGroupFight;
+class CKS08FightZoneCpnt;
 
 // Tables read by the inline functions of CKGrpS08Enemy, one value or row for each of the 9
 // kinds of enemy; their meaning is unknown.
@@ -121,11 +121,11 @@ public:
     virtual int vf148() { return 3; }
     virtual int vf14C() { return 3; }
     virtual void vf150(unsigned char place, UnkMatrix* out);
-    virtual int vf154();
+    virtual bool vf154(IKHkEnemy* enemy);
     virtual int vf158() { return 4; }
-    virtual int vf15C() { return 2; }
-    virtual void vf160(void* object);
-    virtual void vf164(void* object);
+    virtual unsigned char vf15C() { return 2; }
+    virtual void vf160(CKGrpFightZone* zone);
+    virtual void vf164(CKGrpFightZone* zone);
     virtual void vf168(IKHkEnemy* enemy);
     virtual UnkEnemyRecord* vf16C();
     virtual void vf170(UnkStream* stream, int mode, UnkEnemyRecord* record);
@@ -177,7 +177,7 @@ public:
     unsigned long m154;    // number of attackers
     unsigned long m158[3]; // the same for each kind
     UnkVector<CKHkS08Enemy*, 1> m164;
-    UnkGroupFight* m170;
+    CKS08FightZoneCpnt* m170;
     unsigned char m174;
     UnkFlags32 m178;
     void* m17C;

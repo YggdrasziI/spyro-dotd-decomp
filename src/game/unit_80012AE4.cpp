@@ -94,7 +94,7 @@ float CKGrpSquad::fn_80012DEC(unsigned long) {
 // Distance of a point of the group.
 float CKGrpSquad::fn_80012EA4(unsigned long point) {
     if (point < fn_8000E0D0()->m9C.fn_8000D9E4()) {
-        return m64->fn_800107B8().fn_8001322C(fn_8000E0D0()->m9C.fn_8000FBF8(point));
+        return m64->fn_800107B8().fn_8001322C(fn_8000E0D0()->m9C.fn_8000FBF8(point).m0);
     }
     return 0.0f;
 }

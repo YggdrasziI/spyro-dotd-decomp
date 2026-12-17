@@ -10,7 +10,8 @@
 #include "game/UnkClassRegistry.h"
 #include "game/UnkGame.h"
 #include "game/UnkGameGlobal.h"
-#include "game/UnkGroupData.h"
+#include "game/CKGrpFightZone.h"
+#include "game/CKS08FightZoneCpnt.h"
 #include "game/UnkHeroes.h"
 #include "game/UnkLifeManager.h"
 #include "game/UnkMessage.h"
@@ -301,7 +302,7 @@ void CKGrpS08Enemy::vf80(UnkTimes* times) {
     if (m170 != 0 && m170->fn_800195FC() == true) {
         if (fn_800184AC() == true && m178.fn_8001089C(1)) {
             m178.fn_800195CC(1);
-            ((UnkGroupData*)fn_80012ADC())->fn_8001960C();
+            fn_80012ADC()->fn_8001960C();
         } else if (!fn_800184AC() && m178.fn_800108B8(1)) {
             m178.fn_800195E4(1);
         }
@@ -341,11 +342,11 @@ void CKGrpS08Enemy::vf150(unsigned char place, UnkMatrix* out) {
     }
 }
 
-int CKGrpS08Enemy::vf154() { return 1; }
+bool CKGrpS08Enemy::vf154(IKHkEnemy* enemy) { return true; }
 
-void CKGrpS08Enemy::vf160(void* object) {
-    IKGrpEnemy::vf160(object);
-    m170 = ((UnkGroupData*)object)->fn_80019618();
+void CKGrpS08Enemy::vf160(CKGrpFightZone* zone) {
+    IKGrpEnemy::vf160(zone);
+    m170 = zone->fn_80019618();
     m170->fn_80019604();
     m178.fn_800195CC(0);
     m14C = 0.0f;
@@ -359,8 +360,8 @@ void CKGrpS08Enemy::vf160(void* object) {
     fn_80010544(-1)->fn_80019628()->fn_80195F1C();
 }
 
-void CKGrpS08Enemy::vf164(void* object) {
-    IKGrpEnemy::vf164(object);
+void CKGrpS08Enemy::vf164(CKGrpFightZone* zone) {
+    IKGrpEnemy::vf164(zone);
     UnkWeapon* weapon;
     unsigned long count = m190->fn_8001962C();
     for (unsigned long i = 0; count > i; i++) {
@@ -372,7 +373,7 @@ void CKGrpS08Enemy::vf164(void* object) {
             count--;
         }
     }
-    if (m170 == ((UnkGroupData*)object)->fn_80019618()) {
+    if (m170 == zone->fn_80019618()) {
         m170 = 0;
     }
     m178.fn_800195C0();
@@ -410,9 +411,9 @@ bool CKGrpS08Enemy::vf17C(int kind) {
 
 void CKGrpS08Enemy::vf180(int kind, CKHkS08Enemy* enemy) {
     if (kind == 0 && m14C <= 0.0f) {
-        m14C += ((UnkGroupData*)m30)->fn_80019618()->m18;
+        m14C += m30->fn_80019618()->m18;
     } else if (m150 <= 0.0f) {
-        m150 += ((UnkGroupData*)m30)->fn_80019618()->m1C;
+        m150 += m30->fn_80019618()->m1C;
     }
     unsigned long place;
     if (m164.fn_800190C4(enemy, &place)) {
@@ -431,8 +432,8 @@ void CKGrpS08Enemy::vf184(CKHkS08Enemy* enemy) {
 
 // True when one more enemy of this kind can attack.
 bool CKGrpS08Enemy::fn_8001813C(int kind) {
-    return m154 < ((UnkGroupData*)m30)->fn_80019618()->m20 &&
-           m158[kind] < ((UnkGroupData*)m30)->fn_80019618()->m24[kind];
+    return m154 < m30->fn_80019618()->m20 &&
+           m158[kind] < m30->fn_80019618()->m24[kind];
 }
 
 // Adds an attacker.
@@ -530,12 +531,12 @@ bool CKGrpS08Enemy::fn_800184AC() {
 
 void CKGrpS08Enemy::fn_80018558() {
     m124[3].fn_80271FF4(this);
-    ((UnkGroupData*)fn_80012ADC())->fn_8001960C();
+    fn_80012ADC()->fn_8001960C();
 }
 
 void CKGrpS08Enemy::fn_80018598() {
     m124[2].fn_80271FF4(this);
-    UnkGroupData* data = (UnkGroupData*)fn_80012ADC();
+    CKGrpFightZone* data = fn_80012ADC();
     if (data != 0) {
         data->fn_80020BCC(true);
         fn_80010544(-1)->fn_80019628()->fn_80195F1C();

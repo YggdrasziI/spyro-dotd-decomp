@@ -92,3 +92,9 @@ inline void UnkVec3::fn_8001B2CC(const UnkVec3& a) {
     y = 0.0f;
     z = a.x;
 }
+
+inline void UnkVec3::operator-=(const UnkVec3& other) {
+    x -= other.x;
+    y -= other.y;
+    z -= other.z;
+}

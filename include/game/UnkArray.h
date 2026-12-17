@@ -66,6 +66,27 @@ public:
     bool fn_800128E8() { return mData != 0; }
     // Size
     unsigned long fn_8000CEAC() { return mSize; }
+    // Adds an element at the end
+    void fn_80021E38(const T& value) {
+        if (mSize == mCapacity) {
+            fn_8000CE0C(mCapacity + N);
+        }
+        mData[mSize] = value;
+        mSize++;
+    }
+    // Removes a value, the last element takes its place
+    bool fn_80021EA4(const T& value) {
+        for (unsigned long i = 0; i < mSize; i++) {
+            if (mData[i] == value) {
+                mSize--;
+                if (i != mSize) {
+                    mData[i] = mData[mSize];
+                }
+                return true;
+            }
+        }
+        return false;
+    }
 
     T* mData;
     unsigned long mCapacity;

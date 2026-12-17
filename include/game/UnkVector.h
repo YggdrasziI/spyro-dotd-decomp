@@ -2,7 +2,6 @@
 #define GAME_UNKVECTOR_H
 
 #include "game/UnkArrayBase.h"
-#include "game/UnkConstruct.h"
 #include "game/UnkMemory.h"
 #include "stdlib.h"
 #include "string.h"

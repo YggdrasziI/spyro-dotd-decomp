@@ -1,6 +1,7 @@
 #ifndef GAME_CKGRPSQUAD_H
 #define GAME_CKGRPSQUAD_H
 
+#include "game/CKGrpFightZone.h"
 #include "game/IKGroup.h"
 #include "game/IKGrpEnemy.h"
 #include "game/IKHkEnemy.h"
@@ -15,6 +16,14 @@ struct UnkSquadPair {
     unsigned char m1;
     unsigned char m2;
     unsigned char m3;
+};
+
+// Enemies to place after a delay
+struct UnkSquadSpawn {
+    unsigned char m0; // 1 to 3
+    unsigned char m1; // place
+    float m4;         // delay
+    int m8;           // number of enemies (kind 3)
 };
 
 struct UnkSquadItem {
@@ -66,7 +75,7 @@ public:
     virtual void vf7C() {}
 
     IKGrpEnemy* fn_8000E0A8();
-    UnkGroupData* fn_8000E0D0();
+    CKGrpFightZone* fn_8000E0D0();
     void fn_8000E0D8(IKHkEnemy* enemy);
     void fn_8000E48C();
     void fn_8000E4D4(IKHkEnemy* enemy);
@@ -122,10 +131,12 @@ public:
     CKChoreography* fn_80012A20() { return m58.fn_8000FBF8(m55).m34; }
     unsigned long fn_8000F57C() { return fn_8000E0D0()->m4C.fn_8000CEAC(); }
 
+    bool fn_8001ECC0(unsigned long i) { return m38.fn_8000CE9C(i); }
+
     UnkVector<UnkSquadPair, 1> m2C;
-    UnkArray<unsigned char, 1> m38;
+    UnkArray<bool, 1> m38;
     UnkVector<UnkSquadItems, 1> m44;
-    UnkPoolList m50;
+    UnkPoolList<UnkSquadSpawn> m50;
     unsigned char m54; // first state
     unsigned char m55; // current state
     UnkVector<UnkSquadState, 1> m58;
@@ -142,8 +153,8 @@ public:
     unsigned char mA0;
     int mA4;
     UnkVector<int, 1> mA8;
-    UnkArray<unsigned char, 1> mB4;
-    UnkArray<unsigned char, 1> mC0;
+    UnkArray<bool, 1> mB4;
+    UnkArray<bool, 1> mC0;
     bool mCC;
 };
 

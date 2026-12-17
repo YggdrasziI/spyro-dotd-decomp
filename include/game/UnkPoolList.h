@@ -1,34 +1,27 @@
 #ifndef GAME_UNKPOOLLIST_H
 #define GAME_UNKPOOLLIST_H
 
-#include "game/UnkConstruct.h"
-#include "game/UnkPool.h"
+#include "game/UnkPoolAllocator.h"
 
-// Enemies to place after a delay
-struct UnkSquadSpawn {
-    unsigned char m0; // 1 to 3
-    unsigned char m1; // place
-    float m4;         // delay
-    int m8;           // number of enemies (kind 3)
-};
+// Item of a UnkPoolList
+template <typename T>
+struct UnkPoolLink {
+    UnkPoolLink(const T& value) : m0(value), m4(0) {}
 
-// Item of a pool. A free item starts with the address of the next one.
-struct UnkPoolItem {
-    UnkPoolItem(const UnkSquadSpawn& spawn) : m0(spawn), mC(0) {}
-
-    UnkSquadSpawn m0;
-    UnkPoolItem* mC; // next item of a UnkPoolList
+    T m0;
+    UnkPoolLink* m4; // next one
 };
 
 // Position in a UnkPoolList.
+template <typename T>
 class UnkPoolIterator {
 public:
-    UnkPoolIterator(UnkPoolItem* previous, UnkPoolItem* current) {
+    UnkPoolIterator(UnkPoolLink<T>* previous, UnkPoolLink<T>* current) {
         m0 = previous;
         m4 = current;
     }
     ~UnkPoolIterator() {}
-    UnkSquadSpawn& fn_800154B8() { return m4->m0; }
+    T& fn_800154B8() { return m4->m0; }
     // Returns its argument, not *this
     const UnkPoolIterator& operator=(const UnkPoolIterator& other) {
         m0 = other.m0;
@@ -38,56 +31,42 @@ public:
     // Next item
     void fn_80015538() {
         m0 = m4;
-        m4 = m4->mC;
+        m4 = m4->m4;
     }
     bool fn_8001554C() { return m4 != 0; }
 
-    UnkPoolItem* m0; // previous item
-    UnkPoolItem* m4;
+    UnkPoolLink<T>* m0; // previous item
+    UnkPoolLink<T>* m4;
 };
 
 // List of items taken from a pool.
-class UnkPoolList {
+template <typename T>
+class UnkPoolList : public UnkPoolAllocator<UnkPoolLink<T> > {
 public:
-    UnkPoolList() {
-        m0 = 0;
-        fn_8000FE8C();
-    }
-    ~UnkPoolList() { fn_8000FDE4(); }
-    // Gives the items back
-    void fn_8000FDE4() {
-        UnkPoolItem* item = m0;
-        while (item != 0) {
-            UnkPoolItem* next = item->mC;
-            fn_8000FE74(item);
-            item = next;
-        }
-        m0 = 0;
-    }
+    UnkPoolList();
+    ~UnkPoolList();
     // First item
-    UnkPoolIterator fn_8001545C() { return UnkPoolIterator(0, m0); }
+    UnkPoolIterator<T> fn_8001545C() { return UnkPoolIterator<T>(0, m0); }
     // Removes the first item
-    UnkPoolIterator fn_800154C0() {
-        UnkPoolItem* next = m0->mC;
+    UnkPoolIterator<T> fn_800154C0() {
+        UnkPoolLink<T>* next = m0->m4;
         fn_8000FE74(m0);
         m0 = next;
-        return UnkPoolIterator(0, next);
+        return UnkPoolIterator<T>(0, next);
     }
     // Adds an item at the start
-    UnkPoolIterator fn_80015560(const UnkSquadSpawn& spawn) {
-        UnkPoolItem* item = fn_8001565C(spawn);
-        item->mC = m0;
+    template <typename U>
+    UnkPoolIterator<T> fn_80015560(const U& value) {
+        UnkPoolLink<T>* item = fn_8001565C(value);
+        item->m4 = m0;
         m0 = item;
-        return UnkPoolIterator(0, item);
+        return UnkPoolIterator<T>(0, item);
     }
-    void fn_800155DC(UnkPoolIterator& position);
-    static UnkPoolItem* fn_8001565C(const UnkSquadSpawn& spawn);
-    static UnkPoolItem* fn_80015690();
-    static void fn_8000FE74(UnkPoolItem* item);
-    static void fn_8000FE78(UnkPoolItem* item);
-    void fn_8000FE8C();
+    void fn_8000FDE4();
+    void fn_800155DC(UnkPoolIterator<T>& position);
+    unsigned long fn_8001EC70();
 
-    UnkPoolItem* m0;
+    UnkPoolLink<T>* m0;
 };
 
 #include "game/UnkPoolList.inl"

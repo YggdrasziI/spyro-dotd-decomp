@@ -147,7 +147,7 @@ void CKGrpSquad::fn_8001399C() {
 
 // Runs the delays of m50.
 void CKGrpSquad::fn_80013AB0(UnkTimes* times) {
-    UnkPoolIterator it = m50.fn_8001545C();
+    UnkPoolIterator<UnkSquadSpawn> it = m50.fn_8001545C();
     while (it.fn_8001554C()) {
         UnkSquadSpawn& spawn = it.fn_800154B8();
         spawn.m4 -= times->fn_8000CFB0(0);
@@ -312,7 +312,7 @@ void CKGrpSquad::fn_800141F8() {
                             spawn.m4 = DELAY(i, m10);
                         }
                         bool found = false;
-                        UnkPoolIterator it = m50.fn_8001545C();
+                        UnkPoolIterator<UnkSquadSpawn> it = m50.fn_8001545C();
                         while (it.fn_8001554C()) {
                             UnkSquadSpawn other;
                             other = it.fn_800154B8();
@@ -355,7 +355,7 @@ void CKGrpSquad::fn_800141F8() {
                             spawn.m4 = DELAY(i, m10);
                         }
                         bool found = false;
-                        UnkPoolIterator it = m50.fn_8001545C();
+                        UnkPoolIterator<UnkSquadSpawn> it = m50.fn_8001545C();
                         while (it.fn_8001554C()) {
                             UnkSquadSpawn other;
                             other = it.fn_800154B8();
@@ -397,7 +397,7 @@ void CKGrpSquad::fn_800141F8() {
                         }
                         spawn.m8 = ITEM(i).m1C;
                         bool found = false;
-                        UnkPoolIterator it = m50.fn_8001545C();
+                        UnkPoolIterator<UnkSquadSpawn> it = m50.fn_8001545C();
                         while (it.fn_8001554C()) {
                             UnkSquadSpawn other;
                             other = it.fn_800154B8();
@@ -430,9 +430,7 @@ void CKGrpSquad::fn_800141F8() {
 
 void CKGrpSquad::fn_80014CF0(IKHkEnemy* enemy) {
     fn_8000E0D8(enemy);
-    UnkVec3 position(enemy->vfF0()->fn_80015434());
-    UnkVec3 direction(enemy->vfF0()->fn_80015438());
-    enemy->vfE0(position, direction, 0);
+    enemy->vfE0(enemy->vfF0()->fn_80015434(), enemy->vfF0()->fn_80015438(), 0);
 }
 
 void CKGrpSquad::fn_80014D9C() {

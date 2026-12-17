@@ -73,7 +73,7 @@ hypothesis here until a function of this game matches with it.
 - Copy constructors and `operator=` in a block of their own, away from the constructor:
   an `.inl` file included at the end of the header (`UnkVec3.inl`, `UnkStream.inl`).
 - The functions that construct an element of a container are free templates in their own
-  header (`UnkConstruct.h`), not static methods of the container: only then does the
+  header (`UnkArrayBase.h`), not static methods of the container: only then does the
   element's constructor come before the container's reallocation (0x800122AC before
   0x800122F0, `unit_80010D30`).
 - A base destructor emitted after the derived one, both last: the derived one in the

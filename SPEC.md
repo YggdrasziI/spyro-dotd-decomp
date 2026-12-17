@@ -96,13 +96,13 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `CKChoreography.h`, `CKChoreoKey.h`; names unproven: `UnkMemory.h` (allocation),
   `UnkStream.h` (reading), `UnkEndian.h` (byte swaps), `UnkArray.h` and `UnkArrayBase.h`
   (growing array), `UnkClassRegistry.h` (class registration), `UnkFlags.h`,
-  `UnkTimes.h`, `UnkVec3.h`, `UnkFlags32.h`, `UnkPlacementNew.h`, `UnkVector.h` (array
-  that constructs its elements) and `UnkConstruct.h`, `UnkSet.h` (fixed array),
-  `UnkList.h`, `UnkPool.h`, `UnkPoolList.h`, `UnkRef.h`, `UnkEvent.h`, `UnkMatrix.h`,
-  `UnkNode.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`,
-  `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`, `UnkGroupData.h`,
+  `UnkTimes.h`, `UnkVec3.h`, `UnkFlags32.h`, `UnkVector.h` (array that constructs its
+  elements, with the functions of `UnkArrayBase.h`), `UnkSet.h` (fixed array),
+  `UnkList.h`, `UnkPool.h`, `UnkPoolAllocator.h`, `UnkPoolList.h`, `UnkRef.h`,
+  `UnkEvent.h`, `UnkMatrix.h`, `UnkNode.h`, `UnkGlobals.h`, `UnkGame.h` and `UnkGameGlobal.h`,
+  `UnkHeroes.h`, `UnkCameraManager.h` and `UnkCamera.h`,
   `UnkGroupRoot.h`, `UnkSquadState.h`, `UnkLifeManager.h`, `UnkMessage.h`, `UnkQuery.h`,
-  `UnkGetter.h`, `UnkMath.h`, `UnkVertices.h`, `UnkFloat2.h`, `UnkGroupFight.h`,
+  `UnkGetter.h`, `UnkMath.h`, `UnkVertices.h`, `UnkFloat2.h`,
   `UnkWeapon.h`, `UnkEnemyState.h`, `UnkEnemyTarget.h`, `UnkElementMotion.h`,
   `UnkEnemyElementType.h`, `UnkSegment.h`, `UnkServices.h`, `UnkHitPart.h`,
   `UnkCollision.h`, `UnkContactObject.h`, `UnkContact.h`, `UnkFlags8.h`,
@@ -110,6 +110,7 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`,
+  `CKFightZoneCpnt.h`, `CKS08FightZoneCpnt.h`, `CKGrpFightZone.h`,
   `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,
   `CKGrpS08ShieldPool.h`, `CKS08EnemyElement.h`, `CKS08EnemyElementPool.h`,
   `CKDamage.h`, `CKS08Damage.h`, `CKS08ElementDamage.h`, `IKFxData.h`, `IKFx.h`,

@@ -10,6 +10,11 @@ public:
         m0 |= value << bit;
     }
 
+    unsigned char fn_8001ECE8(int shift, int width) const { // field
+        return (m0 >> shift) & ~(0xFF << width);
+    }
+    unsigned char* fn_80021FEC() { return &m0; }
+
     unsigned char m0;
 };
 

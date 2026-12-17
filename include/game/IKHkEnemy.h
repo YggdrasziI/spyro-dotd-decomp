@@ -22,11 +22,25 @@ public:
     virtual void vfD4();
     virtual void vfD8() {}
     virtual int vfDC(CKGrpSquad* group) { return 1; }
-    virtual void vfE0(const UnkVec3& position, const UnkVec3& direction, int);
+    virtual void vfE0(UnkVec3 position, UnkVec3 direction, unsigned char);
     virtual void vfE4();
     virtual void vfE8();
     virtual void vfEC();
     virtual CKHkSquadCpnt* vfF0();
+    virtual void vfF4();
+    virtual void vfF8();
+    virtual void vfFC();
+    virtual void vf100();
+    virtual void vf104();
+    virtual void vf108();
+    virtual void vf10C();
+    virtual void vf110();
+    virtual void vf114();
+    virtual void vf118();
+    virtual void vf11C();
+    virtual void vf120();
+    virtual void vf124();
+    virtual void vf128();
 
     IKHkEnemy* fn_80015114() { return mB8; }
     void fn_80015124(unsigned long place) { m1B4 = place; }

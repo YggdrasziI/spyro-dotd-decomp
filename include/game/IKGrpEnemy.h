@@ -12,6 +12,7 @@ class IKHkEnemy;
 class UnkStream;
 class UnkEnemyElement;
 class UnkBranch;
+class CKGrpFightZone;
 
 // Object of 0x28 bytes that vf16C creates; its real class is unknown.
 struct UnkEnemyRecord {
@@ -78,11 +79,11 @@ public:
     virtual int vf148() = 0;
     virtual int vf14C() = 0;
     virtual void vf150(unsigned char place, UnkMatrix* out) = 0;
-    virtual int vf154();
+    virtual bool vf154(IKHkEnemy* enemy);
     virtual int vf158() = 0;
-    virtual int vf15C() = 0;
-    virtual void vf160(void* object);
-    virtual void vf164(void* object);
+    virtual unsigned char vf15C() = 0;
+    virtual void vf160(CKGrpFightZone* zone);
+    virtual void vf164(CKGrpFightZone* zone);
     virtual void vf168(IKHkEnemy* enemy) {}
     virtual UnkEnemyRecord* vf16C();
     virtual void vf170(UnkStream* stream, int mode, UnkEnemyRecord* record); // writes
@@ -101,11 +102,12 @@ public:
 
     UnkBranch* fn_8001B1BC(unsigned long i) { return m40.fn_8000CE9C(i); }
 
+    void fn_80021FF0() {}
     bool fn_80012AD4() { return true; }
-    void* fn_80012ADC() { return m30; }
+    CKGrpFightZone* fn_80012ADC() { return m30; }
 
     void* m2C;
-    void* m30;
+    CKGrpFightZone* m30; // zone of the current fight
     UnkArray<IKLife*, 1> m34;
     UnkArray<UnkBranch*, 1> m40;
     UnkVector<UnkEnemyElement*, 1> m4C;

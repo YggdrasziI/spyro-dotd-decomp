@@ -19,6 +19,7 @@ public:
     float fn_8001322C(const UnkVec3& other) const;
     float fn_80010720(const UnkVec3& other) const;
     bool operator!=(const UnkVec3& other) const;
+    void operator-=(const UnkVec3& other);
     // Dot product
     float fn_8001576C(const UnkVec3& other) const {
         return x * other.x + y * other.y + z * other.z;
