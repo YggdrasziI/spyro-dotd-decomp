@@ -113,8 +113,8 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `CKGrpPoolSquad.h`, `CKGrpS08PoolEnemy.h`, `CKGrpS08WeaponPool.h`,
   `CKGrpS08ShieldPool.h`, `CKS08EnemyElement.h`, `CKS08EnemyElementPool.h`,
   `CKDamage.h`, `CKS08Damage.h`, `CKS08ElementDamage.h`, `IKFxData.h`, `IKFx.h`,
-  `IKNodeFx.h`, `CSBaseNode.h`, `CSPriorityBaseNode.h`. One header per block of inline functions in the DOL
-  (`notes/COMPILER.md`, "Headers"): do not merge them.
+  `IKNodeFx.h`, `CSBaseNode.h`, `CSPriorityBaseNode.h`. One header per block of inline
+  functions in the DOL (`notes/COMPILER.md`, "Headers"): do not merge them.
   `include/version.h` holds the version names used in `#if`.
 
 ## Repository layout
