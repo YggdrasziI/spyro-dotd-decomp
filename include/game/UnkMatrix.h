@@ -3,6 +3,8 @@
 
 #include "game/UnkVec3.h"
 
+class UnkStream;
+
 // Transformation: three axes and a position, each followed by a word (the first one
 // holds flags).
 class UnkMatrix {
@@ -16,6 +18,7 @@ public:
     UnkVec3& fn_800107C0() { return m20; }
     void fn_800107C8(const UnkMatrix& other) { *this = other; }
 
+    void fn_80260F2C(UnkStream* stream); // reads it
     void fn_80260D5C(const UnkVec3& direction, const UnkVec3& up);
     void fn_80261114(UnkVec3* out, const UnkVec3& position, int);
     void fn_80261130(UnkVec3* out, const UnkVec3& direction, int);
@@ -29,5 +32,9 @@ public:
     UnkVec3 m30;
     int m3C;
 };
+
+// Takes a matrix from the pool, gives it back
+extern "C" UnkMatrix* fn_80260964();
+extern "C" void fn_80260968(UnkMatrix* matrix);
 
 #endif

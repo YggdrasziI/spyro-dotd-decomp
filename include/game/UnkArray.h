@@ -62,6 +62,8 @@ public:
     }
     // Element i
     T& fn_8000CE9C(unsigned long i) { return mData[i]; }
+    // Has storage
+    bool fn_800128E8() { return mData != 0; }
     // Size
     unsigned long fn_8000CEAC() { return mSize; }
 

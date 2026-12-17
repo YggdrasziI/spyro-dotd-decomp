@@ -15,18 +15,18 @@ struct UnkSquadState {
     ~UnkSquadState() {}
 
     UnkMatrix* m0;
-    unsigned char m4;
+    bool m4;
     IKHook* m8;
     unsigned char mC;
     int m10;
-    unsigned char m14;
+    bool m14;
     float m18;
-    int m1C;
+    char m1C;
     UnkVec3 m20;
     IKHook* m2C;
-    int m30;
+    unsigned char m30;
     CKChoreography* m34;
-    unsigned char m38;
+    bool m38;
     bool m39;
     bool m3A;
     UnkCameraTarget* m3C;
@@ -36,9 +36,11 @@ struct UnkSquadState {
     float m4C;
     float m50;
     float m54;
-    int m58;
-    UnkVector<void*, 1> m5C;
-    int m68;
+    long m58;
+    UnkVector<long, 1> m5C;
+    bool m68;
+    bool m69;
+    bool m6A;
 };
 
 #endif

@@ -39,7 +39,7 @@ CKGrpSquad::CKGrpSquad() { m4 = 0x80000013; }
 
 // Stand-in, see the end of the file.
 void UnkStrippedConstruct(int* element, int value) {
-    UnkVector<int, 1>::fn_8000DAB0(element, value);
+    fn_8000DAB0(element, value);
 }
 
 UnkLevel* CKGrpSquad::fn_8000E0A8() { return fn_80010544(-1)->fn_80010534(); }
@@ -126,7 +126,7 @@ void CKGrpSquad::fn_8000E530() {
 }
 
 // Moves the squad.
-void CKGrpSquad::fn_8000E5A0() {
+void CKGrpSquad::fn_8000E5A0(UnkTimes* times) {
     if (m58.fn_8000FBF8(m55).m4 == 0) {
         m64->fn_800107C8(*m58.fn_8000FBF8(m55).m0);
     }
@@ -412,11 +412,12 @@ unsigned long UnkStrippedSquad(CKGrpSquad* squad) {
     if (squad->fn_8000F57C() == 0) {
         squad->m2C.fn_8000FBF8(0).m0 = 0;
     }
-    return squad->m44.mData->m0.mData->m4.fn_8000CEAC();
+    return squad->mB4.fn_8000CEAC();
 }
 
 class UnkStrippedGroup : public IKGroup<IKHkEnemy> {
 public:
+    virtual int vfC(unsigned long id) { return 0; }
     virtual int vf18() { return 0; }
     virtual int vf1C() { return 0; }
     virtual int vf28(int mode) { return IKGroup<IKHkEnemy>::vf28(mode); }
@@ -430,8 +431,8 @@ public:
     virtual void vf74() {}
     virtual void vf7C() {}
     virtual void vf80(UnkTimes* times) {}
-    virtual void vfBC() {}
-    virtual void vfD0() {}
+    virtual int vfBC() { return 0; }
+    virtual int vfD0() { return 0; }
 };
 
 void UnkStrippedNewGroup() { UnkStrippedGroup object; }

@@ -34,12 +34,12 @@ public:
     virtual void vfA0();
     virtual UnkList<IKHook>* vfB4() = 0;
     virtual UnkList<IKHook>* vfB8() = 0;
-    virtual void vfBC() = 0;
+    virtual int vfBC() = 0;
     virtual int vfC0(IKHook* hook) = 0;
     virtual int vfC4(IKHook* hook);
     virtual void vfC8();
     virtual void vfCC();
-    virtual void vfD0() = 0;
+    virtual int vfD0() = 0;
     virtual int vfD4();
     virtual int vfD8();
     virtual void vfDC(IKHook* hook) = 0;

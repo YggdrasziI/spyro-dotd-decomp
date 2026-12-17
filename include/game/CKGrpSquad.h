@@ -17,10 +17,11 @@ struct UnkSquadPair {
 };
 
 struct UnkSquadItem {
-    int m0;
-    UnkArray<unsigned short, 1> m4;
-    UnkArray<unsigned short, 1> m10;
-    int m1C;
+    unsigned char m0;
+    unsigned char m1;
+    UnkArray<float, 1> m4;
+    UnkArray<float, 1> m10;
+    unsigned long m1C;
 };
 
 struct UnkSquadItems {
@@ -33,30 +34,35 @@ class CKGrpSquad : public IKGroup<IKHkEnemy> {
 public:
     CKGrpSquad();
     virtual ~CKGrpSquad() {}
-    virtual int vfC(unsigned long id);
+    virtual int vfC(unsigned long id) {
+        if (id == 0x604) {
+            return 1;
+        }
+        return IKGroup<IKHkEnemy>::vfC(id);
+    }
     virtual void vf14();
-    virtual int vf18();
-    virtual int vf1C();
-    virtual int vf20();
+    virtual int vf18() { return 4; }
+    virtual int vf1C() { return 24; }
+    virtual int vf20(unsigned long message, void* data);
     virtual int vf28(int mode);
     virtual int vf2C(int mode);
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34();
     virtual void vf3C();
-    virtual int vf40();
+    virtual int vf40(UnkCommand* command);
     virtual int vf44();
     virtual void vf54();
     virtual void vf58();
     virtual void vf6C();
-    virtual void vf74();
-    virtual void vf7C();
     virtual void vf80(UnkTimes* times);
     virtual void vf98();
     virtual void vf9C();
     virtual void vfAC();
     virtual void vfB0();
-    virtual void vfBC();
-    virtual void vfD0();
+    virtual int vfBC();
+    virtual int vfD0() { return 0; }
+    virtual void vf74() {}
+    virtual void vf7C() {}
 
     UnkLevel* fn_8000E0A8();
     UnkGroupData* fn_8000E0D0();
@@ -64,7 +70,7 @@ public:
     void fn_8000E48C();
     void fn_8000E4D4(IKHkEnemy* enemy);
     void fn_8000E530();
-    void fn_8000E5A0();
+    void fn_8000E5A0(UnkTimes* times);
     void fn_8000E8B8(unsigned char state);
     void fn_8000EC14(unsigned char state);
     void fn_8000EC5C();
@@ -77,6 +83,15 @@ public:
     void fn_8000F1A0();
     void fn_8000F248();
     void fn_8000F2EC();
+    void fn_8001369C();
+    void fn_80013798();
+    void fn_80013AB0(UnkTimes* times);
+    void fn_80013BCC();
+    void fn_80013EAC(unsigned long place);
+    void fn_80014D9C();
+    bool fn_80014E3C();
+    void fn_80014EAC();
+    CKChoreography* fn_80012A20() { return m58.fn_8000FBF8(m55).m34; }
     unsigned long fn_8000F57C() { return fn_8000E0D0()->m4C.fn_8000CEAC(); }
 
     UnkVector<UnkSquadPair, 1> m2C;

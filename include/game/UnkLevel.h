@@ -96,7 +96,12 @@ public:
     unsigned long fn_80010B9C() { return m58.fn_80010B10(); }
     IKHkEnemy** fn_80010BA4() { return m58.fn_80010B18(); }
 
-    char m4[0x54];
+    bool fn_80012AD4() { return true; }
+    int fn_80012ADC() { return m30; }
+
+    char m4[0x2C];
+    int m30;
+    char m34[0x24];
     UnkSet<IKHkEnemy*, 50> m58;
 };
 

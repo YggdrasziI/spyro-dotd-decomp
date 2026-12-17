@@ -50,7 +50,13 @@ public:
     }
     int fn_8000CF40(unsigned char* data, int count) { return vf18(data, count); }
     // Same code as fn_8000CF40, for another one-byte type.
-    int fn_80012684(bool* data, int count);
+    int fn_80012684(bool* data, int count) { return vf18(data, count); }
+    int fn_80012694(char* data, int count) { return vf18(data, count); }
+    int fn_800126A4(long* data, int count) {
+        int read = vf18(data, count * 4);
+        fn_8000CF90((unsigned long*)data, count);
+        return read;
+    }
     // Reads a reference to another object.
     int fn_8000CF50(void* data) {
         if (m10 != 0) {

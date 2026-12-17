@@ -20,6 +20,7 @@ public:
 };
 
 inline UnkObjectList* fn_8000CED0() { return lbl_805CD4C8->m50; }
+inline UnkLifeManager* fn_80012678() { return lbl_805CD4C8->m2C; }
 
 // Static object that registers a class: (id << 6 | category) is the value its vfC
 // tests, `name` the class name.

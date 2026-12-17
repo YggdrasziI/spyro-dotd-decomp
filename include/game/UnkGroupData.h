@@ -3,13 +3,27 @@
 
 #include "game/UnkArray.h"
 
+// Place of a group (0x10 bytes).
+struct UnkGroupPlace {
+    char m0[6];
+    short m6;
+    int m8;
+    int mC;
+};
+
 // Object at 0x1C of a group; its real class is unknown.
 class UnkGroupData {
 public:
     unsigned char fn_80010B28() { return m4C.fn_8000CEAC(); }
 
+    bool fn_80012A10() { return m10F; }
+    bool fn_80012A18() { return m110; }
+
     char m0[0x4C];
-    UnkArray<unsigned char, 1> m4C;
+    UnkArray<UnkGroupPlace, 1> m4C;
+    char m58[0x10F - 0x58];
+    bool m10F;
+    bool m110;
 };
 
 #endif

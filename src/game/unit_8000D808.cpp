@@ -13,7 +13,7 @@
 // blocks, so that the compiler emits them. The original functions are unknown.
 void UnkStrippedElement() { UnkSquadState element; }
 
-void UnkStrippedVector(UnkVector<void*, 1>* vector, void* value) {
+void UnkStrippedVector(UnkVector<long, 1>* vector, long value) {
     if (!vector->fn_8000D994()) {
         vector->fn_8000D9A8();
     }

@@ -2,8 +2,8 @@
 #define GAME_UNKVECTOR_H
 
 #include "game/UnkArrayBase.h"
+#include "game/UnkConstruct.h"
 #include "game/UnkMemory.h"
-#include "game/UnkPlacementNew.h"
 
 // Growing array that constructs and destroys its elements, unlike UnkArray. Methods are
 // named after the address of their first copy in the DOL.
@@ -50,13 +50,28 @@ public:
         mData = (T*)fn_801F40AC(mData, n * sizeof(T));
         mCapacity = n;
     }
-    static void fn_8000DAB0(T* element, const T& value);
+    // Allocates n elements
+    void fn_80012044(unsigned long n) {
+        mCapacity = n;
+        mData = (T*)fn_801F3FFC(n * sizeof(T));
+    }
+    // Sets the size; the new elements are constructed, the removed ones destroyed
+    void fn_8001207C(unsigned long n) {
+        if (n > mCapacity) {
+            fn_8000DA5C((n / N + 1) * N);
+        }
+        for (unsigned long i = mSize; i < n; i++) {
+            fn_800128FC(&mData[i]);
+        }
+        for (unsigned long i = n; i < mSize; i++) {
+            mData[i].~T();
+        }
+        mSize = n;
+    }
 
     T* mData;
     unsigned long mCapacity;
     unsigned long mSize;
 };
-
-#include "game/UnkVector.inl"
 
 #endif

@@ -40,8 +40,11 @@ hypothesis here until a function of this game matches with it.
   with constructors. Functions that use them in the order of the blocks bring them back
   (`unit_8000D808`).
 - Copy constructors and `operator=` in a block of their own, away from the constructor:
-  an `.inl` file included at the end of the header (`UnkVec3.inl`, `UnkVector.inl`,
-  `UnkStream.inl`).
+  an `.inl` file included at the end of the header (`UnkVec3.inl`, `UnkStream.inl`).
+- The functions that construct an element of a container are free templates in their own
+  header (`UnkConstruct.h`), not static methods of the container: only then does the
+  element's constructor come before the container's reallocation (0x800122AC before
+  0x800122F0, `unit_80010D30`).
 - A base destructor emitted after the derived one, both last: the derived one in the
   class body, the base one in an `.inl` (`CKHkSquadCpnt`, `unit_8000DB80`).
 - Template functions defined outside the class without `inline` come after every inline
@@ -56,6 +59,12 @@ hypothesis here until a function of this game matches with it.
   with only inline functions does, even when the linker strips it. Three stand-in classes
   derived from `IKGroup<IKHkEnemy>`, `IKUpdatable` and `IKLife`, in this order, give the
   DOL's order in `unit_8000DF34`.
+- That order is the reverse of the declarations in the class, not of the vtable slots:
+  `vf7C` and `vf74` of `CKGrpSquad` come before `vfD0`, so the class declares them after it
+  (`unit_80010D30`).
+- Moving a virtual function into the class body changes other units that include the
+  header, even when they do not emit it: with `CKGrpSquad::vfC` inline, the stand-in class
+  of `unit_8000DF34` needs a `vfC` of its own.
 - The first unit of the link order keeps the shared copies: only there does the order of
   a header's functions show completely. Check a shared header against that unit.
 - `objdiff` pairs functions by name and does not see a wrong order: only the linked DOL
@@ -117,6 +126,13 @@ hypothesis here until a function of this game matches with it.
   `switch` with a single `case 0` under `-opt nopeephole`; `if (!x)` gives `bne`.
 
 ## Bit fields and hardware registers
+
+## Loops
+
+- `bge end` then an unconditional `b` to the loop's start, where a plain `for` ends with
+  `blt`: the condition has a second test that the compiler knows to be true, e.g.
+  `i < count && !found` with `found = true; break;` in the body (`vf80` of
+  `unit_80010D30`).
 
 ## Temporaries and registers
 

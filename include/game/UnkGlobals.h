@@ -3,10 +3,13 @@
 
 class UnkCameraManager;
 class UnkGame;
+class UnkLifeManager;
 class UnkObjectList;
 
 struct UnkGlobals {
-    char m0[0x50];
+    char m0[0x2C];
+    UnkLifeManager* m2C;
+    char m30[0x20];
     UnkObjectList* m50;
     char m54[0x1C];
     UnkCameraManager* m70;
