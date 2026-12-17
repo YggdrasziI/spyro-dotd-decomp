@@ -15,3 +15,4 @@
 | 2026-12-17 | dd8dfdf | 198072 / 4898488 bytes (4.04 %) | 760 / 35557 | 124 / 2822 | First game units at the start of `.text` (CKChoreography, CKChoreoKey, Matching) and the flags of the inline functions; also counts the RVL_SDK units split since the last row. Units column: linked / total |
 | 2026-12-17 | b3dac34 | 199908 / 4898488 bytes (4.08 %) | 791 / 35557 | 126 / 2824 | CKHkS08SquadCpnt and the inline functions before it: the game code is matched from its start to 0x8000DF34 |
 | 2026-12-17 | eb3cf90 | 211680 / 4898488 bytes (4.32 %) | 981 / 35558 | 127 / 2823 | CKGrpSquad (first part) and its base classes up to IKUpdatable, 190 functions: the game code is matched from its start to 0x80010D30 |
+| 2026-12-17 | 92a85e5 | 219284 / 4898488 bytes (4.48 %) | 1048 / 35558 | 128 / 2824 | CKGrpSquad (second part): its virtual functions and the inline functions of its headers, 67 functions: the game code is matched from its start to 0x80012AE4 |
