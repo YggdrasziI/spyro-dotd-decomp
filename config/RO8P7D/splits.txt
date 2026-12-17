@@ -163,6 +163,11 @@ game/unit_8001F3C0.cpp:
 	.sbss       start:0x805CC7B8 end:0x805CC7C0
 	.sdata2     start:0x805CED80 end:0x805CED88
 
+game/unit_80022000.cpp:
+	.text       start:0x80022000 end:0x80022BD0
+	.data       start:0x804C9A30 end:0x804C9BD0
+	.sdata2     start:0x805CED88 end:0x805CED90
+
 game/unit_8032E43C.cpp:
 	.text       start:0x8032E43C end:0x8032E5E4
 	.ctors      start:0x804B87FC end:0x804B8800

@@ -157,6 +157,27 @@ public:
     void fn_80020B54(bool value);
     void fn_80020BCC(bool value);
 
+    // Given by vf44
+    int fn_80022424(unsigned long place);
+    int fn_800224BC(unsigned long);
+    int fn_8002255C(unsigned long place);
+    int fn_800225B8(unsigned long);
+    int fn_80022628(unsigned long);
+    int fn_80022710(unsigned long place);
+    int fn_800227E8(unsigned long place);
+    int fn_80022810(unsigned long);
+    int fn_80022880(unsigned long);
+    int fn_80022910(unsigned long place);
+    float fn_8002298C(unsigned long i);
+    bool fn_80022A54(unsigned long);
+    bool fn_80022A58(unsigned long);
+    bool fn_80022A7C(unsigned long);
+    bool fn_80022AE0(unsigned long);
+    bool fn_80022B38(unsigned long);
+    bool fn_80022B5C(unsigned long);
+    bool fn_80022B84(unsigned long);
+    int fn_80022BAC(unsigned long);
+
     bool fn_8001F35C() { return mC.fn_800108B8(5); }
     void fn_8001F368(bool value) { mC.fn_800108D8(5, value); }
     void fn_80020E14(bool value) { mC.fn_800108D8(9, value); }

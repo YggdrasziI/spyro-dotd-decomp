@@ -47,6 +47,8 @@ public:
     ~UnkPoolList();
     // First item
     UnkPoolIterator<T> fn_8001545C() { return UnkPoolIterator<T>(0, m0); }
+    // Empty
+    bool fn_80022BC0() { return m0 == 0; }
     // Removes the first item
     UnkPoolIterator<T> fn_800154C0() {
         UnkPoolLink<T>* next = m0->m4;
