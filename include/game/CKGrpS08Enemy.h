@@ -175,6 +175,15 @@ public:
     UnkEnemyState* fn_80024410() { return &m1BC; }
     UnkEnemyPart* fn_8001B548() { return m1EC; }
     UnkEnemyTimer* fn_8001B550() { return m264; }
+    bool fn_80034984() { return m1F0 >= 0.3f; }
+    void fn_800349A0() { m1F0 = 0.0f; }
+    CKHkS08Enemy* fn_800349AC(unsigned long i) {
+        if ((int)i < (int)m164.fn_8000D9E4()) {
+            return m164.fn_8000FBF8(i);
+        }
+        return 0;
+    }
+    float fn_80034A08() { return m274; }
     float fn_8001B558() { return m26C; }
     float fn_8001B5D8() { return m268; }
 

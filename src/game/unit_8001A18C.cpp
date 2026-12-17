@@ -206,7 +206,7 @@ void CKS08EnemyElement::fn_8001AA78(CKS08Damage* damage, float time) {
     if (m58 != 0) {
         if (m58->fn_8001B1F4() >= 0 && m58->fn_8001B1F4() != 8) {
             if (damage->vfC(0x99cc) &&
-                m58->fn_8001B1F4() == ((CKS08ElementDamage*)damage)->fn_8001B75C()) {
+                m58->fn_8001B1F4() == (int)((CKS08ElementDamage*)damage)->fn_8001B75C()) {
                 if (damage->fn_8001B74C()) {
                     m44 -= time * damage->fn_8001B754();
                 } else {

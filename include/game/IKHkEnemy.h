@@ -9,6 +9,7 @@
 #include "game/CKHkSquadCpnt.h"
 #include "game/CKPathFindingCpnt.h"
 #include "game/CKSrvAvoidance.h"
+#include "game/UnkEnemyShape.h"
 #include "game/UnkAvoider.h"
 #include "game/UnkContact.h"
 #include "game/UnkServices.h"
@@ -37,17 +38,11 @@ struct UnkEnemySphere {
     UnkLink m8;
 };
 
-struct UnkEnemyShape {
-    float m0;
-    float m4; // radius
-    float m8; // radius for the others to avoid
-};
-
 // Object at 0x188 of an enemy; its real class is unknown.
 struct UnkEnemyParams {
     char m0[8];
     UnkEnemyShape m8;
-    char m14[0xA0];
+    char m88[0x2C];
     float mB4;
 };
 
@@ -115,9 +110,9 @@ public:
     UnkHeroes* fn_80025D14();
     void fn_80025D3C();
     void fn_80025DD0();
-    void fn_80026198(unsigned long i, const UnkVec3& position, const UnkVec3* direction,
+    void fn_80026198(unsigned long i, UnkVec3 position, const UnkVec3* direction,
                      bool start);
-    void fn_8002621C(unsigned long i, int, bool loop, CSGLeaf* node);
+    void fn_8002621C(unsigned long i, int, bool loop, CSGLeaf* node, float);
     void fn_800262D0(unsigned long i);
     void fn_80026330();
     unsigned long fn_800263AC(unsigned long id, UnkEnemyAnim* animation);
@@ -130,6 +125,8 @@ public:
     unsigned long fn_800272F4();
     void fn_80027350();
 
+    unsigned char fn_800345C8() { return m6C; }
+    UnkVec3& fn_800345D0() { return m134; }
     IKHkEnemy* fn_80015114() { return mB8; }
     void fn_80015124(unsigned long place) { m1B4 = place; }
     void fn_8001512C(void* value) { m188 = (UnkEnemyParams*)value; }
@@ -190,7 +187,7 @@ public:
     UnkVec3 m140; // previous position
     bool m14C;    // on an object that moves
     UnkMatrix* m150;
-    int m154;
+    float m154; // angle
     UnkVec3 m158;
     CKEnemyAnimControlParams** m164;
     CKGrpSquad* m168;

@@ -129,6 +129,10 @@ public:
     CKGrpFightZone* fn_80028E08() { return (CKGrpFightZone*)m1C; }
     bool fn_80024418() { return m55 == m54; } // in its first state
     bool fn_80015044() { return m58.fn_8000FBF8(m55).m1C != -1; }
+    bool fn_800346A8() { return m58.fn_8000FBF8(m55).m68; }
+    unsigned char fn_800346D4() { return m58.fn_8000FBF8(m55).m30; }
+    CKHkDetectorGroup* fn_80034700() { return ((CKGrpFightZone*)m1C)->fn_8002A90C(); }
+    bool fn_80034708() { return m94; }
     UnkSquadState& fn_80015084() { return m58.fn_8000FBF8(m55); }
     CKChoreography* fn_80012A20() { return m58.fn_8000FBF8(m55).m34; }
     unsigned long fn_8000F57C() { return fn_8000E0D0()->m4C.fn_8000CEAC(); }
@@ -149,7 +153,7 @@ public:
     UnkEvent m80;
     UnkEvent m88;
     float m90;
-    unsigned char m94;
+    bool m94;
     float m98;
     UnkSquadState* m9C;
     unsigned char mA0;

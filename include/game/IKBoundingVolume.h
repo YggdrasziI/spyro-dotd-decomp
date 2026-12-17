@@ -18,13 +18,14 @@ public:
         m1A = 0;
     }
     void fn_80028640(unsigned long kind) { m19 = kind; }
+    void fn_80034C80(void* value) { m1C = value; }
     void fn_80028648(bool value) { m18.fn_8001BA44(7, value); }
 
     int m14;
     UnkFlags8 m18;
     unsigned char m19;  // kind
     unsigned short m1A; // what it can touch
-    int m1C;
+    void* m1C;
     float m20;
     void* m24;
 };

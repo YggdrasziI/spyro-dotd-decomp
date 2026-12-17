@@ -111,10 +111,14 @@ Evidence and the candidate analysis go in `notes/COMPILER.md`.
   `UnkAABB.h`, `UnkAttackValues.h`, `UnkAnimController.h`, `UnkAvoider.h`, `UnkFlags16.h`,
   `UnkFollower.h`,
   `UnkHookZone.h`, `UnkPathFilter.h`, `UnkPathPoint.h`, `UnkPathSector.h`,
-  `UnkShadowState.h`, `UnkShortArray.h`, `UnkTouchFilter.h`;
+  `UnkShadowState.h`, `UnkShortArray.h`, `UnkTouchFilter.h`,
+  `UnkAngle.h`, `UnkAnimation.h`, `UnkAnimBlender.h`, `UnkAnimState.h`, `UnkAnimTable.h`,
+  `UnkEnemyShape.h`, `UnkFloatFollower.h`, `UnkS08EnemyParams.h`, `UnkVec3Follower.h`;
   names from RTTI: `CKHkSquadCpnt.h`, `CKHkS08SquadCpnt.h`, `IKUpdatable.h`, `IKLife.h`,
   `IKHook.h`, `IKHkEnemy.h`, `IKBaseGroup.h`, `IKGroup.h`, `CKGrpSquad.h`, `IKGrpEnemy.h`,
   `CKGrpS08Enemy.h`, `CKHkS08Enemy.h`, `CKHkS08Shield.h`, `CKHkS08Weapon.h`, `CKS08EnemyAttack.h`,
+  `CKHkS08Egg.h`, `CKS08CarrierEnemy.h`, `CKS08StunDamage.h`, `IKHkTransportableObject.h`,
+  `CBlenderUpdater.h`, `TVectorAnimationMark.h`,
   `IKHkMeca.h`, `CKHkContextualMeca.h`,
   `CKHkS08FogHorn.h`, `CKHkS08CristalReceiver.h`, `CKHkCrumblyZoneMultiState.h`,
   `CKHkS08CrumblyZoneMultiState.h`,

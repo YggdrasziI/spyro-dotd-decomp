@@ -6,6 +6,7 @@
 #include "game/UnkStateMachine.h"
 #include "game/UnkVec3.h"
 
+class CKHkS08Enemy;
 class CSGHotSpot;
 
 // Weapon of an enemy. Class name from RTTI (.sdata 0x805CA308) and the registration at
@@ -51,6 +52,11 @@ public:
     void fn_8002A388(bool value);
     void fn_8002A3F0(const UnkVec3& force);
 
+    void fn_800348E0(bool value) { mA9 = value; }
+    void fn_800348E8(bool value) { mA8 = value; }
+    void fn_800348F0(CKHkS08Enemy* enemy) { mB4 = enemy; }
+    void fn_800348F8(float value) { m68 = value; }
+    CSGHotSpot* fn_80034900(unsigned long i) { return mAC[i]; }
     bool fn_8001969C() { return mA8; }
     bool fn_800196A4() { return mAB; }
 
@@ -71,9 +77,9 @@ public:
     bool mAB;          // on the ground
     CSGHotSpot** mAC;  // its ends
     float mB0;         // time on the ground
-    int mB4;
-    UnkStateMachine<CKHkS08Weapon> mB8;
-    UnkStateMachine<CKHkS08Weapon>::State mC0[2];
+    CKHkS08Enemy* mB4; // owner
+    UnkStateMachine<IKHook> mB8;
+    UnkStateMachine<IKHook>::State mC0[2];
 };
 
 #endif

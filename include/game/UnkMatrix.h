@@ -13,6 +13,13 @@ public:
         m30 = position;
         fn_8000DB70(0x20000);
     }
+    void fn_800348B0(float x, float y, float z) {
+        m30.x = x;
+        m30.y = y;
+        m30.z = z;
+        fn_8000DB70(0x20000);
+    }
+    void fn_80260F40(int axis, float angle);
     void fn_8000DB70(unsigned long flags) { mC &= ~flags; }
     UnkVec3& fn_800107B8() { return m30; }
     UnkVec3& fn_800107C0() { return m20; }

@@ -24,6 +24,7 @@ public:
     void fn_802D81E4();
 
     unsigned long fn_80028164();
+    UnkPathPoint& fn_80034BC4();
     bool fn_8002816C();
     short fn_80028178();
     UnkPathFilter& fn_80028180();

@@ -60,6 +60,9 @@ public:
     void fn_8001B288(const UnkVec3& a, float factor);
     float fn_8001B2B0() const;
     void fn_8001B2CC(const UnkVec3& a);
+    UnkVec3 operator-() const;
+    void operator+=(float value);
+    void operator-=(float value);
     float fn_80016D88() const { return x * x + z * z; }
 
     float x;

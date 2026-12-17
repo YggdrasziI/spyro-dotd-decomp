@@ -10,6 +10,7 @@ class CKHkS08CristalReceiver;
 class CKHkS08CrumblyZoneMultiState;
 class CKHkS08FogHorn;
 class IKHkEnemy;
+class IKHkTransportableObject;
 class IKHook;
 class UnkZoneTarget;
 
@@ -48,7 +49,10 @@ public:
     IKHook* fn_80023B60();
 
     bool fn_800195FC() { return m10; }
-    int fn_80019604() { return m4; }
+    unsigned long fn_80019604() { return m4; }
+    IKHkTransportableObject* fn_80034690() { return m94; }
+    void fn_80034698(IKHkTransportableObject* object) { m94 = object; }
+    float fn_800346A0() { return m48; }
 
     float mC;
     bool m10;
@@ -72,7 +76,7 @@ public:
     UnkArray<bool, 1> m70;
     UnkArray<bool, 1> m7C;
     UnkArray<bool, 1> m88;
-    int m94;
+    IKHkTransportableObject* m94;
     UnkVector<CKHkS08CrumblyZoneMultiState*, 1> m98;
     bool mA4; // no target remains
     int mA8;  // number of targets shown

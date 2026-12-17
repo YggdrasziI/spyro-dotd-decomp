@@ -7,7 +7,11 @@
 // CKS08StunDamage, which derives from CKS08Damage.
 class CKS08ElementDamage : public CKS08Damage {
 public:
-    int fn_8001B75C() { return fn_8001B70C(); }
+    unsigned long fn_8001B75C() { return fn_8001B70C(); }
+    unsigned long fn_80034538() { return m38; }
+
+    char m24[0x14];
+    unsigned long m38;
 };
 
 #endif

@@ -632,7 +632,7 @@ void IKHkEnemy::vf108(unsigned char list, unsigned short flags) {
     }
 }
 
-void IKHkEnemy::fn_80026198(unsigned long i, const UnkVec3& position, const UnkVec3* direction,
+void IKHkEnemy::fn_80026198(unsigned long i, UnkVec3 position, const UnkVec3* direction,
                             bool start) {
     if (m54[i] != 0) {
         m54[i]->fn_80028658(position, direction);
@@ -645,7 +645,7 @@ void IKHkEnemy::fn_80026198(unsigned long i, const UnkVec3& position, const UnkV
 }
 
 // Plays a sound, from the enemy when no node is given.
-void IKHkEnemy::fn_8002621C(unsigned long i, int, bool loop, CSGLeaf* node) {
+void IKHkEnemy::fn_8002621C(unsigned long i, int, bool loop, CSGLeaf* node, float) {
     CKSound* sound = fn_80028058(fn_800272F4())->fn_800288B4()->fn_80301118(i);
     if (sound != 0) {
         if (node != 0) {

@@ -4,6 +4,20 @@
 #include "game/UnkArrayBase.h"
 #include "game/UnkMemory.h"
 
+// Moment and value of a mark (TVectorAnimationMark.h); its functions come with those of the
+// arrays in the DOL
+template <typename T>
+struct UnkMarkKey {
+    UnkMarkKey& operator=(const UnkMarkKey& other) {
+        m0 = other.m0;
+        m4 = other.m4;
+        return *this;
+    }
+
+    float m0;
+    T m4;
+};
+
 // Growing array; the capacity is a multiple of N. Methods are named after the address
 // of their first copy in the DOL, whatever its element type.
 template <typename T, int N>

@@ -17,10 +17,6 @@ public:
     virtual void vf6C();
     virtual void vf70();
 
-    UnkVec3& fn_80010794() { return m4->m10.fn_800107B8(); }
-    UnkVec3& fn_800107A0() { return m4->m50.fn_800107B8(); }
-    UnkMatrix& fn_800107AC() { return m4->m10; }
-
     CSGBranch* fn_8001B1B4() { return mC; }
     void fn_8001B688(const UnkVec3& position);
     UnkVec3& fn_8001B6C4();

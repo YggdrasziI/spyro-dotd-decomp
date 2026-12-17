@@ -118,3 +118,17 @@ inline void UnkVec3::fn_80027E7C(const UnkVec3& a, const UnkVec3& b) {
     y = newY;
     z = newZ;
 }
+
+inline UnkVec3 UnkVec3::operator-() const { return UnkVec3(-x, -y, -z); }
+
+inline void UnkVec3::operator+=(float value) {
+    x += value;
+    y += value;
+    z += value;
+}
+
+inline void UnkVec3::operator-=(float value) {
+    x -= value;
+    y -= value;
+    z -= value;
+}

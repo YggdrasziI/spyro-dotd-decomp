@@ -29,10 +29,22 @@ public:
     virtual int vf30(UnkStream* stream, int mode);
     virtual int vf34(int mode);
 
+    unsigned long fn_800196BC() { return m8; }
+    bool fn_80034540() { return m6C; }
+    float fn_80034548() { return m10; }
+    float fn_80034550() { return m14; }
+    float fn_80034558() { return m60; }
+    void* fn_80034560() { return m20; }
+    bool fn_80034568(unsigned long i) { return m48.fn_8000CE9C(i); }
+    long fn_80034590() { return m24; }
+    bool fn_80034598() { return m18; }
+    unsigned long fn_800345A0() { return m64; }
+    float fn_800345A8() { return m1C; }
+
     unsigned long m4; // kind of enemy
     unsigned long m8;
     float mC;
-    float m10;
+    float m10; // smallest and largest distance of the target
     float m14;
     bool m18;
     float m1C;

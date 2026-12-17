@@ -10,6 +10,7 @@ class IKGrpEnemy;
 // Object at 0x6C of UnkGame; its real class is unknown.
 class UnkGameStats {
 public:
+    void fn_8019650C(int player);
     void fn_80195F1C(); // copies a part of its values to another place of itself
 };
 
@@ -64,6 +65,12 @@ public:
     UnkHeroes* fn_8001053C() { return m8; }
     UnkGameStats* fn_80019620() { return m6C; }
     UnkGameStats* fn_80019628();
+    unsigned long fn_8018D3AC(int);
+    void fn_8018C800(unsigned long, const UnkVec3& position, const UnkVec3& direction);
+    void fn_8018EA9C();
+    void fn_8018EB20(float value);
+    void fn_8018EB78(float value);
+    void fn_8018EBD0(float value);
     void fn_8018EE68();
     void fn_8018EEEC(float value);
     void fn_8018EF44(float value);

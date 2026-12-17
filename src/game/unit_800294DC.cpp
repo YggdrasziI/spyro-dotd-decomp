@@ -155,8 +155,8 @@ void CKHkS08Weapon::fn_80029AEC() {
 }
 
 void CKHkS08Weapon::fn_80029B28() {
-    mC0[0] = &CKHkS08Weapon::fn_80029BD8;
-    mC0[1] = &CKHkS08Weapon::fn_8002A0D0;
+    mC0[0] = (UnkStateMachine<IKHook>::State)&CKHkS08Weapon::fn_80029BD8;
+    mC0[1] = (UnkStateMachine<IKHook>::State)&CKHkS08Weapon::fn_8002A0D0;
     mB8.fn_8002A838(mC0, 2);
 }
 

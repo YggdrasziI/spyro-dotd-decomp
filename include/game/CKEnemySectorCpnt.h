@@ -7,6 +7,7 @@ class CAnimatedNode;
 class CKSoundDictionaryID;
 class CSGBranch;
 class CSGHotSpot;
+class UnkAnimTable;
 class UnkFollower;
 
 // What an enemy uses in one sector. Class name from RTTI (.sdata 0x805CA388). vtable
@@ -14,6 +15,7 @@ class UnkFollower;
 class CKEnemySectorCpnt : public IKComponent {
 public:
     CAnimatedNode* fn_80052304(unsigned long i);
+    UnkAnimTable* fn_80052314(unsigned long i);
     void* fn_80052324(unsigned long i, unsigned long j); // j-th animation of a list
     CSGBranch* fn_800523A0(unsigned long i);
     UnkFollower* fn_800523B0(unsigned long i);

@@ -16,6 +16,8 @@ public:
     }
 
     void fn_802937E0(void* owner, int, int);
+    void fn_8029C634(void* owner);
+    void fn_8029C9D8(const UnkVec3& position, void* owner);
     void fn_802945A4(const UnkVec3& position, void* owner);
 };
 
