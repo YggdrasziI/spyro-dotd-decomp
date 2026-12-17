@@ -22,3 +22,4 @@
 | 2026-12-17 | 44a61bb | 259572 / 4898488 bytes (5.30 %) | 1612 / 35558 | 139 / 2821 | CKGrpS08PoolEnemy, CKGrpS08WeaponPool, CKS08EnemyElement and its pool, CKGrpS08ShieldPool, CKGrpPoolSquad, 207 functions: the game code is matched from its start to 0x8001C844 |
 | 2026-12-17 | 407997e | 282032 / 4898488 bytes (5.76 %) | 1847 / 35561 | 143 / 2821 | CKGrpFightZone (first two files), CKFightZoneCpnt, CKFightZoneSectorGrpRoot, 235 functions: the game code is matched from its start to 0x80022000 |
 | 2026-12-17 | c2c7f58 | 285768 / 4898488 bytes (5.83 %) | 1942 / 35562 | 145 / 2821 | CKGrpFightZone (third file) and CKS08FightZoneCpnt, 95 functions: the game code is matched from its start to 0x80024524 |
+| 2026-12-17 | 5670e68 | 313452 / 4898488 bytes (6.40 %) | 2253 / 35562 | 149 / 2819 | IKHkEnemy, CKHkS08Shield, CKHkS08Weapon, CKS08EnemyAttack, 311 functions: the game code is matched from its start to 0x8002B148 |
